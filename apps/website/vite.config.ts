@@ -69,7 +69,7 @@ export default defineConfig({
                                 }
                             ));
         
-                            return `{@html \`${html}\`}`;
+                            return `{@html \`${escapeSvelte(html)}\`}`;
                         }
                     }
                 })
