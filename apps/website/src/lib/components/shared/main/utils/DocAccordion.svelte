@@ -1,10 +1,10 @@
 <script lang="ts">
-    import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '$lib/components/ui/accordion';
+    import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '#lib/components/ui/accordion';
     import { type Icon } from '@lucide/svelte';
-    import { buttonVariants } from '$lib/components/ui/button';
+    import { buttonVariants } from '#lib/components/ui/button';
     import type { Component, ComponentType, Snippet } from 'svelte';
     import type { ClassValue } from 'svelte/elements';
-    import { cn } from '$lib/helpers/utils';
+    import { cn } from '#lib/helpers/utils';
 
     let {
         open = $bindable(true),

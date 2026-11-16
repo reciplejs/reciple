@@ -2,16 +2,16 @@
     import type { ClassMethodDef, FunctionDef, InterfaceMethodDef } from '@deno/doc';
     import type { HTMLAttributes } from 'svelte/elements';
     import OverloadSwitcher from './OverloadSwitcher.svelte';
-    import { documentationState } from '$lib/helpers/contexts';
-    import { HumanizedTypeParams } from '$lib/helpers/classes/humanized/HumanizedTypeParams';
-    import { HumanizedParams } from '$lib/helpers/classes/humanized/HumanizedParams';
-    import Badge from '$lib/components/ui/badge/badge.svelte';
-    import { proseClasses } from '$lib/helpers/constants';
+    import { documentationState } from '#lib/helpers/contexts';
+    import { HumanizedTypeParams } from '#lib/helpers/classes/humanized/HumanizedTypeParams';
+    import { HumanizedParams } from '#lib/helpers/classes/humanized/HumanizedParams';
+    import Badge from '#lib/components/ui/badge/badge.svelte';
+    import { proseClasses } from '#lib/helpers/constants';
     import Markdown from './Markdown.svelte';
     import TokensCodeBlock from './TokensCodeBlock.svelte';
-    import { HumanizedTypeDef } from '$lib/helpers/classes/humanized/HumanizedTypeDef';
+    import { HumanizedTypeDef } from '#lib/helpers/classes/humanized/HumanizedTypeDef';
     import ParamsTable from './ParamsTable.svelte';
-    import { Separator } from '$lib/components/ui/separator';
+    import { Separator } from '#lib/components/ui/separator';
     import SourceButton from './SourceButton.svelte';
 
     let {

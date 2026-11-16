@@ -1,8 +1,8 @@
 <script lang="ts">
     import type { JsDoc, JsDocTagParam, ParamDef } from '@deno/doc';
-    import { HumanizedParams } from '$lib/helpers/classes/humanized/HumanizedParams';
-    import { HumanizedTypeDef } from '$lib/helpers/classes/humanized/HumanizedTypeDef';
-    import { documentationState } from '$lib/helpers/contexts';
+    import { HumanizedParams } from '#lib/helpers/classes/humanized/HumanizedParams';
+    import { HumanizedTypeDef } from '#lib/helpers/classes/humanized/HumanizedTypeDef';
+    import { documentationState } from '#lib/helpers/contexts';
     import TokensCodeBlock from './TokensCodeBlock.svelte';
     import type { ClassValue } from 'svelte/elements';
 

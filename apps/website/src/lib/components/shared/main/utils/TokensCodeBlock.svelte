@@ -1,7 +1,7 @@
 <script lang="ts">
-    import { BaseHumanized } from '$lib/helpers/classes/humanized/BaseHumanized';
+    import { BaseHumanized } from '#lib/helpers/classes/humanized/BaseHumanized';
     import type { BundledLanguage, SpecialLanguage, ThemedTokenWithVariants } from 'shiki';
-    import { cn, highlighter, themes } from '$lib/helpers/utils';
+    import { cn, highlighter, themes } from '#lib/helpers/utils';
     import HumanizedTokens from './HumanizedTokens.svelte';
     import type { ClassValue, HTMLAttributes } from 'svelte/elements';
     import { mode } from 'mode-watcher';

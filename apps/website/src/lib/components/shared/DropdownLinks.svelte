@@ -1,8 +1,8 @@
 <script lang="ts">
     import { mode, toggleMode } from 'mode-watcher';
-    import { Links } from '$lib/helpers/constants';
-    import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '$lib/components/ui/dropdown-menu';
-    import { Button, type ButtonProps } from '$lib/components/ui/button';
+    import { Links } from '#lib/helpers/constants';
+    import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '#lib/components/ui/dropdown-menu';
+    import { Button, type ButtonProps } from '#lib/components/ui/button';
     import SiDiscord from '@icons-pack/svelte-simple-icons/icons/SiDiscord';
     import SiGithub from '@icons-pack/svelte-simple-icons/icons/SiGithub';
     import SunIcon from '@lucide/svelte/icons/sun';

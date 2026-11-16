@@ -1,12 +1,12 @@
 <script lang="ts">
-    import Sidebar from '$lib/components/shared/main/Sidebar.svelte';
-    import Header from '$lib/components/shared/main/Header.svelte';
-    import { SidebarInset, SidebarProvider } from '$lib/components/ui/sidebar';
-    import { searchDialogState, sidebarData } from '$lib/helpers/contexts';
-    import type { SidebarData } from '$lib/helpers/types';
+    import Sidebar from '#lib/components/shared/main/Sidebar.svelte';
+    import Header from '#lib/components/shared/main/Header.svelte';
+    import { SidebarInset, SidebarProvider } from '#lib/components/ui/sidebar';
+    import { searchDialogState, sidebarData } from '#lib/helpers/contexts';
+    import type { SidebarData } from '#lib/helpers/types';
     import '@skyra/discord-components-core';
     import { page } from '$app/state';
-    import FloatingBar from '$lib/components/shared/main/FloatingBar.svelte';
+    import FloatingBar from '#lib/components/shared/main/FloatingBar.svelte';
 
     let { children } = $props();
 

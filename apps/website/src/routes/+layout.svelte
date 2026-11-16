@@ -2,11 +2,11 @@
     import '@fontsource-variable/inter/index.css';
     import '@fontsource-variable/roboto-mono/index.css';
     import '@fontsource/archivo-black/index.css';
-    import '$lib/styles/app.css';
+    import '#lib/styles/app.css';
 
     import { injectSpeedInsights } from '@vercel/speed-insights/sveltekit';
     import { ModeWatcher } from "mode-watcher";
-    import { Toaster } from '$lib/components/ui/sonner';
+    import { Toaster } from '#lib/components/ui/sonner';
     import { resolve } from '$app/paths';
     import { navigating, page } from '$app/state';
     import { fade } from 'svelte/transition';

@@ -1,11 +1,11 @@
 <script lang="ts">
-    import '$lib/styles/markdown.css';
-    import { searchDialogState } from '$lib/helpers/contexts.js';
-    import SearchDialog, { fromSidebarGroups, type SearchData } from '$lib/components/shared/main/SearchDialog.svelte';
-    import Pagination from '$lib/components/shared/main/guide/Pagination.svelte';
+    import '#lib/styles/markdown.css';
+    import { searchDialogState } from '#lib/helpers/contexts.js';
+    import SearchDialog, { fromSidebarGroups, type SearchData } from '#lib/components/shared/main/SearchDialog.svelte';
+    import Pagination from '#lib/components/shared/main/guide/Pagination.svelte';
     import Fuse from 'fuse.js';
     import { onMount } from 'svelte';
-    import { proseClasses } from '$lib/helpers/constants.js';
+    import { proseClasses } from '#lib/helpers/constants.js';
 
     let { data } = $props();
 

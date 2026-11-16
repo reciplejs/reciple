@@ -4,7 +4,7 @@
     import TableOfContents from '../utils/TableOfContents.svelte';
     import DocAccordion from '../utils/DocAccordion.svelte';
     import { BoxIcon, WrenchIcon } from '@lucide/svelte';
-    import { filterArrayDuplicate } from '$lib/helpers/utils';
+    import { filterArrayDuplicate } from '#lib/helpers/utils';
     import MethodDoc from '../utils/MethodDoc.svelte';
     import PropertyDoc from '../utils/PropertyDoc.svelte';
 

@@ -1,5 +1,5 @@
 import { resolve } from '$app/paths';
-import { Documentation } from '$lib/helpers/classes/Documentation.svelte';
+import { Documentation } from '#lib/helpers/classes/Documentation.svelte';
 import { error, redirect } from '@sveltejs/kit';
 
 export async function load(data) {

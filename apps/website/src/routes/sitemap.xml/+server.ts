@@ -41,7 +41,7 @@ export async function GET({ fetch, url }) {
         }
     }
 
-    const guides = import.meta.glob(`$lib/guide/*/*{.md,.svx}`) as MarkdownModules;
+    const guides = import.meta.glob(`#lib/guide/*/*{.md,.svx}`) as MarkdownModules;
 
     for (const [loc, module] of Object.entries(guides)) {
         const { metadata } = await module();

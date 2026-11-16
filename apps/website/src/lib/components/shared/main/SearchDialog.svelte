@@ -1,13 +1,13 @@
 <script lang="ts">
-    import { CommandDialog, CommandEmpty, CommandGroup, CommandInput, CommandLinkItem, CommandList, CommandLoading } from '$lib/components/ui/command';
-    import { Empty, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle } from '$lib/components/ui/empty';
-    import { Skeleton } from '$lib/components/ui/skeleton';
+    import { CommandDialog, CommandEmpty, CommandGroup, CommandInput, CommandLinkItem, CommandList, CommandLoading } from '#lib/components/ui/command';
+    import { Empty, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle } from '#lib/components/ui/empty';
+    import { Skeleton } from '#lib/components/ui/skeleton';
     import SearchIcon from '@lucide/svelte/icons/search';
     import { type Icon } from '@lucide/svelte';
     import type { Awaitable } from 'shiki';
     import { useDebounce, useThrottle } from 'runed';
     import type { ComponentType } from 'svelte';
-    import type { SidebarData } from '$lib/helpers/types';
+    import type { SidebarData } from '#lib/helpers/types';
 
     let {
         open = $bindable(false),

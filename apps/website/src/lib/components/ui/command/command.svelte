@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { cn } from "$lib/helpers/utils.js";
+	import { cn } from "#lib/helpers/utils.js";
 	import { Command as CommandPrimitive } from "bits-ui";
 
 	export type CommandRootApi = CommandPrimitive.Root;

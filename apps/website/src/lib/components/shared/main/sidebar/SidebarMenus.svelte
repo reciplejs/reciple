@@ -1,7 +1,7 @@
 <script lang="ts">
-    import type { SidebarData } from '$lib/helpers/types';
-    import { SidebarMenu, SidebarMenuButton, SidebarMenuItem, useSidebar } from '$lib/components/ui/sidebar';
-    import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '$lib/components/ui/dropdown-menu';
+    import type { SidebarData } from '#lib/helpers/types';
+    import { SidebarMenu, SidebarMenuButton, SidebarMenuItem, useSidebar } from '#lib/components/ui/sidebar';
+    import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '#lib/components/ui/dropdown-menu';
     import { ChevronsUpDownIcon } from '@lucide/svelte';
     import { goto } from '$app/navigation';
 

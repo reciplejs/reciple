@@ -1,9 +1,9 @@
 <script lang="ts">
     import { HouseIcon, ListIndentDecreaseIcon, MoonIcon, SearchIcon, SunIcon, TextAlignStartIcon } from '@lucide/svelte';
-    import { Button } from '$lib/components/ui/button';
-    import { ButtonGroup } from '$lib/components/ui/button-group';
-    import { SidebarTrigger, useSidebar } from '$lib/components/ui/sidebar';
-    import { searchDialogState } from '$lib/helpers/contexts';
+    import { Button } from '#lib/components/ui/button';
+    import { ButtonGroup } from '#lib/components/ui/button-group';
+    import { SidebarTrigger, useSidebar } from '#lib/components/ui/sidebar';
+    import { searchDialogState } from '#lib/helpers/contexts';
     import { mode, toggleMode } from 'mode-watcher';
     import { resolve } from '$app/paths';
     import type { ClassValue } from 'svelte/elements';

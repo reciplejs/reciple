@@ -3,12 +3,12 @@
     import NodeDocHeader from '../utils/NodeDocHeader.svelte';
     import DocAccordion from '../utils/DocAccordion.svelte';
     import { BoxIcon, WrenchIcon } from '@lucide/svelte';
-    import { proseClasses } from '$lib/helpers/constants';
+    import { proseClasses } from '#lib/helpers/constants';
     import Markdown from '../utils/Markdown.svelte';
     import ParamsTable from '../utils/ParamsTable.svelte';
-    import { HumanizedParams } from '$lib/helpers/classes/humanized/HumanizedParams';
+    import { HumanizedParams } from '#lib/helpers/classes/humanized/HumanizedParams';
     import TokensCodeBlock from '../utils/TokensCodeBlock.svelte';
-    import { documentationState } from '$lib/helpers/contexts';
+    import { documentationState } from '#lib/helpers/contexts';
     import OverloadSwitcher from '../utils/OverloadSwitcher.svelte';
     import TableOfContents from '../utils/TableOfContents.svelte';
     import MethodDoc from '../utils/MethodDoc.svelte';

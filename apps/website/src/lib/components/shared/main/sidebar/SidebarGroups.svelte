@@ -1,10 +1,10 @@
 <script lang="ts">
-    import type { SidebarData } from '$lib/helpers/types';
-    import { SidebarGroup, SidebarGroupContent, SidebarGroupLabel, SidebarMenu, SidebarMenuButton, SidebarMenuItem, SidebarMenuSub, SidebarMenuSubButton, SidebarMenuSubItem, useSidebar } from '$lib/components/ui/sidebar';
-    import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '$lib/components/ui/collapsible';
+    import type { SidebarData } from '#lib/helpers/types';
+    import { SidebarGroup, SidebarGroupContent, SidebarGroupLabel, SidebarMenu, SidebarMenuButton, SidebarMenuItem, SidebarMenuSub, SidebarMenuSubButton, SidebarMenuSubItem, useSidebar } from '#lib/components/ui/sidebar';
+    import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '#lib/components/ui/collapsible';
     import { ChevronRightIcon } from '@lucide/svelte';
     import { page } from '$app/state';
-    import { filterArrayDuplicate } from '$lib/helpers/utils';
+    import { filterArrayDuplicate } from '#lib/helpers/utils';
 
     let {
         data

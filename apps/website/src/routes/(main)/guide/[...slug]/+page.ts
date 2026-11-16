@@ -1,6 +1,6 @@
-import type { MarkdownModules, SidebarData } from '$lib/helpers/types.js';
+import type { MarkdownModules, SidebarData } from '#lib/helpers/types.js';
 import { error } from '@sveltejs/kit';
-import { normalizeGuideCategoryId, normalizeGuidePageId } from '$lib/helpers/utils.js';
+import { normalizeGuideCategoryId, normalizeGuidePageId } from '#lib/helpers/utils.js';
 import { resolve } from '$app/paths';
 import BoxIcon from '@lucide/svelte/icons/box';
 import { definePageMetaTags } from 'svelte-meta-tags';
@@ -10,7 +10,7 @@ export async function load(data) {
     const pageId = parts.pop();
     const categoryId = parts.pop();
 
-    const modules = import.meta.glob(`$lib/guide/*/*{.md,.svx}`) as MarkdownModules;
+    const modules = import.meta.glob(`#lib/guide/*/*{.md,.svx}`) as MarkdownModules;
     const markdown = Object
         .entries(modules)
         .find(([path]) => {

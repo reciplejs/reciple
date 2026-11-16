@@ -1,9 +1,9 @@
 <script lang="ts">
     import type { Declaration, Symbol } from '@deno/doc';
-    import { DocTypeIcons, proseClasses } from '$lib/helpers/constants';
-    import { DocType } from '$lib/helpers/types';
-    import { HumanizedNode } from '$lib/helpers/classes/humanized/HumanizedNode';
-    import { documentationState } from '$lib/helpers/contexts';
+    import { DocTypeIcons, proseClasses } from '#lib/helpers/constants';
+    import { DocType } from '#lib/helpers/types';
+    import { HumanizedNode } from '#lib/helpers/classes/humanized/HumanizedNode';
+    import { documentationState } from '#lib/helpers/contexts';
     import DocAccordion from './DocAccordion.svelte';
     import { TextAlignStartIcon } from '@lucide/svelte';
     import Markdown from './Markdown.svelte';

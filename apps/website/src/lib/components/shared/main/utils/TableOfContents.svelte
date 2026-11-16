@@ -2,8 +2,8 @@
     import type { ClassMethodDef, ClassPropertyDef, EnumMemberDef, InterfaceMethodDef, InterfacePropertyDef, Symbol } from '@deno/doc';
     import DocAccordion from './DocAccordion.svelte';
     import { BoxIcon, KeyIcon, Layers2Icon, LayoutListIcon, WrenchIcon } from '@lucide/svelte';
-    import { Button } from '$lib/components/ui/button';
-    import { documentationState } from '$lib/helpers/contexts';
+    import { Button } from '#lib/components/ui/button';
+    import { documentationState } from '#lib/helpers/contexts';
 
     let {
         methods = [],

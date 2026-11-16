@@ -1,11 +1,11 @@
 <script lang="ts">
-    import { Sidebar, SidebarContent, SidebarFooter, SidebarHeader, SidebarMenu, SidebarMenuButton, SidebarMenuItem, SidebarSeparator } from "$lib/components/ui/sidebar";
+    import { Sidebar, SidebarContent, SidebarFooter, SidebarHeader, SidebarMenu, SidebarMenuButton, SidebarMenuItem, SidebarSeparator } from "#lib/components/ui/sidebar";
     import SparklesIcon from '@lucide/svelte/icons/sparkles';
     import SearchIcon from '@lucide/svelte/icons/search';
-    import type { WithElementRef } from '$lib/helpers/utils';
+    import type { WithElementRef } from '#lib/helpers/utils';
     import type { HTMLAttributes } from 'svelte/elements';
     import type { Snippet } from 'svelte';
-    import { searchDialogState, sidebarData } from '$lib/helpers/contexts';
+    import { searchDialogState, sidebarData } from '#lib/helpers/contexts';
     import { resolve } from '$app/paths';
     import { goto } from '$app/navigation';
     import SidebarMenus from './sidebar/SidebarMenus.svelte';

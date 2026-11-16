@@ -1,7 +1,7 @@
 <script lang="ts">
-    import { Documentation } from '$lib/helpers/classes/Documentation.svelte';
-    import { Button } from '$lib/components/ui/button/index.js';
-    import { Skeleton } from '$lib/components/ui/skeleton';
+    import { Documentation } from '#lib/helpers/classes/Documentation.svelte';
+    import { Button } from '#lib/components/ui/button/index.js';
+    import { Skeleton } from '#lib/components/ui/skeleton';
     import { ArrowRightIcon, HouseIcon, TagIcon } from '@lucide/svelte';
     import { resolve } from '$app/paths';
     import { MetaTags } from 'svelte-meta-tags';

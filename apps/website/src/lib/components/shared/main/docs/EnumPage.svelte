@@ -4,11 +4,11 @@
     import TableOfContents from '../utils/TableOfContents.svelte';
     import DocAccordion from '../utils/DocAccordion.svelte';
     import { KeyIcon } from '@lucide/svelte';
-    import { documentationState } from '$lib/helpers/contexts';
-    import { proseClasses } from '$lib/helpers/constants';
+    import { documentationState } from '#lib/helpers/contexts';
+    import { proseClasses } from '#lib/helpers/constants';
     import Markdown from '../utils/Markdown.svelte';
     import TokensCodeBlock from '../utils/TokensCodeBlock.svelte';
-    import { HumanizedTypeDef } from '$lib/helpers/classes/humanized/HumanizedTypeDef';
+    import { HumanizedTypeDef } from '#lib/helpers/classes/humanized/HumanizedTypeDef';
     import SourceButton from '../utils/SourceButton.svelte';
     import { Separator } from '../../../ui/separator';
 

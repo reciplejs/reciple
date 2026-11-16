@@ -52,5 +52,8 @@
 		"shiki": "^4.6.0",
 		"svelte-meta-tags": "^5.0.3",
 		"unist-util-visit": "^5.2.0"
+	},
+  "imports": {
+		"#lib/*": "./src/lib/*"
 	}
 }

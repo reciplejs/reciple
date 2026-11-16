@@ -1,8 +1,8 @@
 <script lang="ts">
     import type { TsTypeDef } from '@deno/doc';
-    import { documentationState } from '$lib/helpers/contexts';
+    import { documentationState } from '#lib/helpers/contexts';
     import HumanizedTokens from './HumanizedTokens.svelte';
-    import { HumanizedTypeDef } from '$lib/helpers/classes/humanized/HumanizedTypeDef';
+    import { HumanizedTypeDef } from '#lib/helpers/classes/humanized/HumanizedTypeDef';
 
     let {
         types

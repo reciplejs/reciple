@@ -1,7 +1,7 @@
 <script lang="ts">
     import { resolve } from '$app/paths';
-    import { Links } from "$lib/helpers/constants";
-    import { Button } from '$lib/components/ui/button';
+    import { Links } from "#lib/helpers/constants";
+    import { Button } from '#lib/components/ui/button';
     import SquareArrowOutUpRightIcon from '@lucide/svelte/icons/square-arrow-out-up-right';
 </script>
 
@@ -28,7 +28,7 @@
             </div>
         </div>
         <div class="flex items-center md:justify-center lg:justify-start justify-start lg:max-w-lg md:max-w-sm w-full">
-            {#await import('$lib/components/shared/home/PackageManagerCommand.svelte') then { default: PackageManagerCommand }}
+            {#await import('#lib/components/shared/home/PackageManagerCommand.svelte') then { default: PackageManagerCommand }}
                 <PackageManagerCommand class="md:max-w-xl lg:w-full w-full bg-secondary/50"/>
             {/await}
         </div>

@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { DropdownMenu as DropdownMenuPrimitive } from "bits-ui";
 	import CircleIcon from "@lucide/svelte/icons/circle";
-	import { cn, type WithoutChild } from "$lib/helpers/utils.js";
+	import { cn, type WithoutChild } from "#lib/helpers/utils.js";
 
 	let {
 		ref = $bindable(null),

@@ -1,8 +1,8 @@
 import { error, redirect } from '@sveltejs/kit';
-import { DocType, type SidebarData } from '$lib/helpers/types.js';
+import { DocType, type SidebarData } from '#lib/helpers/types.js';
 import { resolve } from '$app/paths';
-import { DocTypeIcons } from '$lib/helpers/constants.js';
-import { Documentation } from '$lib/helpers/classes/Documentation.svelte.js';
+import { DocTypeIcons } from '#lib/helpers/constants.js';
+import { Documentation } from '#lib/helpers/classes/Documentation.svelte.js';
 import type { DocNodeKind } from '@deno/doc';
 import { PackageIcon, TagIcon } from '@lucide/svelte';
 import { definePageMetaTags } from 'svelte-meta-tags';

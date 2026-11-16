@@ -3,9 +3,9 @@
 	import SelectPortal from "./select-portal.svelte";
 	import SelectScrollUpButton from "./select-scroll-up-button.svelte";
 	import SelectScrollDownButton from "./select-scroll-down-button.svelte";
-	import { cn, type WithoutChild } from "$lib/helpers/utils.js";
+	import { cn, type WithoutChild } from "#lib/helpers/utils.js";
 	import type { ComponentProps } from "svelte";
-	import type { WithoutChildrenOrChild } from "$lib/helpers/utils.js";
+	import type { WithoutChildrenOrChild } from "#lib/helpers/utils.js";
 
 	let {
 		ref = $bindable(null),

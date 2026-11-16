@@ -1,7 +1,7 @@
 <script lang="ts">
-    import '$lib/styles/markdown.css';
+    import '#lib/styles/markdown.css';
     import { compile, escapeSvelte, type MdsvexCompileOptions } from 'mdsvex';
-    import { highlighter, themes } from '$lib/helpers/utils';
+    import { highlighter, themes } from '#lib/helpers/utils';
     import rehypeSlug from 'rehype-slug';
     import rehypeExternalLinks from 'rehype-external-links';
     import rehypeAutolinkHeadings from 'rehype-autolink-headings';

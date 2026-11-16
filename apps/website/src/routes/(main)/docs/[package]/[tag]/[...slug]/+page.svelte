@@ -1,17 +1,17 @@
 <script lang="ts">
     import { onMount } from 'svelte';
-    import { documentationState, searchDialogState } from '$lib/helpers/contexts.js';
+    import { documentationState, searchDialogState } from '#lib/helpers/contexts.js';
     import { page } from '$app/state';
-    import ClassPage from '$lib/components/shared/main/docs/ClassPage.svelte';
-    import NamespacePage from '$lib/components/shared/main/docs/NamespacePage.svelte';
-    import EnumPage from '$lib/components/shared/main/docs/EnumPage.svelte';
-    import InterfacePage from '$lib/components/shared/main/docs/InterfacePage.svelte';
-    import FunctionPage from '$lib/components/shared/main/docs/FunctionPage.svelte';
-    import TypeAliasPage from '$lib/components/shared/main/docs/TypeAliasPage.svelte';
-    import VariablePage from '$lib/components/shared/main/docs/VariablePage.svelte';
-    import { proseClasses } from '$lib/helpers/constants';
-    import Markdown from '$lib/components/shared/main/utils/Markdown.svelte';
-    import SearchDialog, { fromSidebarGroups, type SearchData } from '$lib/components/shared/main/SearchDialog.svelte';
+    import ClassPage from '#lib/components/shared/main/docs/ClassPage.svelte';
+    import NamespacePage from '#lib/components/shared/main/docs/NamespacePage.svelte';
+    import EnumPage from '#lib/components/shared/main/docs/EnumPage.svelte';
+    import InterfacePage from '#lib/components/shared/main/docs/InterfacePage.svelte';
+    import FunctionPage from '#lib/components/shared/main/docs/FunctionPage.svelte';
+    import TypeAliasPage from '#lib/components/shared/main/docs/TypeAliasPage.svelte';
+    import VariablePage from '#lib/components/shared/main/docs/VariablePage.svelte';
+    import { proseClasses } from '#lib/helpers/constants';
+    import Markdown from '#lib/components/shared/main/utils/Markdown.svelte';
+    import SearchDialog, { fromSidebarGroups, type SearchData } from '#lib/components/shared/main/SearchDialog.svelte';
     import Fuse from 'fuse.js';
 
     let { data } = $props();

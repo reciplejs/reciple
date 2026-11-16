@@ -1,6 +1,6 @@
 import { resolve } from '$app/paths';
 import { error, redirect } from '@sveltejs/kit';
-import { Documentation } from '$lib/helpers/classes/Documentation.svelte';
+import { Documentation } from '#lib/helpers/classes/Documentation.svelte';
 
 export async function load(data) {
     if (!data.url.searchParams.has('first')) return;

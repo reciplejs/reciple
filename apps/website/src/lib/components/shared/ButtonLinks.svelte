@@ -1,14 +1,14 @@
 <script lang="ts">
-    import type { ButtonGroupOrientation } from '$lib/components/ui/button-group/button-group.svelte';
-    import { ButtonGroup } from '$lib/components/ui/button-group';
-    import { Button } from '$lib/components/ui/button';
-    import { Links } from '$lib/helpers/constants';
+    import type { ButtonGroupOrientation } from '#lib/components/ui/button-group/button-group.svelte';
+    import { ButtonGroup } from '#lib/components/ui/button-group';
+    import { Button } from '#lib/components/ui/button';
+    import { Links } from '#lib/helpers/constants';
     import { mode, toggleMode } from 'mode-watcher';
     import SiDiscord from '@icons-pack/svelte-simple-icons/icons/SiDiscord';
     import SiGithub from '@icons-pack/svelte-simple-icons/icons/SiGithub';
     import SunIcon from '@lucide/svelte/icons/sun';
     import MoonIcon from '@lucide/svelte/icons/moon';
-    import type { WithElementRef } from '$lib/helpers/utils';
+    import type { WithElementRef } from '#lib/helpers/utils';
     import type { HTMLAttributes } from 'svelte/elements';
 
     let props: WithElementRef<HTMLAttributes<HTMLDivElement>> & {
