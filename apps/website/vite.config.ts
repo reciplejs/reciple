@@ -72,7 +72,11 @@ export default defineConfig({
                 })
             ],
             adapter: adapter(),
-            extensions: ['.svelte', '.svx', '.md']
+            extensions: ['.svelte', '.svx', '.md'],
+            // TODO: Deprecated
+            alias: {
+                $lib: '/src/lib'
+            }
         })
     ]
 });
