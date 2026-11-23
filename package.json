@@ -34,7 +34,7 @@
     "catalog": {
       "@prtty/print": "^1.2.0",
       "@prtty/prtty": "^1.2.0",
-      "@sapphire/shapeshift": "^6.0.0",
+      "@sapphire/shapeshift": "^6.0.1",
       "@types/node": "^26.6.6",
       "discord.js": "^14.28.1",
       "pkg-types": "^2.4.0",
