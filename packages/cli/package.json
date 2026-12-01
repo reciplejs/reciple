@@ -1,0 +1,54 @@
+{
+  "name": "@reciple/cli",
+  "version": "10.3.3",
+  "license": "LGPL-3.0-only",
+  "description": "The CLI for reciple",
+  "module": "./dist/index.mjs",
+  "types": "./dist/index.d.mts",
+  "bin": "./dist/bin/reciple.mjs",
+  "type": "module",
+  "exports": {
+    ".": {
+      "import": "./dist/index.mjs",
+      "types": "./dist/index.d.mts"
+    },
+    "./jsx-runtime": {
+      "import": "./dist/helpers/jsx-runtime.mjs",
+      "types": "./dist/helpers/jsx-runtime.d.mts"
+    }
+  },
+  "files": [
+    "dist",
+    "assets",
+    "README.md"
+  ],
+  "scripts": {
+    "clean": "rimraf ./dist",
+    "build": "tsdown --config-loader unrun",
+    "docs": "deno doc --json --sloppy-imports ./src/index.ts > docs.json",
+    "check": "tsc --noEmit",
+    "prepack": "bun run build"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/reciplejs/reciple",
+    "directory": "packages/reciple"
+  },
+  "dependencies": {},
+  "devDependencies": {},
+  "peerDependencies": {
+    "@reciple/core": "workspace:^",
+    "discord.js": "catalog:"
+  },
+  "peerDependenciesMeta": {
+    "@reciple/core": {
+      "optional": false
+    },
+    "discord.js": {
+      "optional": false
+    }
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}
