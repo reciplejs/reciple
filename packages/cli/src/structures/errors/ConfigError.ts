@@ -1,3 +1,3 @@
-export class ConfigError extends Error {
-    public name: string = 'ConfigError';
-}
+import { RecipleError } from '@reciple/core';
+
+export class ConfigLoaderError extends RecipleError {}

@@ -1,3 +1,4 @@
+import path from 'node:path';
 
 export class RuntimeEnvironment {
     public static stopping: boolean = false;
@@ -12,5 +13,15 @@ export namespace RuntimeEnvironment {
         if (process.versions.node) return 'node';
 
         return null;
+    }
+
+    export interface IsPathOutsideOptions {
+        path: string;
+        dir: string;
+    }
+
+    export function isPathOutside(options: IsPathOutsideOptions): boolean {
+        const relative = path.relative(options.dir, options.path);
+        return relative.startsWith('..') || path.isAbsolute(relative);
     }
 }

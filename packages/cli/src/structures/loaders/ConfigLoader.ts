@@ -2,7 +2,7 @@ import type { JitiResolveOptions } from 'jiti';
 import { ModuleLoader } from './ModuleLoader.js';
 import type { Logger } from '@prtty/print';
 import type { Client, Config } from '@reciple/core';
-import { ConfigError } from '../errors/ConfigError.js';
+import { ConfigLoaderError } from '../errors/ConfigError.js';
 import type { ShardingManagerOptions } from 'discord.js';
 import path from 'node:path';
 import { CLI } from '../utils/CLI.js';
@@ -27,7 +27,7 @@ export class ConfigLoader {
 
     public get data(): ConfigLoader.Data {
         if (!this._data) {
-            throw new ConfigError(`No config data loaded. Please load the config file first.`);
+            throw new ConfigLoaderError(`No config data loaded. Please load the config file first.`);
         }
 
         return this._data;
@@ -64,7 +64,7 @@ export class ConfigLoader {
         const stats = await stat(options.filepath).catch(() => null);
 
         if (stats?.isFile() && !options.overwrite) {
-            throw new ConfigError(`Config file already exists.`);
+            throw new ConfigLoaderError(`Config file already exists.`);
         }
 
         const directory = path.dirname(options.filepath);

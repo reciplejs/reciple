@@ -6,6 +6,8 @@ import type { AnyModule } from '../../helpers/types.js';
 const moduleFilepathSymbol: unique symbol = Symbol('filepath');
 
 export class BaseModule implements BaseModule.Data {
+    public static readonly filepathSymbol: symbol = moduleFilepathSymbol;
+
     private readonly [moduleFilepathSymbol]?: string;
 
     public readonly id: string = DiscordSnowflake.generate().toString();

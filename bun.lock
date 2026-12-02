@@ -80,6 +80,7 @@
       "dependencies": {
         "@prtty/print": "catalog:",
         "jiti": "^2.7.0",
+        "tinyglobby": "^0.2.17",
       },
       "peerDependencies": {
         "@reciple/core": "workspace:^",
