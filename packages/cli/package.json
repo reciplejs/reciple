@@ -34,7 +34,10 @@
     "url": "https://github.com/reciplejs/reciple",
     "directory": "packages/reciple"
   },
-  "dependencies": {},
+  "dependencies": {
+    "@prtty/print": "catalog:",
+    "jiti": "^2.7.0"
+  },
   "devDependencies": {},
   "peerDependencies": {
     "@reciple/core": "workspace:^",
