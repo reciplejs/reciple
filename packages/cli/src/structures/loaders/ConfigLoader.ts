@@ -1,4 +1,3 @@
-import type { JitiResolveOptions } from 'jiti';
 import { ModuleLoader } from './ModuleLoader.js';
 import type { Logger } from '@prtty/print';
 import type { Client, Config } from '@reciple/core';
@@ -35,8 +34,8 @@ export class ConfigLoader {
 
     public constructor(public readonly filepath: string) {}
 
-    public async load(jiti?: JitiResolveOptions): Promise<this> {
-        this._data = await ModuleLoader.import({ file: this.filepath, jiti }) ?? null;
+    public async load(options?: Omit<ModuleLoader.ImportModuleOptions, 'file'>): Promise<this> {
+        this._data = await ModuleLoader.import({ file: this.filepath, ...options }) ?? null;
         return this;
     }
 

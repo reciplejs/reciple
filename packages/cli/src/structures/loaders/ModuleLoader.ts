@@ -1,4 +1,4 @@
-import { createJiti, type JitiResolveOptions } from 'jiti';
+import { createJiti, type JitiOptions, type JitiResolveOptions } from 'jiti';
 import { RuntimeEnvironment } from '../utils/RuntimeEnvironment.js';
 import path from 'node:path';
 import EventEmitter from 'node:events';
@@ -29,7 +29,6 @@ export class ModuleLoader extends EventEmitter<ModuleLoader.Events> {
     public readonly rootDir: string;
     public readonly modules: string[];
     public readonly ignore?: string[];
-    public readonly jiti: JitiResolveOptions;
 
     public constructor(options?: ModuleLoader.Options) {
         super();
@@ -38,7 +37,6 @@ export class ModuleLoader extends EventEmitter<ModuleLoader.Events> {
         this.rootDir = options?.rootDir ?? process.cwd();
         this.modules = options?.modules ?? [];
         this.ignore = options?.ignore;
-        this.jiti = options?.jiti ?? {};
     }
 
     public async resolve(filepaths: string[]): Promise<AnyModule[]> {
@@ -50,7 +48,7 @@ export class ModuleLoader extends EventEmitter<ModuleLoader.Events> {
             try {
                 this.emit('resolving', filepath);
 
-                const resolved = await this.importModule(filepath);
+                const resolved = await this.importModule({ file: filepath });
 
                 Object.assign(resolved, { [BaseModule.filepathSymbol]: filepath });
                 modules.push(resolved);
@@ -114,14 +112,23 @@ export class ModuleLoader extends EventEmitter<ModuleLoader.Events> {
         return Array.from(filepaths);
     }
 
-    public async importModule(filepath: string): Promise<AnyModule> {
-        const stats = await stat(filepath).catch(() => undefined);
+    public async importModule(options: ModuleLoader.ImportModuleOptions): Promise<AnyModule> {
+        const stats = await stat(options.file).catch(() => undefined);
 
         if (!stats) {
-            throw new ModuleLoaderError(`Module not found: ${colors.cyan(filepath)}`);
+            throw new ModuleLoaderError(`Module not found: ${colors.cyan(options.file)}`);
         }
 
-        const data = await ModuleLoader.import<AnyModule|AnyModuleData|undefined>({ file: filepath, jiti: this.jiti });
+        const data = await ModuleLoader.import<AnyModule|AnyModuleData|undefined>({
+            ...options,
+            jiti: {
+                jsx: {
+                    importSource: '@reciple/jsx',
+                    runtime: 'automatic'
+                },
+                ...options.jiti
+            }
+        });
 
         if (BaseModule.isModule(data)) {
             return data;
@@ -139,7 +146,7 @@ export class ModuleLoader extends EventEmitter<ModuleLoader.Events> {
                         case CommandType.ContextMenu:
                             return ContextMenuCommandModule.from(data);
                         default:
-                            throw new ModuleLoaderError(`Unknown command type from module: ${colors.cyan(filepath)}`);
+                            throw new ModuleLoaderError(`Unknown command type from module: ${colors.cyan(options.file)}`);
                     }
                 case ModuleType.Event:
                     EventModuleValidator.isValid(data);
@@ -170,18 +177,11 @@ export class ModuleLoader extends EventEmitter<ModuleLoader.Events> {
     }
 
     public static async import<T = unknown>(options: ModuleLoader.ImportModuleOptions): Promise<T> {
-        switch (RuntimeEnvironment.get()) {
-            case 'bun':
-                return import(`file://${path.resolve(options.file)}`);
-            case 'deno':
-            case 'node':
-            default:
-                return createJiti(path.resolve(path.dirname(options.file)))
-                    .import<T>(
-                        `./${path.basename(options.file)}`,
-                        { default: true, try: true, ...options.jiti }
-                    );
-        }
+        return createJiti(path.resolve(path.dirname(options.file)), options.jiti)
+            .import<T>(
+                `./${path.basename(options.file)}`,
+                { default: true, try: true, ...options.resolve }
+            );
     }
 }
 
@@ -190,7 +190,6 @@ export namespace ModuleLoader {
         rootDir?: string;
         modules?: string[];
         ignore?: string[];
-        jiti?: JitiResolveOptions;
         logger?: Logger;
     }
 
@@ -205,6 +204,7 @@ export namespace ModuleLoader {
 
     export interface ImportModuleOptions {
         file: string;
-        jiti?: JitiResolveOptions;
+        jiti?: JitiOptions;
+        resolve?: JitiResolveOptions;
     }
 }
