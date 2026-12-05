@@ -6,6 +6,8 @@ import type { ShardingManagerOptions } from 'discord.js';
 import path from 'node:path';
 import { CLI } from '../utils/CLI.js';
 import { copyFile, mkdir, readdir, stat } from 'node:fs/promises';
+import type { EventListenerManager } from '../managers/EventListenerManager.js';
+import type { ModuleManager } from '../managers/ModuleManager.js';
 
 declare module "@reciple/core" {
     interface Config {
@@ -15,8 +17,8 @@ declare module "@reciple/core" {
     }
 
     interface Client {
-        // TODO: Add proper typing for module manager
-        modules: unknown;
+        events: EventListenerManager;
+        modules: ModuleManager;
         logger: Logger;
     }
 }

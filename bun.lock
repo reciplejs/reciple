@@ -79,6 +79,7 @@
       "bin": "./dist/bin/reciple.mjs",
       "dependencies": {
         "@prtty/print": "catalog:",
+        "@reciple/utils": "workspace:^",
         "jiti": "^2.7.0",
         "tinyglobby": "^0.2.17",
       },
