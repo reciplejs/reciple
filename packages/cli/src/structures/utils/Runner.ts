@@ -46,6 +46,8 @@ export class Runner {
             throw new Error('Client not initialized.');
         }
 
+        EventListenerManager.registerModuleEventListeners(this.client);
+
         Object.assign(this.client, {
             _onBeforeLogin: async () => {
                 this.logger?.debug('Enabling modules...');

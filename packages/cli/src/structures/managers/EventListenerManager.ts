@@ -2,6 +2,9 @@ import { CommandType, type Client, type CommandManager } from '@reciple/core';
 import type EventEmitter from 'node:events';
 import { colors } from '@prtty/prtty';
 import { Format } from '@reciple/utils';
+import type { ModuleManager } from './ModuleManager.js';
+import type { ModuleLoader } from '../loaders/ModuleLoader.js';
+import { BaseModule } from '../modules/BaseModule.js';
 
 export class EventListenerManager {
     public registeredEvents: EventListenerManager.RegisteredEvent[] = [];
@@ -65,6 +68,44 @@ export namespace EventListenerManager {
         emitter: EventEmitter;
         once?: boolean;
         onEvent: (...args: any) => any;
+    }
+
+    export function registerModuleEventListeners(client: Client, moduleLoader?: ModuleLoader) {
+        const defineModuleManagerEvent = <E extends keyof ModuleManager.Events>(event: E, onEvent: (...args: ModuleManager.Events[E]) => any): RegisteredEvent => ({ emitter: client.modules, event, onEvent });
+        const defineClientEvent = <E extends keyof Client.Events>(event: E, onEvent: (...args: Client.Events[E]) => any): RegisteredEvent => ({ emitter: client, event, onEvent });
+
+        const events: RegisteredEvent[] = [
+            defineModuleManagerEvent('beforeEnable', (module) => client.logger?.log(`Enabling module ${colors.cyan(`"${BaseModule.getFilepath(module) || module.id}"`)}`)),
+            defineModuleManagerEvent('enabled', (module) => client.logger?.log(`Enabled module ${colors.cyan(`"${BaseModule.getFilepath(module) || module.id}"`)}`)),
+            defineModuleManagerEvent('beforeReady', (module) => client.logger?.log(`Preparing module ${colors.cyan(`"${BaseModule.getFilepath(module) || module.id}"`)}`)),
+            defineModuleManagerEvent('ready', (module) => client.logger?.log(`Ready module ${colors.cyan(`"${BaseModule.getFilepath(module) || module.id}"`)}`)),
+            defineModuleManagerEvent('beforeDisable', (module) => client.logger?.log(`Disabling module ${colors.cyan(`"${BaseModule.getFilepath(module) || module.id}"`)}`)),
+            defineModuleManagerEvent('disabled', (module) => client.logger?.log(`Disabled module ${colors.cyan(`"${BaseModule.getFilepath(module) || module.id}"`)}`)),
+            defineModuleManagerEvent('enableError', (module, error) => client.logger?.error(`Failed to enable module ${colors.cyan(`"${BaseModule.getFilepath(module) || module.id}"`)}:`, error)),
+            defineModuleManagerEvent('readyError', (module, error) => client.logger?.error(`Failed to ready module ${colors.cyan(`"${BaseModule.getFilepath(module) || module.id}"`)}:`, error)),
+            defineModuleManagerEvent('disableError', (module, error) => client.logger?.error(`Failed to disable module ${colors.cyan(`"${BaseModule.getFilepath(module) || module.id}"`)}:`, error)),
+            defineClientEvent('debug', (message) => client.logger?.debug(message)),
+        ];
+
+        for (const event of events) {
+            client.events.register(event);
+        }
+    }
+
+    export function registerModuleLoaderEvents(client: Client, moduleLoader: ModuleLoader) {
+        const defineModuleLoaderEvent = <E extends keyof ModuleLoader.Events>(event: E, onEvent: (...args: ModuleLoader.Events[E]) => any): RegisteredEvent => ({ emitter: moduleLoader, event, onEvent });
+
+        const events: RegisteredEvent[] = [
+            defineModuleLoaderEvent('resolvingMany', () => client.logger?.log(colors.green('🔍 Resolving modules...'))),
+            defineModuleLoaderEvent('resolvedMany', (modules) => client.logger?.log(colors.green(`✅ Resolved ${modules.length} ${Format.plural(modules.length, 'module')}.`))),
+            defineModuleLoaderEvent('resolving', (filepath) => client.logger?.debug(`Resolving module ${colors.cyan(`"${filepath}"`)}`)),
+            defineModuleLoaderEvent('resolved', (module) => client.logger?.debug(`Resolved module ${colors.cyan(`"${BaseModule.getFilepath(module) || module.id}"`)}`)),
+            defineModuleLoaderEvent('resolveError', (error) => client.logger?.error(`Failed to resolve module:`, error)),
+        ];
+
+        for (const event of events) {
+            client.events.register(event);
+        }
     }
 
     export function registerCommandsEventListeners(client: Client) {

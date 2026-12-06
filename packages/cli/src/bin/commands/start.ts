@@ -2,6 +2,7 @@ import { defineCommand } from 'citty';
 import { RuntimeEnvironment } from '../../structures/utils/RuntimeEnvironment.js';
 import { Runner } from '../../structures/utils/Runner.js';
 import { ModuleLoader } from '../../structures/loaders/ModuleLoader.js';
+import { EventListenerManager } from '../../structures/managers/EventListenerManager.js';
 
 export default defineCommand({
     meta: {
@@ -32,6 +33,9 @@ export default defineCommand({
         await runner.load({ token: ctx.args.token });
 
         const moduleLoader = new ModuleLoader(runner.config?.modules);
+
+        EventListenerManager.registerModuleLoaderEvents(runner.client!, moduleLoader);
+
         const files = await moduleLoader.scan();
         const modules = await moduleLoader.resolve(files);
 
