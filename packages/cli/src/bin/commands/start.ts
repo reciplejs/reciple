@@ -44,6 +44,6 @@ export default defineCommand({
 
         runner.client?.modules.add(modules);
 
-        await runner.login();
+        await runner.start();
     }
 });

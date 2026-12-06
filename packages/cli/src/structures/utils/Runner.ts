@@ -8,6 +8,8 @@ import { ModuleManager } from '../managers/ModuleManager.js';
 import { EventListenerManager } from '../managers/EventListenerManager.js';
 import { colors } from '@prtty/prtty';
 import { useClient, useLogger } from '../../helpers/hooks.js';
+import { RuntimeEnvironment } from './RuntimeEnvironment.js';
+import { setTimeout } from 'node:timers/promises';
 
 export class Runner {
     public config?: Config;
@@ -15,6 +17,8 @@ export class Runner {
     public logger?: Logger;
     public sharding?: ShardingManagerOptions;
     public token?: string;
+
+    private _stopping: boolean = false;
 
     public async load(options?: Runner.LoadOptions): Promise<void> {
         const config = options?.config ?? await ConfigLoader.find() ?? undefined;
@@ -41,10 +45,12 @@ export class Runner {
         Reflect.set(useLogger, 'logger', this.logger);
     }
 
-    public async login(): Promise<void> {
+    public async start(): Promise<void> {
         if (!this.client) {
             throw new Error('Client not initialized.');
         }
+
+        this._stopping = false;
 
         EventListenerManager.registerModuleEventListeners(this.client);
 
@@ -92,6 +98,8 @@ export class Runner {
                             `${missingIntents.map(s => `  • ${colors.redBright(s)}`).join('\n')}`
                         );
                     }
+
+                    process.stdin.resume();
                 });
             },
             _onBeforeDestroy: async () => {
@@ -101,10 +109,41 @@ export class Runner {
 
         this.logger?.debug('Logging in...');
         await this.client.login(this.token);
+
+
+        this.client.events.register({
+            event: RuntimeEnvironment.exitEvents,
+            emitter: process,
+            once: true,
+            onEvent: signal => !this._stopping && this.exit({ signal, exitProcess: true })
+        });
     }
 
-    public async destroy(): Promise<void> {
+    public async exit(options?: Runner.ExitOptions): Promise<void> {
+        const signal = options?.signal;
+        const exitCode = typeof options?.exitProcess === 'number'
+            ? options?.exitProcess
+            : options?.exitProcess
+                ? 0
+                : undefined;
+
+        if (this._stopping) return;
+
+        this._stopping = true;
+
+        this.logger?.warn(`Received exit signal: ${signal || 'unknown'}`);
+
         await this.client?.destroy();
+        this.client?.events.unregisterAll();
+
+        await setTimeout(10);
+
+        this.logger?.warn(`Process exited. ${colors.yellow(`(${signal || 'unknown'}) ${signal ? RuntimeEnvironment.exitEventsDescription[signal] : ''}`)}`);
+        this.logger?.closeFileWriteStream();
+
+        if (exitCode !== undefined) {
+            process.exit(exitCode);
+        }
     }
 }
 
@@ -112,5 +151,10 @@ export namespace Runner {
     export interface LoadOptions {
         config?: ConfigLoader;
         token?: string;
+    }
+
+    export interface ExitOptions {
+        signal?: NodeJS.Signals;
+        exitProcess?: boolean|number;
     }
 }

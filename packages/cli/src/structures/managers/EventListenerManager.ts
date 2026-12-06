@@ -12,10 +12,16 @@ export class EventListenerManager {
     public register(event: EventListenerManager.RegisteredEvent): this {
         event.onEvent = event.onEvent.bind(event);
 
+        const events = Array.isArray(event.event) ? event.event : [event.event];
+
         if (event.once) {
-            event.emitter.once(event.event, event.onEvent);
+            for (const e of events) {
+                event.emitter.once(e, event.onEvent);
+            }
         } else {
-            event.emitter.on(event.event, event.onEvent);
+            for (const e of events) {
+                event.emitter.on(e, event.onEvent);
+            }
         }
 
         this.registeredEvents.push(event);
@@ -23,7 +29,12 @@ export class EventListenerManager {
     }
 
     public unregister(event: EventListenerManager.RegisteredEvent): this {
-        event.emitter.removeListener(event.event, event.onEvent);
+        const events = Array.isArray(event.event) ? event.event : [event.event];
+
+        for (const e of events) {
+            event.emitter.removeListener(e, event.onEvent);
+        }
+
         this.registeredEvents = this.registeredEvents.filter(e => e !== event);
         return this;
     }
@@ -33,38 +44,11 @@ export class EventListenerManager {
         this.registeredEvents = [];
         return this;
     }
-
-    public registerProcessExitEvents(listener: (signal: NodeJS.Signals) => any): this {
-        for (const event of EventListenerManager.processExitEvents) {
-            this.register({ emitter: process, event, onEvent: listener });
-        }
-
-        return this;
-    }
-
-    public unregisterProcessExitEvents(listener: (signal: NodeJS.Signals) => any): this {
-        for (const event of EventListenerManager.processExitEvents) {
-            this.unregister({ emitter: process, event, onEvent: listener });
-        }
-
-        return this;
-    }
 }
 
 export namespace EventListenerManager {
-    export const processExitEvents = [
-        'SIGHUP',
-        'SIGINT',
-        'SIGQUIT',
-        'SIGABRT',
-        'SIGALRM',
-        'SIGTERM',
-        'SIGBREAK',
-        'SIGUSR2',
-    ];
-
     export interface RegisteredEvent {
-        event: string|symbol;
+        event: string|symbol|(string|symbol)[];
         emitter: EventEmitter;
         once?: boolean;
         onEvent: (...args: any) => any;

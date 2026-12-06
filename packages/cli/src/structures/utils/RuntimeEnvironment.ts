@@ -5,16 +5,34 @@ import type { PackageJson } from '@reciple/utils';
 
 const pkgJSON = await import('../../../package.json', { with: { type: 'json' } }).then(m => m.default as PackageJson);
 
-export class RuntimeEnvironment {
-    public static stopping: boolean = false;
-}
-
 export namespace RuntimeEnvironment {
     export type Type = 'node'|'deno'|'bun';
 
     export const cwd = process.cwd();
 
     export const packageJSON = pkgJSON;
+
+    export const exitEvents = [
+        'SIGHUP',
+        'SIGINT',
+        'SIGQUIT',
+        'SIGABRT',
+        'SIGALRM',
+        'SIGTERM',
+        'SIGBREAK',
+        'SIGUSR2',
+    ];
+
+    export const exitEventsDescription: Partial<Record<NodeJS.Signals, string>> = {
+        'SIGHUP': 'Terminal closed',
+        'SIGINT': 'Interrupted',
+        'SIGQUIT': 'Quit',
+        'SIGABRT': 'Aborted',
+        'SIGALRM': 'Alarm',
+        'SIGTERM': 'Terminated',
+        'SIGBREAK': 'Break',
+        'SIGUSR2': 'User signal 2'
+    };
 
     export function get(): Type|null {
         if ('isBun' in process && process.isBun && process.versions.bun) return 'bun';
@@ -23,7 +41,6 @@ export namespace RuntimeEnvironment {
 
         return null;
     }
-
     export interface IsPathOutsideOptions {
         path: string;
         dir: string;
