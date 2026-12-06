@@ -20,25 +20,6 @@ export class ModuleManager {
         for (const module of modules) {
             this.cache.set(module.id, module);
             this.emit('added', module);
-
-            if (!('moduleType' in module)) continue;
-
-            switch (module.moduleType) {
-                case ModuleType.Command:
-                    this.client.commands?.add(module);
-                    break;
-                case ModuleType.Event:
-                    this.client.events.register(module);
-                    break;
-                case ModuleType.Precondition:
-                    this.client.preconditions?.cache.set(module.id, module);
-                    break;
-                case ModuleType.Postcondition:
-                    this.client.postconditions?.cache.set(module.id, module);
-                    break;
-                default:
-                    break;
-            }
         }
     }
 
@@ -62,6 +43,25 @@ export class ModuleManager {
                 .then(() => {
                     this.emit('enabled', module);
                     enabled.set(id, module);
+
+                    if (!('moduleType' in module)) return;
+
+                    switch (module.moduleType) {
+                        case ModuleType.Command:
+                            this.client.commands?.add(module);
+                            break;
+                        case ModuleType.Event:
+                            this.client.events.register(module);
+                            break;
+                        case ModuleType.Precondition:
+                            this.client.preconditions?.cache.set(module.id, module);
+                            break;
+                        case ModuleType.Postcondition:
+                            this.client.postconditions?.cache.set(module.id, module);
+                            break;
+                        default:
+                            break;
+                    }
                 })
                 .catch(error => {
                     this.cache.delete(id);
