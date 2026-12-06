@@ -1,4 +1,4 @@
-import { logger, type Logger } from '@prtty/print';
+import { type Logger } from '@prtty/print';
 import { ConfigLoader } from '../loaders/ConfigLoader.js';
 import { CommandType, type Client, type Config } from '@reciple/core';
 import { ConfigLoaderError } from '../errors/ConfigError.js';
@@ -7,6 +7,7 @@ import { Format, resolveEnvProtocol } from '@reciple/utils';
 import { ModuleManager } from '../managers/ModuleManager.js';
 import { EventListenerManager } from '../managers/EventListenerManager.js';
 import { colors } from '@prtty/prtty';
+import { useClient, useLogger } from '../../helpers/hooks.js';
 
 export class Runner {
     public config?: Config;
@@ -36,8 +37,8 @@ export class Runner {
         this.client.modules = new ModuleManager(this.client);
         this.client.events = new EventListenerManager();
 
-        globalThis.useClient = () => this.client!;
-        globalThis.useLogger = () => this.logger ?? logger;
+        Reflect.set(useClient, 'client', this.client);
+        Reflect.set(useLogger, 'logger', this.logger);
     }
 
     public async login(): Promise<void> {

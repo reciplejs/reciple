@@ -2,6 +2,7 @@ import type { Client } from '@reciple/core';
 import { DiscordSnowflake } from '@sapphire/snowflake';
 import { hasMixin } from 'ts-mixer';
 import type { AnyModule } from '../../helpers/types.js';
+import { useClient } from '../../helpers/hooks.js';
 
 const moduleFilepathSymbol: unique symbol = Symbol('filepath');
 

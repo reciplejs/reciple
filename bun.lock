@@ -129,8 +129,8 @@
         "@sapphire/snowflake": "^4.0.0",
       },
       "peerDependencies": {
+        "@reciple/cli": "workspace:^",
         "discord.js": "catalog:",
-        "reciple": "workspace:^",
       },
     },
     "packages/reciple": {

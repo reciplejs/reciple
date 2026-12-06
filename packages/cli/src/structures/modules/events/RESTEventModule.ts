@@ -1,3 +1,4 @@
+import { useClient } from '../../../helpers/hooks.js';
 import { EventModule } from './EventModule.js';
 import type { REST, RestEventsMap } from 'discord.js';
 

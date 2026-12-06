@@ -1,5 +1,5 @@
 import { type Interaction, type CacheType, type Awaitable, Collection } from 'discord.js';
-import { ClientEventModule, type AnyModule } from 'reciple';
+import { ClientEventModule, useLogger, type AnyModule } from '@reciple/cli';
 import { InteractionListener } from '../InteractionListener.js';
 import { InteractionListenerType } from '../../helpers/constants.js';
 
