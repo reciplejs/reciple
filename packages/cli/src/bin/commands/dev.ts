@@ -75,6 +75,9 @@ export default defineCommand({
             immediate: true
         });
 
-        watcher.on('all', onStart);
+        watcher.on('all', () => {
+            console.clear();
+            onStart();
+        });
     }
 });
