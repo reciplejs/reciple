@@ -31,8 +31,6 @@ export class CommandManager {
     public add<T extends CommandType>(data: AnyCommandResolvable<T>): this {
         const command = CommandManager.isCommand(data) ? data : Utils.createCommandInstance(data) as AnyCommand<T>;
 
-        console.log(`Command added: ${CommandManager.isCommand(data)}`, command == data);
-
         if (this.cache.get(command.id)) throw new RecipleError(RecipleError.Code.CommandAlreadyExists(command));
 
         this.cache.set(command.id, command);
