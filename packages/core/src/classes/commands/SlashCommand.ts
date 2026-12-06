@@ -74,6 +74,7 @@ export namespace SlashCommand {
         try {
             await command.execute(data);
         } catch (error) {
+            console.error(error);
             const results = await client.postconditions.execute({
                 data: {
                     reason: CommandPostconditionReason.Error,

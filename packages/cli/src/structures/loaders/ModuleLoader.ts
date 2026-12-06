@@ -35,13 +35,7 @@ export class ModuleLoader extends EventEmitter<ModuleLoader.Events> {
         this.rootDir = options?.rootDir ? path.resolve(options.rootDir) : process.cwd();
         this.modules = options?.modules ?? [];
         this.ignore = options?.ignore;
-        this.jiti = createJiti(this.rootDir, {
-            jsx: {
-                runtime: 'automatic',
-                importSource: '@reciple/jsx'
-            },
-            ...options?.jiti,
-        });
+        this.jiti = createJiti(this.rootDir, options?.jiti);
     }
 
     public async resolve(filepaths: string[]): Promise<AnyModule[]> {

@@ -102,6 +102,10 @@ export class Runner {
         this.logger?.debug('Logging in...');
         await this.client.login(this.token);
     }
+
+    public async destroy(): Promise<void> {
+        await this.client?.destroy();
+    }
 }
 
 export namespace Runner {
