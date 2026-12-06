@@ -94,6 +94,15 @@ export class CooldownManager<A extends BaseCooldownAdapter> {
         return deleted;
     }
 
+    public destroy(): void {
+        if (this._sweeper) {
+            clearInterval(this._sweeper);
+            this._sweeper = undefined;
+        }
+
+        this.cache.clear();
+    }
+
     private _parseArray(data: Cooldown.Data[], cache: boolean = true): Cooldown[] {
         const cooldowns = data.map(data => {
             if (!cache) return new Cooldown(this.client, data);

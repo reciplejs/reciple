@@ -18,7 +18,7 @@ export class Runner {
     public sharding?: ShardingManagerOptions;
     public token?: string;
 
-    private _stopping: boolean = false;
+    public stopping: boolean = false;
 
     public async load(options?: Runner.LoadOptions): Promise<void> {
         const config = options?.config ?? await ConfigLoader.find() ?? undefined;
@@ -27,7 +27,11 @@ export class Runner {
             throw new ConfigLoaderError('No config found.');
         }
 
-        await config.load();
+        await config.load({
+            jiti: {
+                moduleCache: options?.cache
+            }
+        });
 
         this.config = config.data.config;
         this.client = config.data.client;
@@ -50,7 +54,7 @@ export class Runner {
             throw new Error('Client not initialized.');
         }
 
-        this._stopping = false;
+        this.stopping = false;
 
         EventListenerManager.registerModuleEventListeners(this.client);
 
@@ -115,7 +119,7 @@ export class Runner {
             event: RuntimeEnvironment.exitEvents,
             emitter: process,
             once: true,
-            onEvent: signal => !this._stopping && this.exit({ signal, exitProcess: true })
+            onEvent: signal => !this.stopping && this.exit({ signal, exitProcess: true })
         });
     }
 
@@ -127,9 +131,9 @@ export class Runner {
                 ? 0
                 : undefined;
 
-        if (this._stopping) return;
+        if (this.stopping) return;
 
-        this._stopping = true;
+        this.stopping = true;
 
         this.logger?.warn(`Received exit signal: ${signal || 'unknown'}`);
 
@@ -151,6 +155,7 @@ export namespace Runner {
     export interface LoadOptions {
         config?: ConfigLoader;
         token?: string;
+        cache?: boolean;
     }
 
     export interface ExitOptions {

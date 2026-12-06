@@ -136,6 +136,8 @@ export class Client<Ready extends boolean = boolean> extends DiscordJsClient<Rea
     public async destroy(): Promise<void> {
         await this._onBeforeDestroy?.(this);
 
+        this._cooldowns?.destroy();
+
         this._commands = null;
         this._cooldowns = null;
         this._preconditions = null;
