@@ -1,4 +1,9 @@
+import { existsSync, statSync } from 'node:fs';
 import path from 'node:path';
+import { RecipleError } from '@reciple/core';
+import type { PackageJson } from '@reciple/utils';
+
+const pkgJSON = await import('../../../package.json', { with: { type: 'json' } }).then(m => m.default as PackageJson);
 
 export class RuntimeEnvironment {
     public static stopping: boolean = false;
@@ -6,6 +11,10 @@ export class RuntimeEnvironment {
 
 export namespace RuntimeEnvironment {
     export type Type = 'node'|'deno'|'bun';
+
+    export const cwd = process.cwd();
+
+    export const packageJSON = pkgJSON;
 
     export function get(): Type|null {
         if ('isBun' in process && process.isBun && process.versions.bun) return 'bun';
@@ -23,5 +32,17 @@ export namespace RuntimeEnvironment {
     export function isPathOutside(options: IsPathOutsideOptions): boolean {
         const relative = path.relative(options.dir, options.path);
         return relative.startsWith('..') || path.isAbsolute(relative);
+    }
+
+    export function setCurrentDirectory(cwd?: string): void {
+        cwd ??= process.cwd();
+
+        if (!existsSync(cwd) || !statSync(cwd).isDirectory()) {
+            throw new RecipleError({
+                message: 'Cannot set current directory to a non-existent or non-directory path.'
+            });
+        }
+
+        process.chdir(cwd);
     }
 }

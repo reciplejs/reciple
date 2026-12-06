@@ -37,6 +37,8 @@
   "dependencies": {
     "@prtty/print": "catalog:",
     "@reciple/utils": "workspace:^",
+    "citty": "^0.2.2",
+    "dotenv": "^18.0.10",
     "jiti": "^2.7.0",
     "tinyglobby": "^0.2.17"
   },
