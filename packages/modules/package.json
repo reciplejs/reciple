@@ -44,6 +44,6 @@
     "access": "public"
   },
   "dependencies": {
-    "@sapphire/snowflake": "^4.0.0"
+    "@sapphire/snowflake": "catalog:"
   }
 }
