@@ -7,7 +7,6 @@
     "./src/**/*"
 , "src/.virtual"  ],
   "compilerOptions": {
-    "baseUrl": "./",
     "rootDir": "./src",
     "outDir": "./modules",
     "allowJs": true,
