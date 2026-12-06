@@ -1,8 +1,7 @@
-import { createJiti, type JitiOptions, type JitiResolveOptions } from 'jiti';
+import { createJiti, type Jiti, type JitiOptions, type JitiResolveOptions } from 'jiti';
 import { RuntimeEnvironment } from '../utils/RuntimeEnvironment.js';
 import path from 'node:path';
 import EventEmitter from 'node:events';
-import type { Logger } from '@prtty/print';
 import { CommandType, type RecipleError } from '@reciple/core';
 import type { AnyModule, AnyModuleData } from '../../helpers/types.js';
 import { glob, isDynamicPattern } from 'tinyglobby';
@@ -24,19 +23,19 @@ import { PostconditionModule } from '../modules/PostconditionModule.js';
 import { BaseModuleValidator } from '../validation/BaseModuleValidator.js';
 
 export class ModuleLoader extends EventEmitter<ModuleLoader.Events> {
-    public logger?: Logger;
-
     public readonly rootDir: string;
     public readonly modules: string[];
     public readonly ignore?: string[];
 
+    public readonly jiti: Jiti;
+
     public constructor(options?: ModuleLoader.Options) {
         super();
 
-        this.logger = options?.logger;
         this.rootDir = options?.rootDir ?? process.cwd();
         this.modules = options?.modules ?? [];
         this.ignore = options?.ignore;
+        this.jiti = createJiti(this.rootDir, options?.jiti);
     }
 
     public async resolve(filepaths: string[]): Promise<AnyModule[]> {
@@ -48,7 +47,10 @@ export class ModuleLoader extends EventEmitter<ModuleLoader.Events> {
             try {
                 this.emit('resolving', filepath);
 
-                const resolved = await this.importModule({ file: filepath });
+                const resolved = await this.jiti.import<AnyModule>(
+                    path.isAbsolute(filepath) ? `file://${filepath}` : filepath,
+                    { default: true }
+                );
 
                 Object.assign(resolved, { [BaseModule.filepathSymbol]: filepath });
                 modules.push(resolved);
@@ -190,7 +192,7 @@ export namespace ModuleLoader {
         rootDir?: string;
         modules?: string[];
         ignore?: string[];
-        logger?: Logger;
+        jiti?: JitiOptions;
     }
 
     export interface Events {

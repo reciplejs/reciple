@@ -35,7 +35,7 @@ export namespace RuntimeEnvironment {
     }
 
     export function setCurrentDirectory(cwd?: string): void {
-        cwd ??= process.cwd();
+        cwd ??= RuntimeEnvironment.cwd;
 
         if (!existsSync(cwd) || !statSync(cwd).isDirectory()) {
             throw new RecipleError({

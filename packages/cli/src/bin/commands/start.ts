@@ -1,4 +1,7 @@
 import { defineCommand } from 'citty';
+import { RuntimeEnvironment } from '../../structures/utils/RuntimeEnvironment.js';
+import { Runner } from '../../structures/utils/Runner.js';
+import { ModuleLoader } from '../../structures/loaders/ModuleLoader.js';
 
 export default defineCommand({
     meta: {
@@ -19,7 +22,20 @@ export default defineCommand({
             description: 'The Discord bot token'
         }
     },
-    run: ctx => {
-        console.log(ctx);
+    run: async ctx => {
+        if (ctx.args.root) {
+            RuntimeEnvironment.setCurrentDirectory(ctx.args.root);
+        }
+
+        const runner = new Runner();
+
+        await runner.load({ token: ctx.args.token });
+
+        const moduleLoader = new ModuleLoader(runner.config?.modules);
+        const modules = await moduleLoader.resolve(await moduleLoader.scan());
+
+        runner.client?.modules.add(modules);
+
+        await runner.login();
     }
 });

@@ -12,14 +12,13 @@ import type { ModuleManager } from '../managers/ModuleManager.js';
 declare module "@reciple/core" {
     interface Config {
         token?: string;
-        // TODO: Add proper typing for module loader config
-        modules?: unknown;
+        modules?: ModuleLoader.Options;
     }
 
     interface Client {
         events: EventListenerManager;
         modules: ModuleManager;
-        logger: Logger;
+        logger?: Logger;
     }
 }
 

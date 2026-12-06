@@ -1,4 +1,3 @@
-import { LogLevel, type Logger } from '@prtty/print';
 import { isDebugging, type PackageJson } from '@reciple/utils';
 import { defineCommand, runMain, type CommandDef, type SubCommandsDef } from 'citty';
 import { RuntimeEnvironment } from './RuntimeEnvironment.js';
@@ -11,12 +10,9 @@ export class CLI {
     public readonly version: string;
     public readonly command: CommandDef<typeof CLI.args>;
 
-    public logger?: Logger;
-
     public constructor(options?: CLI.Options) {
         this.build = options?.build || CLI.build!;
         this.version = String(this.build.split('-')[0]);
-        this.logger = options?.logger;
 
         this.command = defineCommand({
             meta: {
@@ -29,11 +25,6 @@ export class CLI {
             args: CLI.args,
             subCommands: () => this.loadSubCommands(),
             setup: ctx => {
-                if (ctx.args.debug && this.logger) {
-                    this.logger.logLevel = LogLevel.Debug;
-                    this.logger.writeLevel = LogLevel.Debug;
-                }
-
                 if (ctx.args.env) {
                     loadEnv({
                         path: ctx.args.env,
@@ -77,7 +68,6 @@ export namespace CLI {
         name?: string;
         description?: string;
         build?: string;
-        logger?: Logger;
     }
 
     export const args = {
