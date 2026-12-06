@@ -53,7 +53,7 @@ export class ModuleLoader extends EventEmitter<ModuleLoader.Events> {
                 if (ignoreErrors) continue;
 
                 this.emitOrThrow('moduleResolveError', new RecipleError({
-                    message: `Failed to load module: ${colors.cyan(path)}`,
+                    message: `Failed to load module: ${colors.yellow(path)}`,
                     cause: error
                 }));
             }
@@ -139,7 +139,7 @@ export class ModuleLoader extends EventEmitter<ModuleLoader.Events> {
                         case CommandType.Message: return MessageCommandModule.from(data);
                         case CommandType.Slash: return SlashCommandModule.from(data);
                         case CommandType.ContextMenu: return ContextMenuCommandModule.from(data);
-                        default: throw new RecipleError(`Unknown command type from module: ${colors.cyan(filepath)}`);
+                        default: throw new RecipleError(`Unknown command type from module: ${colors.yellow(filepath)}`);
                     }
                 case ModuleType.Event:
                     EventModuleValidator.isValid(data);

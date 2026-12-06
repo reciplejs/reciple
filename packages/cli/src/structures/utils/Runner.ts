@@ -1,4 +1,4 @@
-import type { Logger } from '@prtty/print';
+import { logger, type Logger } from '@prtty/print';
 import { ConfigLoader } from '../loaders/ConfigLoader.js';
 import { CommandType, type Client, type Config } from '@reciple/core';
 import { ConfigLoaderError } from '../errors/ConfigError.js';
@@ -30,11 +30,14 @@ export class Runner {
         this.sharding = config.data.sharding;
 
         this.token = options?.token ?? this.config?.token;
-        this.token = this.token && resolveEnvProtocol(this.token) ?? this.token;
+        this.token = (this.token && resolveEnvProtocol(this.token)) ?? this.token;
 
         this.client.logger = this.logger;
         this.client.modules = new ModuleManager(this.client);
         this.client.events = new EventListenerManager();
+
+        globalThis.useClient = () => this.client!;
+        globalThis.useLogger = () => this.logger ?? logger;
     }
 
     public async login(): Promise<void> {

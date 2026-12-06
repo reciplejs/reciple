@@ -32,7 +32,11 @@ export default defineCommand({
         await runner.load({ token: ctx.args.token });
 
         const moduleLoader = new ModuleLoader(runner.config?.modules);
-        const modules = await moduleLoader.resolve(await moduleLoader.scan());
+        const files = await moduleLoader.scan();
+        const modules = await moduleLoader.resolve(files);
+
+        runner.logger?.log('Scanned modules:', files);
+        runner.logger?.log('Resolved modules:', modules);
 
         runner.client?.modules.add(modules);
 

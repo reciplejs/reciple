@@ -32,10 +32,16 @@ export class ModuleLoader extends EventEmitter<ModuleLoader.Events> {
     public constructor(options?: ModuleLoader.Options) {
         super();
 
-        this.rootDir = options?.rootDir ?? process.cwd();
+        this.rootDir = options?.rootDir ? path.resolve(options.rootDir) : process.cwd();
         this.modules = options?.modules ?? [];
         this.ignore = options?.ignore;
-        this.jiti = createJiti(this.rootDir, options?.jiti);
+        this.jiti = createJiti(this.rootDir, {
+            jsx: {
+                runtime: 'automatic',
+                importSource: '@reciple/jsx'
+            },
+            ...options?.jiti,
+        });
     }
 
     public async resolve(filepaths: string[]): Promise<AnyModule[]> {
@@ -58,7 +64,7 @@ export class ModuleLoader extends EventEmitter<ModuleLoader.Events> {
                 this.emit('resolved', resolved);
             } catch (error) {
                 this._emitOrThrow('resolveError', new ModuleLoaderError({
-                    message: `Failed to resolve module: ${colors.cyan(filepath)}`,
+                    message: `Failed to resolve module: ${colors.yellow(filepath)}`,
                     cause: error
                 }));
             }
@@ -118,7 +124,7 @@ export class ModuleLoader extends EventEmitter<ModuleLoader.Events> {
         const stats = await stat(options.file).catch(() => undefined);
 
         if (!stats) {
-            throw new ModuleLoaderError(`Module not found: ${colors.cyan(options.file)}`);
+            throw new ModuleLoaderError(`Module not found: ${colors.yellow(options.file)}`);
         }
 
         const data = await ModuleLoader.import<AnyModule|AnyModuleData|undefined>({
@@ -148,7 +154,7 @@ export class ModuleLoader extends EventEmitter<ModuleLoader.Events> {
                         case CommandType.ContextMenu:
                             return ContextMenuCommandModule.from(data);
                         default:
-                            throw new ModuleLoaderError(`Unknown command type from module: ${colors.cyan(options.file)}`);
+                            throw new ModuleLoaderError(`Unknown command type from module: ${colors.yellow(options.file)}`);
                     }
                 case ModuleType.Event:
                     EventModuleValidator.isValid(data);
