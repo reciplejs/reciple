@@ -26,6 +26,12 @@ export default defineCommand({
             description: 'The output directory for the build',
             valueHint: 'directory'
         },
+        minify: {
+            type: 'boolean',
+            default: false,
+            description: 'Minify the output file',
+            negativeDescription: 'Do not minify the output file'
+        }
     },
     setup: async ctx => {
         if (ctx.args.root) {
@@ -62,6 +68,7 @@ export default defineCommand({
         await build({
             entry,
             outDir: 'dist',
+            minify: ctx.args.minify,
             deps: {
                 neverBundle: ['reciple', /^@reciple\//],
             },
