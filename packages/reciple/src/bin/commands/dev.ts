@@ -76,7 +76,22 @@ export default defineCommand({
             immediate: true
         });
 
-        watcher.on('all', () => {
+        watcher.on('change', () => {
+            console.clear();
+            onStart();
+        });
+
+        watcher.on('add', () => {
+            console.clear();
+            onStart();
+        });
+
+        watcher.on('addDir', () => {
+            console.clear();
+            onStart();
+        });
+
+        watcher.on('ready', () => {
             console.clear();
             onStart();
         });

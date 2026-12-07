@@ -6,7 +6,6 @@ import type { PostconditionModule } from '../structures/modules/PostconditionMod
 import type { PreconditionModule } from '../structures/modules/PreconditionModule.js';
 import type { SlashCommandModule } from '../structures/modules/commands/SlashCommandModule.js';
 import type { CommandType } from '@reciple/core';
-import type { UserConfig } from 'tsdown';
 import type { ShardingManagerOptions } from 'discord.js';
 
 export type AnyCommandBuilderMethods =
@@ -52,29 +51,5 @@ export type AnyCommandModuleData<T extends CommandType = CommandType> = T extend
         : T extends CommandType.ContextMenu
             ? ContextMenuCommandModule.Data
             : MessageCommandModule.Data|SlashCommandModule.Data|ContextMenuCommandModule.Data;
-
-export type BuildConfig = Omit<UserConfig,
-    |'watch'
-    |'css'
-    |'cwd'
-    |'env'
-    |'envFile'
-    |'envPrefix'
-    |'exe'
-    |'exports'
-    |'ignoreWatch'
-    |'skipNodeModulesBundle'
-    |'platform'
-    |'format'
-    |'unbundle'
-    |'bundle'
-    |'skipNodeModulesBundle'
-    |'noExternal'
-    |'cjsDefault'
-    |'workspace'
-    |'customLogger'
-    |'logLevel'
-    |'deps'
-    |'workspace'>;
 
 export type ShardingConfig = Omit<ShardingManagerOptions, 'shardArgs'|'token'|'execArgv'>;
