@@ -27,11 +27,12 @@ export default defineCommand({
             description: 'The Discord bot token'
         }
     },
-    run: ctx => {
+    setup: async ctx => {
         if (ctx.args.root) {
             RuntimeEnvironment.setCurrentDirectory(ctx.args.root);
         }
-
+    },
+    run: async ctx => {
         const watcher = watch(
             ['src', ...ConfigLoader.filenames],
             { ignored: directories() }

@@ -185,6 +185,11 @@ export class ModuleLoader extends EventEmitter<ModuleLoader.Events> {
                 { default: true, try: true, ...options.resolve }
             );
     }
+
+    public static setModuleFilepath<T extends AnyModule>(module: T, filepath: string): T {
+        Object.assign(module, { [BaseModule.filepathSymbol]: filepath });
+        return module;
+    }
 }
 
 export namespace ModuleLoader {

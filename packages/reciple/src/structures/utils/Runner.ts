@@ -27,16 +27,20 @@ export class Runner {
             throw new ConfigLoaderError('No config found.');
         }
 
-        await config.load({
-            jiti: {
-                moduleCache: options?.cache
-            }
-        });
+        if (config instanceof ConfigLoader) {
+            await config.load({
+                jiti: {
+                    moduleCache: options?.cache
+                }
+            });
+        }
 
-        this.config = config.data.config;
-        this.client = config.data.client;
-        this.logger = config.data.logger;
-        this.sharding = config.data.sharding;
+        const data = config instanceof ConfigLoader ? config.data : config;
+
+        this.config = data.config;
+        this.client = data.client;
+        this.logger = data.logger;
+        this.sharding = data.sharding;
 
         this.token = options?.token ?? this.config?.token;
         this.token = (this.token && resolveEnvProtocol(this.token)) ?? this.token;
@@ -153,7 +157,7 @@ export class Runner {
 
 export namespace Runner {
     export interface LoadOptions {
-        config?: ConfigLoader;
+        config?: ConfigLoader|ConfigLoader.Data;
         token?: string;
         cache?: boolean;
     }

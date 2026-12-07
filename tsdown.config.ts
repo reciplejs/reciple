@@ -24,7 +24,6 @@ export function createTsdownConfig(options?: UserConfig) {
         ],
         deps: {
             neverBundle: ['reciple', /^@reciple\//],
-            skipNodeModulesBundle: true
         },
         ...options
 	});

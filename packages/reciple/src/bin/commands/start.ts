@@ -23,11 +23,12 @@ export default defineCommand({
             description: 'The Discord bot token'
         }
     },
-    run: async ctx => {
+    setup: async ctx => {
         if (ctx.args.root) {
             RuntimeEnvironment.setCurrentDirectory(ctx.args.root);
         }
-
+    },
+    run: async ctx => {
         const runner = new Runner();
 
         await runner.load({ token: ctx.args.token });
