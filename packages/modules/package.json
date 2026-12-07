@@ -29,14 +29,14 @@
     "directory": "packages/modules"
   },
   "peerDependencies": {
-    "@reciple/cli": "workspace:^",
-    "discord.js": "catalog:"
+    "discord.js": "catalog:",
+    "reciple": "workspace:^"
   },
   "peerDependenciesMeta": {
-    "@reciple/cli": {
+    "discord.js": {
       "optional": false
     },
-    "discord.js": {
+    "reciple": {
       "optional": false
     }
   },

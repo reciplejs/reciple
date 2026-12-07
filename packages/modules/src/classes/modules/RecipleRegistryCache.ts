@@ -1,7 +1,7 @@
 import { createHash } from 'node:crypto';
 import { mkdir, readFile, rm, stat, writeFile } from 'node:fs/promises';
 import path from 'node:path';
-import { BaseModule, CommandType, useLogger, type AnyCommandData, type Config, type MessageCommand } from '@reciple/cli';
+import { BaseModule, CommandType, useLogger, type AnyCommandData, type Config, type MessageCommand } from 'reciple';
 
 export class RecipleRegistryCache extends BaseModule implements RecipleRegistryCache.Options {
     public readonly id: string = 'org.reciple.js.registry-cache';

@@ -1,4 +1,7 @@
-#!/usr/bin/env node
-import { cli } from '../helpers/constants.js';
+import { CLI } from '../structures/utils/CLI.js';
 
-await cli.parse();
+const cli = new CLI({
+    name: 'reciple'
+});
+
+await cli.run();

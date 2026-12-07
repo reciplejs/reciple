@@ -35,30 +35,19 @@
     "directory": "packages/reciple"
   },
   "dependencies": {
-    "@clack/prompts": "^1.9.0",
-    "@dotenvx/dotenvx": "^2.38.2",
     "@prtty/print": "catalog:",
-    "@prtty/prtty": "catalog:",
     "@reciple/utils": "workspace:^",
-    "@sapphire/shapeshift": "catalog:",
-    "@sapphire/snowflake": "catalog:",
-    "commander": "^15.1.0",
-    "github-slugger": "^2.0.0",
+    "chokidar": "^6.0.0",
+    "citty": "^0.2.2",
+    "dotenv": "^18.0.10",
+    "ignore-by-default": "^2.1.0",
     "jiti": "^2.7.0",
-    "micromatch": "^4.0.8",
-    "nypm": "^0.6.12",
-    "pkg-types": "catalog:",
     "tinyglobby": "^0.2.17",
-    "ts-mixer": "^6.0.4",
     "tsdown": "catalog:"
   },
   "devDependencies": {
-    "@reciple/jsx": "workspace:^",
-    "@types/micromatch": "^4.0.10",
-    "@types/node": "catalog:",
-    "nodemon": "^3.1.14",
-    "rolldown": "^1.4.0",
-    "typescript": "catalog:"
+    "@types/ignore-by-default": "^0.0.0",
+    "debounce": "^4.0.0"
   },
   "peerDependencies": {
     "@reciple/core": "workspace:^",

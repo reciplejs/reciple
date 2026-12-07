@@ -1,10 +1,10 @@
-import type { BaseModule } from '../classes/modules/BaseModule.js';
-import type { ContextMenuCommandModule } from '../classes/modules/commands/ContextMenuCommandModule.js';
-import type { EventModule } from '../classes/modules/events/EventModule.js';
-import type { MessageCommandModule } from '../classes/modules/commands/MessageCommandModule.js';
-import type { PostconditionModule } from '../classes/modules/PostconditionModule.js';
-import type { PreconditionModule } from '../classes/modules/PreconditionModule.js';
-import type { SlashCommandModule } from '../classes/modules/commands/SlashCommandModule.js';
+import type { BaseModule } from '../structures/modules/BaseModule.js';
+import type { ContextMenuCommandModule } from '../structures/modules/commands/ContextMenuCommandModule.js';
+import type { EventModule } from '../structures/modules/events/EventModule.js';
+import type { MessageCommandModule } from '../structures/modules/commands/MessageCommandModule.js';
+import type { PostconditionModule } from '../structures/modules/PostconditionModule.js';
+import type { PreconditionModule } from '../structures/modules/PreconditionModule.js';
+import type { SlashCommandModule } from '../structures/modules/commands/SlashCommandModule.js';
 import type { CommandType } from '@reciple/core';
 import type { UserConfig } from 'tsdown';
 import type { ShardingManagerOptions } from 'discord.js';

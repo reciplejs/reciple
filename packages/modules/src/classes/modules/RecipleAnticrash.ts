@@ -1,6 +1,6 @@
 import { AttachmentBuilder, BaseChannel, codeBlock, Colors, EmbedBuilder, escapeCodeBlock, type Awaitable, type BaseMessageOptions as DJSBaseMessageOptions, type Message, type SendableChannels } from 'discord.js';
 import { inspect } from 'node:util';
-import { BaseModule, useLogger } from '@reciple/cli';
+import { BaseModule, useLogger } from 'reciple';
 
 export class RecipleAnticrash extends BaseModule implements RecipleAnticrash.Options {
     public readonly id: string = 'org.reciple.js.anticrash';
