@@ -3,9 +3,7 @@
   "exclude": [
     "reciple.config.js"
   ],
-  "include": [
-    "./src/**/*"
-, "src/.virtual"  ],
+  "include": ["./src/**/*", "src/.virtual"  ],
   "compilerOptions": {
     "rootDir": "./src",
     "outDir": "./modules",

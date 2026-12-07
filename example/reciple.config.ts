@@ -1,8 +1,7 @@
-// @ts-check
-import { FileWriteStreamMode, LogLevel } from '@prtty/print';
-import { Client, CommandType, CooldownAdapter, CooldownCommandPrecondition, MessageCommandFlagValidatePrecondition, MessageCommandOptionValidatePrecondition } from 'reciple';
+import { Client, CommandType, CooldownAdapter, CooldownCommandPrecondition, MessageCommandFlagValidatePrecondition, MessageCommandOptionValidatePrecondition, type Config } from 'reciple';
+import { Logger, LogLevel } from '@prtty/print';
 
-export const client = new Client({
+export const client: Client = new Client({
     token: process.env.TOKEN,
     intents: [
         'Guilds',
@@ -23,10 +22,7 @@ export const client = new Client({
     cooldownAdapter: CooldownAdapter,
 });
 
-/**
- * @type {import('reciple').Config}
- */
-export const config = {
+export const config: Config = {
     token: process.env.DISCORD_TOKEN,
     commands: {
         message: {
@@ -42,7 +38,7 @@ export const config = {
         contextMenu: {
             acceptRepliedInteraction: true,
             throwOnExecuteError: true
-        },
+        }
     },
     applicationCommandsRegister: {
         slashCommands: {
@@ -70,29 +66,22 @@ export const config = {
         returnOnFailure: false
     },
     modules: {
-        directories: ["./modules/**", "./modules"],
-        ignore: ["./**/{.,+,_}*"],
-        filter: undefined
-    },
-    logger: await useLogger().clone({
-        logLevel: LogLevel.Debug
-    }).createFileWriteStream({
-        path: './logs/latest.log',
-        mode: FileWriteStreamMode.Rename
-    })
+        rootDir: './src',
+        modules: ['./*.{ts,js,tsx,jsx}', './**/*.{ts,js,tsx,jsx}'],
+        jiti: {
+            jsx: {
+                runtime: 'automatic',
+                importSource: '@reciple/jsx'
+            }
+        }
+    }
 };
 
-/**
- * @type {import('reciple').BuildConfig}
- */
-export const build = {
-    entry: ['./src/**/*.{ts,tsx,js,jsx}'],
-    outDir: './modules',
-    tsconfig: './tsconfig.json'
-};
+export const logger = new Logger({
+    logLevel: LogLevel.Debug,
+    writeLevel: LogLevel.Debug
+});
 
-/**
- * @type {import('reciple').ShardingConfig|null}
- */export const sharding = {
+export const sharding = {
     mode: 'process'
-}
+};

@@ -1,4 +1,4 @@
-import { SlashCommandBuilder, SlashCommandModule, type SlashCommand } from "reciple";
+import { SlashCommandBuilder, SlashCommandModule, useLogger, type SlashCommand } from "reciple";
 import { Bold, Checkbox, CheckboxGroup, CheckboxGroupOption, File, FileUpload, Label, LineBreak, Modal, RadioGroup, RadioGroupOption, Separator, TextDisplay, TextInput } from '@reciple/jsx';
 import { AttachmentBuilder, TextInputStyle, type InteractionEditReplyOptions } from 'discord.js';
 import { InteractionListenerBuilder, InteractionListenerType } from '@reciple/modules';
