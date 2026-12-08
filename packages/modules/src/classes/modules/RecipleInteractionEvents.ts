@@ -20,19 +20,19 @@ export class RecipleInteractionEvents extends ClientEventModule<'interactionCrea
     }
 
     public async onReady(): Promise<void> {
-        this.client.modules.on('readyModules', async (modules: AnyModule[]) => {
+        this.client.modules.on('readyMany', async (modules: Collection<string, AnyModule>) => {
             this.logger.debug(`Resolving listeners for ready modules...`);
 
-            for (const listener of await this.resolveListeners(modules)) {
+            for (const listener of await this.resolveListeners(modules.values().toArray())) {
                 this.listeners.set(listener.id, listener);
             }
         });
 
-        this.client.modules.on('disabledModules', async (modules: AnyModule[]) => {
+        this.client.modules.on('disabledMany', async (modules: Collection<string, AnyModule>) => {
             this.logger.debug(`Sweeping listeners for disabled modules...`);
 
-            for (const module of modules) {
-                this.listeners.sweep(listener => listener.moduleId === module.id)
+            for (const [id, module] of modules) {
+                this.listeners.sweep(listener => listener.moduleId === module.id);
             }
         });
     }

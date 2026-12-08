@@ -33,7 +33,7 @@ export class RecipleRegistryCache extends BaseModule implements RecipleRegistryC
         }
 
         if (!enabled) {
-            this.client.modules.on('readyModules', async () => {
+            this.client.modules.on('readyMany', async () => {
                 this.logger.warn(`Registry cache is disabled. Cache is not used.`);
             });
 
@@ -56,7 +56,7 @@ export class RecipleRegistryCache extends BaseModule implements RecipleRegistryC
             this.cached = true;
         }
 
-        this.client.modules.on('readyModules', async () => {
+        this.client.modules.on('readyMany', async () => {
             this.logger.warn(`Application commands are ${this.cached ? '' : 'not '}cached. ${this.cached ? 'Skipping' : 'Proceeding with'} registration.`);
         });
     }

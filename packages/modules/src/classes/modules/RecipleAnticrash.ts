@@ -26,8 +26,6 @@ export class RecipleAnticrash extends BaseModule implements RecipleAnticrash.Opt
         process.on('unhandledRejection', this._captureErrorEvent);
     }
 
-    public async onReady(data: BaseModule.EventData<true>): Promise<void> {}
-
     public async onDisable(data: BaseModule.EventData<boolean>): Promise<void> {
         this.client.off('error', this._captureErrorEvent);
         this.client.off('shardError', this._captureErrorEvent);
