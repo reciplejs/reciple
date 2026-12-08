@@ -36,6 +36,7 @@ export class ProjectBuilder {
     public createEntry(): string {
         const content: string[] = [];
 
+        content.push(`#!/usr/bin/env node`);
         content.push(genImport('reciple', ['Runner', 'ModuleLoader']));
         content.push(genImport(`./${ProjectBuilder.filepathTstoJs(path.relative(this.root, this.config))}`, { name: '*', as: 'config' }));
         content.push(`const getModules = async () => ${genArrayFromRaw(this.createModuleImports())};`);

@@ -1,4 +1,4 @@
-import { Client, CommandType, CooldownAdapter, CooldownCommandPrecondition, MessageCommandFlagValidatePrecondition, MessageCommandOptionValidatePrecondition, type Config } from 'reciple';
+import { Client, CommandType, CooldownAdapter, CooldownCommandPrecondition, MessageCommandFlagValidatePrecondition, MessageCommandOptionValidatePrecondition, useEnvFile, type Config } from 'reciple';
 import { Logger, LogLevel } from '@prtty/print';
 
 export const client: Client = new Client({
@@ -23,7 +23,7 @@ export const client: Client = new Client({
 });
 
 export const config: Config = {
-    token: process.env.DISCORD_TOKEN,
+    token: useEnvFile().DISCORD_TOKEN,
     commands: {
         message: {
             prefix: context => '!',
