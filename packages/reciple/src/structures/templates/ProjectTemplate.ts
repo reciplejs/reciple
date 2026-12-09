@@ -125,7 +125,7 @@ export class ProjectTemplate implements ProjectTemplate.Options {
         packageJSON.addDependency('@reciple/core', dependencies['@reciple/core']);
         packageJSON.addDependency('@reciple/jsx', dependencies['@reciple/jsx']);
         packageJSON.addDependency('discord.js', dependencies['discord.js']);
-        packageJSON.addDependency('reciple', dependencies['reciple']);
+        packageJSON.addDependency('reciple', `^${RuntimeEnvironment.packageJSON.version}`);
 
         if (this.isTypescript) {
             packageJSON.addDependency('@types/node', dependencies['@types/node'], true);
