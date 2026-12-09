@@ -11,7 +11,6 @@ import { CLI } from '../utils/CLI.js';
 import { PackageJsonBuilder } from '@reciple/utils';
 import { RuntimeEnvironment } from '../utils/RuntimeEnvironment.js';
 import { slug } from 'github-slugger';
-import { stripTypeScriptTypes } from 'node:module';
 
 export class ProjectTemplate implements ProjectTemplate.Options {
     public token?: string;
@@ -151,9 +150,7 @@ export class ProjectTemplate implements ProjectTemplate.Options {
 
                 await writeFile(
                     destFile,
-                    this.isTypescript
-                        ? data
-                        : stripTypeScriptTypes(data)
+                    data
                 );
             })
         );
