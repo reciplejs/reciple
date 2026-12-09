@@ -1,11 +1,13 @@
 // @ts-check
-import { Client, CommandType, CooldownAdapter, CooldownCommandPrecondition, MessageCommandFlagValidatePrecondition, MessageCommandOptionValidatePrecondition } from 'reciple';
+import { Client, CommandType, CooldownAdapter, CooldownCommandPrecondition, MessageCommandFlagValidatePrecondition, MessageCommandOptionValidatePrecondition, useEnvFile } from 'reciple';
+import { Logger } from '@prtty/print';
 
 export const client = new Client({
     token: process.env.TOKEN,
     intents: [
         'Guilds',
-        'GuildMessages'
+        'GuildMessages',
+        'MessageContent'
     ],
     preconditions: [
         new CooldownCommandPrecondition({
@@ -22,14 +24,14 @@ export const client = new Client({
 });
 
 /**
- * @type {import('reciple').Config}
+ * @types {import('reciple').Config}
  */
 export const config = {
-    token: process.env.DISCORD_TOKEN,
+    token: useEnvFile().DISCORD_TOKEN,
     commands: {
         message: {
-            prefix: context => '!',
-            separator: context => ' ',
+            prefix: () => '!',
+            separator: () => ' ',
             splitOptions: {},
             throwOnExecuteError: true
         },
@@ -40,7 +42,7 @@ export const config = {
         contextMenu: {
             acceptRepliedInteraction: true,
             throwOnExecuteError: true
-        },
+        }
     },
     applicationCommandsRegister: {
         slashCommands: {
@@ -68,23 +70,15 @@ export const config = {
         returnOnFailure: false
     },
     modules: {
-        directories: ["./modules/**", "./modules"],
-        ignore: ["./**/{.,+,_}*"]
+        rootDir: './src',
+        modules: ['./*.{ts,js,tsx,jsx}', './**/*.{ts,js,tsx,jsx}'],
+        jiti: {
+            jsx: {
+                runtime: 'automatic',
+                importSource: '@reciple/jsx'
+            }
+        }
     }
 };
 
-/**
- * @type {import('reciple').BuildConfig}
- */
-export const build = {
-    entry: ['./src/**/*.{js,jsx,ts,tsx}'],
-    tsconfig: './jsconfig.json',
-    outDir: './modules',
-};
-
-/**
- * @type {import('reciple').ShardingConfig}
- */
-export const sharding = {
-    mode: 'process',
-};
+export const logger = new Logger();
