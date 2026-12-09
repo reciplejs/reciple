@@ -66,5 +66,9 @@ export default defineCommand({
         if (!ctx.args.default && !await builder.ask()) {
             return;
         }
+
+        await builder.copyFiles();
+        await builder.createPackageJSON();
+        await builder.createModules();
     }
 });

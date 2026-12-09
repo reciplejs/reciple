@@ -2,12 +2,16 @@ import { detectPackageManager, packageManagers, type PackageManagerName } from '
 import path from 'node:path';
 import { cancel, confirm, intro, isCancel, password, select, text } from '@clack/prompts';
 import { existsSync, statSync } from 'node:fs';
-import { mkdir, readdir, stat, writeFile } from 'node:fs/promises';
+import { copyFile, mkdir, readdir, readFile, stat, writeFile } from 'node:fs/promises';
 import { NotAnError } from '../utils/NotAnError.js';
 import { colors } from '@prtty/prtty';
 import { directories } from 'ignore-by-default';
 import { config as loadEnv } from 'dotenv';
 import { CLI } from '../utils/CLI.js';
+import { PackageJsonBuilder } from '@reciple/utils';
+import { RuntimeEnvironment } from '../utils/RuntimeEnvironment.js';
+import { ProjectBuilder } from '../utils/ProjectBuilder.js';
+import { stripTypeScriptTypes } from 'node:module';
 
 export class ProjectTemplate implements ProjectTemplate.Options {
     public token?: string;
@@ -16,6 +20,10 @@ export class ProjectTemplate implements ProjectTemplate.Options {
     public isDefault?: boolean;
     public isTypescript?: boolean;
     public packageManager?: PackageManagerName;
+
+    get root() {
+        return this.directory ?? './';
+    }
 
     public constructor(options?: ProjectTemplate.Options) {
         this.token = options?.token;
@@ -31,7 +39,9 @@ export class ProjectTemplate implements ProjectTemplate.Options {
 
         const data = await CLI.groupPrompts(
             {
-                directory: async () => this.directory ?? await ProjectTemplate.askDirectory(),
+                directory: async () => await ProjectTemplate.askDirectory({
+                    directory: this.directory
+                }),
                 isTypescript: async () => this.isTypescript ??
                     confirm({
                         message: 'Would you like to use TypeScript?',
@@ -65,8 +75,80 @@ export class ProjectTemplate implements ProjectTemplate.Options {
         return true;
     }
 
-    public static async askDirectory(): Promise<string|symbol> {
-        const directory = await text({
+    public async copyFiles(): Promise<void> {
+        const assets = path.join(
+            ProjectTemplate.assetsRoot,
+            'files',
+            this.isTypescript ? 'ts' : 'js'
+        );
+
+        const globalAssets = path.join(
+            ProjectTemplate.assetsRoot,
+            'files',
+            'global'
+        );
+
+        await Promise.all([
+            ...(await readdir(assets))
+                .map(async (file) => {
+                    const source = path.join(assets, file);
+                    const dest = path.join(this.root, file);
+                    await copyFile(source, dest);
+                }),
+            ...(await readdir(globalAssets))
+                .map(async (file) => {
+                    const source = path.join(globalAssets, file);
+                    const dest = path.join(this.root, file.startsWith('dot.') ? file.slice(4) : file);
+                    await copyFile(source, dest);
+                })
+        ]);
+    }
+
+    public async createPackageJSON(): Promise<void> {
+        const packageJSON: PackageJsonBuilder = new PackageJsonBuilder();
+
+        packageJSON.addScript('dev', 'reciple dev');
+        packageJSON.addScript('start', 'reciple start');
+        packageJSON.addScript('build', 'reciple build');
+
+        const dependencies = {
+            ...RuntimeEnvironment.packageJSON.dependencies,
+            ...RuntimeEnvironment.packageJSON.devDependencies,
+            ...RuntimeEnvironment.packageJSON.peerDependencies
+        };
+
+        packageJSON.addDependency('@reciple/core', dependencies['@reciple/core']);
+        packageJSON.addDependency('@reciple/jsx', dependencies['@reciple/jsx']);
+        packageJSON.addDependency('discord.js', dependencies['discord.js']);
+        packageJSON.addDependency('reciple', dependencies['reciple']);
+
+        packageJSON.write(path.join(this.root, 'package.json'));
+    }
+
+    public async createModules(): Promise<void> {
+        await mkdir(path.join(this.root, 'src'), { recursive: true });
+
+        const source = path.join(ProjectTemplate.assetsRoot, 'modules');
+        const files = await readdir(source);
+
+        await Promise.all(
+            files.map(async (file) => {
+                const sourceFile = path.join(source, file);
+                const destFile = path.join(this.root, 'src', this.isTypescript ? file : ProjectBuilder.filepathTstoJs(file));
+                const data = await readFile(sourceFile, 'utf8');
+
+                await writeFile(
+                    destFile,
+                    this.isTypescript
+                        ? data
+                        : stripTypeScriptTypes(data)
+                );
+            })
+        );
+    }
+
+    public static async askDirectory(options?: ProjectTemplate.AskDirectoryOptions): Promise<string|symbol> {
+        const directory = options?.directory ?? await text({
             message: 'Enter the project directory',
             placeholder: 'Leave blank to use the current directory',
             defaultValue: './',
@@ -159,6 +241,7 @@ export class ProjectTemplate implements ProjectTemplate.Options {
 }
 
 export namespace ProjectTemplate {
+
     export interface Options {
         token?: string;
         directory?: string;
@@ -166,6 +249,10 @@ export namespace ProjectTemplate {
         isDefault?: boolean;
         isTypescript?: boolean;
         packageManager?: PackageManagerName;
+    }
+
+    export interface AskDirectoryOptions {
+        directory?: string;
     }
 
     export interface AskTokenOptions {
