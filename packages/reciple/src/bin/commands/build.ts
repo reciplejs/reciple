@@ -82,19 +82,23 @@ export default defineCommand({
         };
 
         const onBuild = debounce(
-            () => build()
-                .then(() => console.log(colors.green('Build completed successfully. Watching for changes...')))
-                .catch(err => {
-                    console.error(err);
-                    console.error(colors.red('Error occurred while building. Watching for changes...'));
-                })
-                .finally(() => building = false),
+            async () => {
+                console.clear();
+
+                return build()
+                    .then(() => console.log(colors.green('Build completed successfully. Watching for changes...')))
+                    .catch(err => {
+                        console.error(err);
+                        console.error(colors.red('Error occurred while building. Watching for changes...'));
+                    })
+                    .finally(() => building = false);
+            },
             1000,
             { immediate: true }
         );
 
         if (!ctx.args.watch) {
-            return onBuild();
+            return onBuild.trigger();
         }
 
         const watcher = watch(
@@ -103,22 +107,18 @@ export default defineCommand({
         );
 
         watcher.on('change', () => {
-            console.clear();
             onBuild();
         });
 
         watcher.on('add', () => {
-            console.clear();
             onBuild();
         });
 
         watcher.on('addDir', () => {
-            console.clear();
             onBuild();
         });
 
         watcher.on('ready', () => {
-            console.clear();
             onBuild();
         });
     }
