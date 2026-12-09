@@ -11,6 +11,7 @@ import { CLI } from '../utils/CLI.js';
 import { PackageJsonBuilder } from '@reciple/utils';
 import { RuntimeEnvironment } from '../utils/RuntimeEnvironment.js';
 import { slug } from 'github-slugger';
+import { validRange } from 'semver';
 
 export class ProjectTemplate implements ProjectTemplate.Options {
     public token?: string;
@@ -123,9 +124,9 @@ export class ProjectTemplate implements ProjectTemplate.Options {
             ...RuntimeEnvironment.packageJSON.peerDependencies
         };
 
-        packageJSON.addDependency('@reciple/core', dependencies['@reciple/core']);
-        packageJSON.addDependency('@reciple/jsx', dependencies['@reciple/jsx']);
-        packageJSON.addDependency('discord.js', dependencies['discord.js']);
+        packageJSON.addDependency('@reciple/core', validRange(dependencies['@reciple/core']) ? dependencies['discord.js'] : 'latest');
+        packageJSON.addDependency('@reciple/jsx', validRange(dependencies['@reciple/jsx']) ? dependencies['discord.js'] : 'latest');
+        packageJSON.addDependency('discord.js', validRange(dependencies['discord.js']) ? dependencies['discord.js'] : 'latest');
         packageJSON.addDependency('reciple', `^${RuntimeEnvironment.packageJSON.version}`);
 
         if (this.isTypescript) {
@@ -181,14 +182,26 @@ export class ProjectTemplate implements ProjectTemplate.Options {
     public async finish(): Promise<void> {
         let output = [];
 
-        output.push(`${colors.bold().green('✔')} You're all set!`);
-        output.push(`  • ${colors.cyan().bold(`cd ${path.relative(process.cwd(), this.root)}`)}`);
-        output.push(`  • ${colors.cyan().bold(installDependenciesCommand(this.packageManager ?? 'npm'))} ${colors.dim('(Install dependencies)')}`);
-        output.push(`  • ${colors.cyan().bold(runScriptCommand(this.packageManager ?? 'npm', 'start'))} ${colors.dim('(Preview)')}`);
-        output.push(`  • ${colors.cyan().bold(runScriptCommand(this.packageManager ?? 'npm', 'dev'))} ${colors.dim('(Development)')}`);
-        output.push(`  • ${colors.cyan().bold(runScriptCommand(this.packageManager ?? 'npm', 'build'))} ${colors.dim('(Build)')}`);
+        const relative = path.relative(process.cwd(), this.root);
 
-        box(output.join('\n'));
+        if (relative) {
+            output.push(` • ${colors.cyan().bold(`cd ${relative}`)}`);
+        }
+
+        if (!this.isInstall) {
+            output.push(` • ${colors.cyan().bold(installDependenciesCommand(this.packageManager ?? 'npm'))}   ${colors.dim('(Install dependencies)')}`);
+        }
+
+        output.push(` • ${colors.cyan().bold(runScriptCommand(this.packageManager ?? 'npm', 'start'))} ${colors.dim('(Preview)')}`);
+        output.push(` • ${colors.cyan().bold(runScriptCommand(this.packageManager ?? 'npm', 'dev'))}   ${colors.dim('(Development)')}`);
+        output.push(` • ${colors.cyan().bold(runScriptCommand(this.packageManager ?? 'npm', 'build'))} ${colors.dim('(Build)')}`);
+
+        box(
+            output.join('\n'),
+            ` ${colors.bold().green('✔')} You're all set! `,
+            { width: 'auto' }
+        );
+
         outro('Done!');
     }
 
