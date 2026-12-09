@@ -11,8 +11,8 @@ import { CLI } from '../utils/CLI.js';
 import { PackageJsonBuilder } from '@reciple/utils';
 import { RuntimeEnvironment } from '../utils/RuntimeEnvironment.js';
 import { ProjectBuilder } from '../utils/ProjectBuilder.js';
-import { stripTypeScriptTypes } from 'node:module';
 import { slug } from 'github-slugger';
+import { stripTypeScriptTypes } from 'node:module';
 
 export class ProjectTemplate implements ProjectTemplate.Options {
     public token?: string;
@@ -126,6 +126,11 @@ export class ProjectTemplate implements ProjectTemplate.Options {
         packageJSON.addDependency('@reciple/jsx', dependencies['@reciple/jsx']);
         packageJSON.addDependency('discord.js', dependencies['discord.js']);
         packageJSON.addDependency('reciple', dependencies['reciple']);
+
+        if (this.isTypescript) {
+            packageJSON.addDependency('@types/node', dependencies['@types/node'], true);
+            packageJSON.addDependency('typescript', dependencies['typescript'], true);
+        }
 
         packageJSON.write(path.join(this.root, 'package.json'));
     }
