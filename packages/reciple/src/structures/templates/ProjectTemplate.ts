@@ -183,10 +183,10 @@ export class ProjectTemplate implements ProjectTemplate.Options {
 
         output.push(`${colors.bold().green('✔')} You're all set!`);
         output.push(`  • ${colors.cyan().bold(`cd ${path.relative(process.cwd(), this.root)}`)}`);
-        output.push(`  • ${colors.cyan().bold(installDependenciesCommand(this.packageManager ?? 'npm'))}\t${colors.dim('(Install dependencies)')}`);
-        output.push(`  • ${colors.cyan().bold(runScriptCommand(this.packageManager ?? 'npm', 'start'))}\t${colors.dim('(Preview)')}`);
-        output.push(`  • ${colors.cyan().bold(runScriptCommand(this.packageManager ?? 'npm', 'dev'))}\t${colors.dim('(Development)')}`);
-        output.push(`  • ${colors.cyan().bold(runScriptCommand(this.packageManager ?? 'npm', 'build'))}\t${colors.dim('(Build)')}`);
+        output.push(`  • ${colors.cyan().bold(installDependenciesCommand(this.packageManager ?? 'npm'))} ${colors.dim('(Install dependencies)')}`);
+        output.push(`  • ${colors.cyan().bold(runScriptCommand(this.packageManager ?? 'npm', 'start'))} ${colors.dim('(Preview)')}`);
+        output.push(`  • ${colors.cyan().bold(runScriptCommand(this.packageManager ?? 'npm', 'dev'))} ${colors.dim('(Development)')}`);
+        output.push(`  • ${colors.cyan().bold(runScriptCommand(this.packageManager ?? 'npm', 'build'))} ${colors.dim('(Build)')}`);
 
         box(output.join('\n'));
         outro('Done!');
