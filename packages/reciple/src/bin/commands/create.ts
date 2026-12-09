@@ -3,7 +3,8 @@ import { detectPackageManager, packageManagers } from 'nypm';
 import { ProjectTemplate } from '../../structures/templates/ProjectTemplate.js';
 import { existsSync } from 'node:fs';
 import { mkdir, stat } from 'node:fs/promises';
-import { log } from '@clack/prompts';
+import { cancel, log } from '@clack/prompts';
+import { NotAnError } from '../../structures/utils/NotAnError.js';
 
 export default defineCommand({
     meta: {
@@ -63,12 +64,20 @@ export default defineCommand({
             packageManager: ctx.args.packageManager ?? await detectPackageManager(process.cwd()).then(p => p?.name ?? 'npm')
         });
 
-        if (!ctx.args.default && !await builder.ask()) {
-            return;
-        }
+        try {
+            if (!ctx.args.default && !await builder.ask()) {
+                return;
+            }
 
-        await builder.copyFiles();
-        await builder.createPackageJSON();
-        await builder.createModules();
+            await builder.copyFiles();
+            await builder.createPackageJSON();
+            await builder.createModules();
+        } catch (error) {
+            if (error instanceof NotAnError) {
+                cancel(error.message);
+            } else {
+                throw error;
+            }
+        }
     }
 });
