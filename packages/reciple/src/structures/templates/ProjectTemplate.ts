@@ -132,7 +132,7 @@ export class ProjectTemplate implements ProjectTemplate.Options {
             packageJSON.addDependency('typescript', dependencies['typescript'], true);
         }
 
-        packageJSON.write(path.join(this.root, 'package.json'));
+        packageJSON.write(path.join(this.root, 'package.json'), true);
     }
 
     public async createModules(): Promise<void> {
