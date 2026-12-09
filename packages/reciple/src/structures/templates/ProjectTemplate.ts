@@ -10,7 +10,6 @@ import { config as loadEnv } from 'dotenv';
 import { CLI } from '../utils/CLI.js';
 import { PackageJsonBuilder } from '@reciple/utils';
 import { RuntimeEnvironment } from '../utils/RuntimeEnvironment.js';
-import { ProjectBuilder } from '../utils/ProjectBuilder.js';
 import { slug } from 'github-slugger';
 import { stripTypeScriptTypes } from 'node:module';
 
@@ -138,13 +137,13 @@ export class ProjectTemplate implements ProjectTemplate.Options {
     public async createModules(): Promise<void> {
         await mkdir(path.join(this.root, 'src'), { recursive: true });
 
-        const source = path.join(ProjectTemplate.assetsRoot, 'modules');
+        const source = path.join(ProjectTemplate.assetsRoot, 'modules', this.isTypescript ? 'ts' : 'js');
         const files = await readdir(source);
 
         await Promise.all(
             files.map(async (file) => {
                 const sourceFile = path.join(source, file);
-                const destFile = path.join(this.root, 'src', this.isTypescript ? file : ProjectBuilder.filepathTstoJs(file));
+                const destFile = path.join(this.root, 'src', file);
                 const data = await readFile(sourceFile, 'utf8');
 
                 await writeFile(
