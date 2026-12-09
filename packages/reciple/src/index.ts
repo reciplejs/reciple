@@ -5,6 +5,7 @@ export * from './helpers/types.js';
 
 export * from './structures/errors/ConfigError.js';
 export * from './structures/errors/ModuleLoaderError.js';
+export * from './structures/errors/NotAnError.js';
 export * from './structures/loaders/ConfigLoader.js';
 export * from './structures/loaders/ModuleLoader.js';
 export * from './structures/managers/EventListenerManager.js';
@@ -18,7 +19,9 @@ export * from './structures/modules/commands/SlashCommandModule.js';
 export * from './structures/modules/events/ClientEventModule.js';
 export * from './structures/modules/events/EventModule.js';
 export * from './structures/modules/events/RESTEventModule.js';
+export * from './structures/templates/ProjectTemplate.js';
 export * from './structures/utils/CLI.js';
+export * from './structures/utils/ProjectBuilder.js';
 export * from './structures/utils/Runner.js';
 export * from './structures/utils/RuntimeEnvironment.js';
 export * from './structures/validation/BaseModuleValidator.js';

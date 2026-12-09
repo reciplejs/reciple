@@ -1,10 +1,10 @@
 import { defineCommand } from 'citty';
-import { detectPackageManager, packageManagers } from 'nypm';
+import { packageManagers } from 'nypm';
 import { ProjectTemplate } from '../../structures/templates/ProjectTemplate.js';
 import { existsSync } from 'node:fs';
 import { mkdir, stat } from 'node:fs/promises';
 import { cancel, log } from '@clack/prompts';
-import { NotAnError } from '../../structures/utils/NotAnError.js';
+import { NotAnError } from '../../structures/errors/NotAnError.js';
 
 export default defineCommand({
     meta: {
@@ -61,7 +61,7 @@ export default defineCommand({
             isInstall: ctx.args.install,
             isDefault: ctx.args.default,
             isTypescript: ctx.args.typescript,
-            packageManager: ctx.args.packageManager ?? await detectPackageManager(process.cwd()).then(p => p?.name ?? 'npm')
+            packageManager: ctx.args.packageManager
         });
 
         try {
@@ -72,6 +72,8 @@ export default defineCommand({
             await builder.copyFiles();
             await builder.createPackageJSON();
             await builder.createModules();
+            await builder.install();
+            await builder.finish();
         } catch (error) {
             if (error instanceof NotAnError) {
                 cancel(error.message);

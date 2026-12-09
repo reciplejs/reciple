@@ -1,9 +1,9 @@
-import { detectPackageManager, packageManagers, type PackageManagerName } from 'nypm';
+import { detectPackageManager, installDependencies, installDependenciesCommand, packageManagers, runScriptCommand, type PackageManagerName } from 'nypm';
 import path from 'node:path';
-import { cancel, confirm, intro, isCancel, password, select, text } from '@clack/prompts';
+import { box, cancel, confirm, intro, isCancel, outro, password, select, tasks, text } from '@clack/prompts';
 import { existsSync, statSync } from 'node:fs';
 import { copyFile, mkdir, readdir, readFile, stat, writeFile } from 'node:fs/promises';
-import { NotAnError } from '../utils/NotAnError.js';
+import { NotAnError } from '../errors/NotAnError.js';
 import { colors } from '@prtty/prtty';
 import { directories } from 'ignore-by-default';
 import { config as loadEnv } from 'dotenv';
@@ -56,7 +56,9 @@ export class ProjectTemplate implements ProjectTemplate.Options {
                 packageManager: async ({ results }) => this.packageManager ??
                     await ProjectTemplate.askPackageManager({
                         root: results.directory
-                    })
+                    }),
+                isInstall: async () => this.isInstall ??
+                    await ProjectTemplate.askInstall()
             },
             {
                 onCancel: () => {
@@ -71,6 +73,7 @@ export class ProjectTemplate implements ProjectTemplate.Options {
         this.isTypescript = data.isTypescript;
         this.token = data.token as string;
         this.packageManager = data.packageManager as PackageManagerName;
+        this.isInstall = data.isInstall;
 
         return true;
     }
@@ -154,6 +157,42 @@ export class ProjectTemplate implements ProjectTemplate.Options {
                 );
             })
         );
+    }
+
+    public async install(options?: ProjectTemplate.InstallOptions): Promise<void> {
+        if (!this.isInstall) return;
+
+        const install = () => installDependencies({
+            cwd: this.root,
+            packageManager: this.packageManager,
+            silent: true
+        });
+
+        if (options?.showSpinner === false) {
+            await install();
+            return;
+        }
+
+        await tasks([
+            {
+                title: 'Installing dependencies',
+                task: async () => await install() && 'Dependencies installed successfully'
+            }
+        ]);
+    }
+
+    public async finish(): Promise<void> {
+        let output = [];
+
+        output.push(`${colors.bold().green('✔')} You're all set!`);
+        output.push(`  • ${colors.cyan().bold(`cd ${path.relative(process.cwd(), this.root)}`)}`);
+        output.push(`  • ${colors.cyan().bold(installDependenciesCommand(this.packageManager ?? 'npm'))}\t${colors.dim('(Install dependencies)')}`);
+        output.push(`  • ${colors.cyan().bold(runScriptCommand(this.packageManager ?? 'npm', 'start'))}\t${colors.dim('(Preview)')}`);
+        output.push(`  • ${colors.cyan().bold(runScriptCommand(this.packageManager ?? 'npm', 'dev'))}\t${colors.dim('(Development)')}`);
+        output.push(`  • ${colors.cyan().bold(runScriptCommand(this.packageManager ?? 'npm', 'build'))}\t${colors.dim('(Build)')}`);
+
+        box(output.join('\n'));
+        outro('Done!');
     }
 
     public static async askDirectory(options?: ProjectTemplate.AskDirectoryOptions): Promise<string|symbol> {
@@ -247,6 +286,15 @@ export class ProjectTemplate implements ProjectTemplate.Options {
             initialValue: defaultPackageManager
         });
     }
+
+    public static async askInstall(): Promise<boolean|symbol> {
+        return await confirm({
+            message: 'Would you like to install the dependencies for this project?',
+            active: 'Yes',
+            inactive: 'No',
+            initialValue: true
+        });
+    }
 }
 
 export namespace ProjectTemplate {
@@ -258,6 +306,10 @@ export namespace ProjectTemplate {
         isDefault?: boolean;
         isTypescript?: boolean;
         packageManager?: PackageManagerName;
+    }
+
+    export interface InstallOptions {
+        showSpinner?: boolean;
     }
 
     export interface AskDirectoryOptions {
