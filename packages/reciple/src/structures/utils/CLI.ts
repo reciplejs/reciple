@@ -4,6 +4,7 @@ import { RuntimeEnvironment } from './RuntimeEnvironment.js';
 import { readdir } from 'node:fs/promises';
 import path from 'node:path';
 import { config as loadEnv } from 'dotenv';
+import { isCancel, type PromptGroup, type PromptGroupAwaitedReturn, type PromptGroupOptions } from '@clack/prompts';
 
 export class CLI {
     public readonly build: string;
@@ -84,4 +85,26 @@ export namespace CLI {
             negativeDescription: 'Disable debug mode'
         }
     } as const;
+
+    type Prettify<T> = {
+        [P in keyof T]: T[P];
+    } & {};
+
+    export async function groupPrompts<T>(prompts: PromptGroup<T>, opts?: PromptGroupOptions<T>): Promise<Prettify<PromptGroupAwaitedReturn<T>>|null> {
+        const results = {} as Prettify<PromptGroupAwaitedReturn<T>>;
+
+        for (const key of Object.keys(prompts) as (keyof T)[]) {
+            const result = await Promise.resolve(prompts[key]({ results }));
+
+            if (isCancel(result)) {
+                opts?.onCancel?.({ results });
+                return null;
+            }
+
+            // @ts-expect-error
+            results[key] = result;
+        }
+
+        return results;
+    }
 }

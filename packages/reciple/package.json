@@ -35,6 +35,7 @@
     "directory": "packages/reciple"
   },
   "dependencies": {
+    "@clack/prompts": "^1.9.0",
     "@prtty/print": "catalog:",
     "@reciple/utils": "workspace:^",
     "chokidar": "^6.0.0",
@@ -43,6 +44,7 @@
     "ignore-by-default": "^2.1.0",
     "jiti": "^2.7.0",
     "knitwork": "^1.3.0",
+    "nypm": "^0.6.12",
     "tinyglobby": "^0.2.17",
     "tsdown": "catalog:"
   },
