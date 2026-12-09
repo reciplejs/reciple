@@ -53,21 +53,21 @@ export class ProjectBuilder {
 
         await writeFile(this.entry, content);
 
-        await build({
+        const i = await build({
             config: false,
             ...this.output,
             entry: this.entry,
             deps: {
-                neverBundle: ['reciple', /^@reciple\//],
+                neverBundle: true,
                 ...this.output.deps
             },
             outputOptions: {
                 codeSplitting: false,
                 ...this.output.outputOptions
             }
+        }).finally(async () => {
+            await rm(this.entry);
         });
-
-        await rm(this.entry);
     }
 
     public static filepathTstoJs(filepath: string): string {

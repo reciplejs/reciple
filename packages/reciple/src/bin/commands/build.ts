@@ -8,6 +8,7 @@ import { ConfigLoaderError } from '../../structures/errors/ConfigError.js';
 import debounce from 'debounce';
 import { watch } from 'chokidar';
 import { directories } from 'ignore-by-default';
+import { colors } from '@prtty/prtty';
 
 export default defineCommand({
     meta: {
@@ -81,7 +82,13 @@ export default defineCommand({
         };
 
         const onBuild = debounce(
-            () => build().finally(() => building = false),
+            () => build()
+                .then(() => console.log(colors.green('Build completed successfully. Watching for changes...')))
+                .catch(err => {
+                    console.error(err);
+                    console.error(colors.red('Error occurred while building. Watching for changes...'));
+                })
+                .finally(() => building = false),
             1000,
             { immediate: true }
         );
