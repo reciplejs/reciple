@@ -12,6 +12,7 @@ import { PackageJsonBuilder } from '@reciple/utils';
 import { RuntimeEnvironment } from '../utils/RuntimeEnvironment.js';
 import { ProjectBuilder } from '../utils/ProjectBuilder.js';
 import { stripTypeScriptTypes } from 'node:module';
+import { slug } from 'github-slugger';
 
 export class ProjectTemplate implements ProjectTemplate.Options {
     public token?: string;
@@ -98,14 +99,18 @@ export class ProjectTemplate implements ProjectTemplate.Options {
             ...(await readdir(globalAssets))
                 .map(async (file) => {
                     const source = path.join(globalAssets, file);
-                    const dest = path.join(this.root, file.startsWith('dot.') ? file.slice(4) : file);
+                    const dest = path.join(this.root, file.startsWith('dot.') ? `.${file.slice(4)}` : file);
                     await copyFile(source, dest);
                 })
         ]);
     }
 
     public async createPackageJSON(): Promise<void> {
-        const packageJSON: PackageJsonBuilder = new PackageJsonBuilder();
+        const packageJSON: PackageJsonBuilder = new PackageJsonBuilder({
+            name: this.directory ? slug(path.basename(this.directory)) : 'reciple-app',
+            private: true,
+            type: 'module'
+        });
 
         packageJSON.addScript('dev', 'reciple dev');
         packageJSON.addScript('start', 'reciple start');
