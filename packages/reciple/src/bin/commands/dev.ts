@@ -34,7 +34,7 @@ export default defineCommand({
     },
     run: async ctx => {
         const watcher = watch(
-            ['src', ...ConfigLoader.filenames],
+            ['src', '.env', ...ConfigLoader.filenames],
             { ignored: directories() }
         );
 
