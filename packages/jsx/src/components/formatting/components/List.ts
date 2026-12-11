@@ -6,9 +6,9 @@ export function List({ children, type, start }: List.Props): string {
 
     switch (type) {
         case 'ordered':
-            return orderedList(children, start);
+            return orderedList(children, start) + '\n';
         case 'unordered':
-            return unorderedList(children);
+            return unorderedList(children) + '\n';
     }
 }
 

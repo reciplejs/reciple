@@ -3,8 +3,8 @@ import { JSX } from '../../../jsx-runtime.js';
 
 export function CodeBlock({ children, lang }: CodeBlock.Props): string {
     return lang
-        ? codeBlock(lang, JSX.useStringify(children))
-        : codeBlock(JSX.useStringify(children));
+        ? codeBlock(lang, JSX.useStringify(children)) + '\n'
+        : codeBlock(JSX.useStringify(children)) + '\n';
 }
 
 export namespace CodeBlock {
