@@ -5,7 +5,6 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "clean": "rm -rf ./packages/*/bin ./packages/*/dist",
     "build": "turbo run build",
     "build:packages": "turbo run build --filter !@reciple/website --filter !example",
     "docs": "bun ./scripts/docs.ts",
@@ -18,7 +17,6 @@
   "devDependencies": {
     "@actions/core": "^3.0.1",
     "@types/node": "catalog:",
-    "rimraf": "^6.1.4",
     "tsdown": "catalog:",
     "turbo": "^2.11.14",
     "typescript": "^6.0.3",

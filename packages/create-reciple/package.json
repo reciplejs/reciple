@@ -10,7 +10,6 @@
     "README.md"
   ],
   "scripts": {
-    "clean": "rimraf ./dist",
     "build": "tsdown --config-loader unrun",
     "check": "tsc --noEmit",
     "prepack": "bun run build"
