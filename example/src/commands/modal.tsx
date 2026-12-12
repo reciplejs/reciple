@@ -1,5 +1,5 @@
-import { SlashCommandBuilder, SlashCommandModule, type SlashCommand } from "reciple";
-import { Bold, Checkbox, CheckboxGroup, CheckboxGroupOption, File, FileUpload, Label, LineBreak, Modal, RadioGroup, RadioGroupOption, Separator, TextDisplay, TextInput } from '@reciple/jsx';
+import { SlashCommandBuilder, SlashCommandModule, useLogger, type SlashCommand } from "reciple";
+import { Bold, Checkbox, CheckboxGroup, CheckboxGroupOption, File, FileUpload, Heading, Label, LineBreak, Modal, RadioGroup, RadioGroupOption, Separator, TextDisplay, TextInput } from '@reciple/jsx';
 import { AttachmentBuilder, TextInputStyle, type InteractionEditReplyOptions } from 'discord.js';
 import { InteractionListenerBuilder, InteractionListenerType } from '@reciple/modules';
 
@@ -28,6 +28,7 @@ export class MessagePollCommand extends SlashCommandModule {
                     flags: ['IsComponentsV2'],
                     components: <>
                         <TextDisplay>
+                            <Heading>Modal Data</Heading>
                             <Bold>{myParagraph}</Bold>
                             <LineBreak/>
                             Checkbox Group: {myCheckboxGroup?.join(', ')}

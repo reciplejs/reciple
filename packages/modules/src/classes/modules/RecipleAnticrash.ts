@@ -1,6 +1,6 @@
 import { AttachmentBuilder, BaseChannel, codeBlock, Colors, EmbedBuilder, escapeCodeBlock, type Awaitable, type BaseMessageOptions as DJSBaseMessageOptions, type Message, type SendableChannels } from 'discord.js';
 import { inspect } from 'node:util';
-import { BaseModule } from 'reciple';
+import { BaseModule, useLogger } from 'reciple';
 
 export class RecipleAnticrash extends BaseModule implements RecipleAnticrash.Options {
     public readonly id: string = 'org.reciple.js.anticrash';
@@ -25,8 +25,6 @@ export class RecipleAnticrash extends BaseModule implements RecipleAnticrash.Opt
         process.on('uncaughtExceptionMonitor', this._captureErrorEvent);
         process.on('unhandledRejection', this._captureErrorEvent);
     }
-
-    public async onReady(data: BaseModule.EventData<true>): Promise<void> {}
 
     public async onDisable(data: BaseModule.EventData<boolean>): Promise<void> {
         this.client.off('error', this._captureErrorEvent);

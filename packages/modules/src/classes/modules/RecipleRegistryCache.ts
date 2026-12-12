@@ -1,7 +1,7 @@
 import { createHash } from 'node:crypto';
 import { mkdir, readFile, rm, stat, writeFile } from 'node:fs/promises';
 import path from 'node:path';
-import { BaseModule, CommandType, type AnyCommandData, type Config, type MessageCommand } from 'reciple';
+import { BaseModule, CommandType, useLogger, type AnyCommandData, type Config, type MessageCommand } from 'reciple';
 
 export class RecipleRegistryCache extends BaseModule implements RecipleRegistryCache.Options {
     public readonly id: string = 'org.reciple.js.registry-cache';
@@ -33,7 +33,7 @@ export class RecipleRegistryCache extends BaseModule implements RecipleRegistryC
         }
 
         if (!enabled) {
-            this.client.modules.on('readyModules', async () => {
+            this.client.modules.on('readyMany', async () => {
                 this.logger.warn(`Registry cache is disabled. Cache is not used.`);
             });
 
@@ -56,7 +56,7 @@ export class RecipleRegistryCache extends BaseModule implements RecipleRegistryC
             this.cached = true;
         }
 
-        this.client.modules.on('readyModules', async () => {
+        this.client.modules.on('readyMany', async () => {
             this.logger.warn(`Application commands are ${this.cached ? '' : 'not '}cached. ${this.cached ? 'Skipping' : 'Proceeding with'} registration.`);
         });
     }

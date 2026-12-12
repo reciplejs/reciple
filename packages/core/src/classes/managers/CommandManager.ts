@@ -10,6 +10,9 @@ import { RecipleError } from '../structures/RecipleError.js';
 import { Utils } from '../structures/Utils.js';
 import type { SlashCommandBuilder } from '../builders/SlashCommandBuilder.js';
 import type { ContextMenuCommandBuilder } from '../builders/ContextMenuCommandBuilder.js';
+import { ContextMenuCommand } from '../commands/ContextMenuCommand.js';
+import { MessageCommand } from '../commands/MessageCommand.js';
+import { SlashCommand } from '../commands/SlashCommand.js';
 
 export interface CommandManager extends BaseManager<string, AnyCommand, AnyCommandResolvable>, EventEmitter<CommandManager.Events> {}
 
@@ -26,7 +29,7 @@ export class CommandManager {
     }
 
     public add<T extends CommandType>(data: AnyCommandResolvable<T>): this {
-        const command = hasMixin(data, this.holds) ? data : Utils.createCommandInstance(data) as AnyCommand<T>;
+        const command = CommandManager.isCommand(data) ? data : Utils.createCommandInstance(data) as AnyCommand<T>;
 
         if (this.cache.get(command.id)) throw new RecipleError(RecipleError.Code.CommandAlreadyExists(command));
 
@@ -168,5 +171,12 @@ export namespace CommandManager {
     export interface RegisteredCommandsData {
         global: Collection<string, ApplicationCommand>;
         guilds: Collection<string, Collection<string, ApplicationCommand>>;
+    }
+
+    // TODO: This function is not very efficient
+    export function isCommand(command: unknown): command is AnyCommand {
+        const classes = [BaseCommand, ContextMenuCommand, MessageCommand, SlashCommand];
+
+        return 'id' in (command as any) || classes.some(c => hasMixin(command, c as any) && c instanceof (command as any));
     }
 }

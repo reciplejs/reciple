@@ -17,9 +17,7 @@
     "README.md"
   ],
   "scripts": {
-    "clean": "rimraf ./dist",
     "build": "tsdown --config-loader unrun",
-    "docs": "deno doc --json --sloppy-imports ./src/index.ts > docs.json",
     "check": "tsc --noEmit",
     "prepack": "bun run build"
   },
@@ -31,7 +29,7 @@
   "dependencies": {
     "@reciple/utils": "workspace:^",
     "@sapphire/shapeshift": "catalog:",
-    "@sapphire/snowflake": "^4.0.0",
+    "@sapphire/snowflake": "catalog:",
     "qweery": "^0.0.9",
     "split-string": "^6.1.0",
     "ts-mixer": "^6.0.4"

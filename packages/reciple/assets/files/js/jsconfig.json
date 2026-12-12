@@ -1,0 +1,16 @@
+{
+  "extends": "@reciple/utils/tsconfig.json",
+  "exclude": [
+    "reciple.config.*"
+  ],
+  "include": [
+    "./src/**/*"
+  ],
+  "compilerOptions": {
+    "rootDir": "./src",
+    "allowJs": true,
+    "jsx": "react-jsx",
+    "jsxImportSource": "@reciple/jsx",
+    "noEmit": true
+  }
+}

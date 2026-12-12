@@ -136,14 +136,19 @@ export class Client<Ready extends boolean = boolean> extends DiscordJsClient<Rea
     public async destroy(): Promise<void> {
         await this._onBeforeDestroy?.(this);
 
+        this._cooldowns?.destroy();
+        this._commands?.cache.clear();
+        this._preconditions?.cache.clear();
+        this._postconditions?.cache.clear();
+
         this._commands = null;
         this._cooldowns = null;
         this._preconditions = null;
         this._postconditions = null;
+        this._onBeforeDestroy = null;
+        this._onBeforeLogin = null;
 
-        this.removeListener('interactionCreate', this._executeCommand);
-        this.removeListener('messageCreate', this._executeCommand);
-
+        this.removeAllListeners();
         this.setMaxListeners(this.getMaxListeners() - 1);
 
         return super.destroy();

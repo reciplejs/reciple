@@ -23,9 +23,7 @@
     "README.md"
   ],
   "scripts": {
-    "clean": "rimraf ./dist",
     "build": "tsdown --config-loader unrun",
-    "docs": "deno doc --json --sloppy-imports ./src/index.ts > docs.json",
     "check": "tsc --noEmit",
     "prepack": "bun run build"
   },
@@ -36,29 +34,24 @@
   },
   "dependencies": {
     "@clack/prompts": "^1.9.0",
-    "@dotenvx/dotenvx": "^2.38.2",
     "@prtty/print": "catalog:",
-    "@prtty/prtty": "catalog:",
     "@reciple/utils": "workspace:^",
-    "@sapphire/shapeshift": "catalog:",
-    "@sapphire/snowflake": "^4.0.0",
-    "commander": "^15.1.0",
+    "chokidar": "^6.0.0",
+    "citty": "^0.2.2",
+    "dotenv": "^18.0.10",
     "github-slugger": "^2.0.0",
+    "ignore-by-default": "^2.1.0",
     "jiti": "^2.7.0",
-    "micromatch": "^4.0.8",
+    "knitwork": "^1.3.0",
     "nypm": "^0.6.12",
-    "pkg-types": "catalog:",
+    "semver": "^7.8.6",
     "tinyglobby": "^0.2.17",
-    "ts-mixer": "^6.0.4",
     "tsdown": "catalog:"
   },
   "devDependencies": {
-    "@reciple/jsx": "workspace:^",
-    "@types/micromatch": "^4.0.10",
-    "@types/node": "catalog:",
-    "nodemon": "^3.1.14",
-    "rolldown": "^1.3.3",
-    "typescript": "catalog:"
+    "@types/ignore-by-default": "^0.0.0",
+    "@types/semver": "^7.8.0",
+    "debounce": "^4.0.0"
   },
   "peerDependencies": {
     "@reciple/core": "workspace:^",

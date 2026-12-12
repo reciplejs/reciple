@@ -1,36 +1,125 @@
-import { Command } from 'commander';
-import { CLISubcommand } from '../../classes/cli/CLISubcommand.js';
-import { ConfigReader } from '../../classes/cli/ConfigReader.js';
-import { build } from 'tsdown';
-import { CLI } from '../../classes/cli/CLI.js';
+import { defineCommand } from 'citty';
+import path from 'path';
+import { RuntimeEnvironment } from '../../structures/utils/RuntimeEnvironment.js';
+import { ConfigLoader } from '../../structures/loaders/ConfigLoader.js';
+import { ModuleLoader } from '../../structures/loaders/ModuleLoader.js';
+import { ProjectBuilder } from '../../structures/utils/ProjectBuilder.js';
+import { ConfigLoaderError } from '../../structures/errors/ConfigError.js';
+import debounce from 'debounce';
+import { watch } from 'chokidar';
+import { directories } from 'ignore-by-default';
+import { colors } from '@prtty/prtty';
 
-export default class BuildSubcommand extends CLISubcommand {
-    public subcommand: Command = new Command('build')
-        .description('Build the reciple modules defined in config file')
-        .argument('[project]', 'The root directory of your project');
+export default defineCommand({
+    meta: {
+        name: 'build',
+        description: 'Build the project',
+    },
+    args: {
+        root: {
+            type: 'positional',
+            required: false,
+            valueHint: 'directory',
+            description: 'The root directory of the project',
+        },
+        out: {
+            type: 'string',
+            required: false,
+            default: 'dist',
+            description: 'The output directory for the build',
+            valueHint: 'directory'
+        },
+        minify: {
+            type: 'boolean',
+            default: false,
+            description: 'Minify the output file',
+            negativeDescription: 'Do not minify the output file'
+        },
+        watch: {
+            type: 'boolean',
+            default: false,
+            description: 'Watch for changes and rebuild automatically'
+        }
+    },
+    setup: async ctx => {
+        if (ctx.args.root) {
+            RuntimeEnvironment.setCurrentDirectory(ctx.args.root);
+        }
+    },
+    run: async ctx => {
+        const entry = path.resolve(`index.js`);
 
-    public async execute(): Promise<void> {
-        await this.cli.setCurrentDirectory(this.subcommand.args[0]);
+        let building = false;
 
-        const configReader = new ConfigReader(
-            await ConfigReader.find()
-            ?? ConfigReader.createConfigFilename('js')
+        const build = async () => {
+            if (building) return;
+
+            building = true;
+
+            let config = await ConfigLoader.find().then(c => c?.load({ jiti: { moduleCache: false } }));
+            let modules = new ModuleLoader({
+                ...config?.data.config?.modules,
+                jiti: {
+                    ...config?.data.config?.modules?.jiti,
+                    moduleCache: false
+                }
+            });
+
+            if (!config?.filepath) {
+                throw new ConfigLoaderError('Config not found.');
+            }
+
+            const builder = new ProjectBuilder({
+                entry,
+                modules: await modules.scan(),
+                config: config.filepath,
+                output: {
+                    minify: ctx.args.minify
+                }
+            });
+
+            await builder.build();
+        };
+
+        const onBuild = debounce(
+            async () => {
+                console.clear();
+
+                return build()
+                    .then(() => console.log(colors.green('Build completed successfully. Watching for changes...')))
+                    .catch(err => {
+                        console.error(err);
+                        console.error(colors.red('Error occurred while building. Watching for changes...'));
+                    })
+                    .finally(() => building = false);
+            },
+            1000,
+            { immediate: true }
         );
 
-        const { build: buildConfig } = await configReader.read();
+        if (!ctx.args.watch) {
+            return onBuild.trigger();
+        }
 
-        let plugins = buildConfig.plugins
-            ? Array.isArray(buildConfig.plugins)
-                ? buildConfig.plugins
-                : [buildConfig.plugins]
-            : [];
+        const watcher = watch(
+            ['src', '.env', ...ConfigLoader.filenames],
+            { ignored: directories() }
+        );
 
-        plugins.push(CLI.createRolldownLogger(this.cli.logger));
+        watcher.on('change', () => {
+            onBuild();
+        });
 
-        await build({
-            ...buildConfig,
-            logLevel: 'silent',
-            plugins,
+        watcher.on('add', () => {
+            onBuild();
+        });
+
+        watcher.on('addDir', () => {
+            onBuild();
+        });
+
+        watcher.on('ready', () => {
+            onBuild();
         });
     }
-}
+});

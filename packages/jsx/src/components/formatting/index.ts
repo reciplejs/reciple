@@ -8,7 +8,6 @@ export * from "./components/HideLinkEmbed.js";
 export * from "./components/Hyperlink.js";
 export * from "./components/InlineCode.js";
 export * from "./components/Italic.js";
-export * from "./components/Line.js";
 export * from "./components/LineBreak.js";
 export * from "./components/List.js";
 export * from "./components/ListItem.js";
