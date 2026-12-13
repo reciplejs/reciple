@@ -3,10 +3,9 @@ import type { AnyModule } from '../../helpers/types.js';
 import EventEmitter from 'node:events';
 import { Collection, normalizeArray, type RestOrArray } from 'discord.js';
 import { ModuleType } from '../../helpers/constants.js';
-import type { Module } from '../modules/Module.js';
 
 export class ModuleManager extends EventEmitter<ModuleManager.Events> {
-    public cache: Collection<string, Module> = new Collection();
+    public cache: Collection<string, AnyModule> = new Collection();
 
     public readonly client: Client;
 
@@ -16,7 +15,7 @@ export class ModuleManager extends EventEmitter<ModuleManager.Events> {
         this.client = client;
     }
 
-    public async add(...modules: RestOrArray<Module>): Promise<void> {
+    public async add(...modules: RestOrArray<AnyModule>): Promise<void> {
         modules = normalizeArray(modules);
 
         for (const module of modules) {
@@ -25,7 +24,7 @@ export class ModuleManager extends EventEmitter<ModuleManager.Events> {
         }
     }
 
-    public async remove(...modules: RestOrArray<Module>): Promise<void> {
+    public async remove(...modules: RestOrArray<AnyModule>): Promise<void> {
         modules = normalizeArray(modules);
 
         for (const module of modules) {

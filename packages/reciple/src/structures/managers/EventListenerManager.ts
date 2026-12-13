@@ -108,11 +108,11 @@ export namespace EventListenerManager {
 
         const events: RegisteredEvent[] = [
             defineCommandsEvent('registeredGlobal', commands => client.logger?.log(colors.green(`📩 Registered ${colors.cyan(commands.size.toLocaleString())} application ${Format.plural(commands.size, 'command')} ${colors.magenta('globally')}.`))),
-            defineCommandsEvent('registeredGuild', (commands, guildId) => client.logger?.log(colors.green(`📩 Registered ${colors.cyan(commands.size.toLocaleString())} application ${Format.plural(commands.size, 'command')} ${colors.magenta(`to guild ${guildId}`)}.`))),
+            defineCommandsEvent('registeredGuild', (commands, guildId) => client.logger?.log(colors.green(`📩 Registered ${colors.cyan(commands.size.toLocaleString())} application ${Format.plural(commands.size, 'command')} to guild ${colors.magenta(guildId)}.`))),
             defineCommandsEvent('execute', ({ command }) => {
                 const data = isJSONEncodable(command.data) ? command.data.toJSON() : command.data;
 
-                client.logger?.debug(`Executed ${commandTypeNames[data.type]} command ${colors.cyan(`"${data.name}"`)}.`);
+                client.logger?.debug(`Executed ${commandTypeNames[data.type ?? ApplicationCommandType.ChatInput]} command ${colors.cyan(`"${data.name}"`)}.`);
             }),
         ];
 

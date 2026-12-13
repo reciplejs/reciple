@@ -1,8 +1,10 @@
-import { Collection, isJSONEncodable, type ApplicationCommand, type ApplicationCommandType, type GuildResolvable } from 'discord.js';
+import { Collection, isJSONEncodable, REST, Routes, type ApplicationCommand, type ApplicationCommandType, type GuildResolvable } from 'discord.js';
 import type { Command } from '../commands/Command.js';
 import EventEmitter from 'node:events';
 import type { Client } from '../Client.js';
 import { RecipleError } from '../errors/RecipleError.js';
+import type { AnyCommand } from '../../helpers/types.js';
+import { atob } from 'node:buffer';
 
 export class CommandManager extends EventEmitter<CommandManager.Events> {
     public cache: Collection<string, Command<ApplicationCommandType>> = new Collection();
@@ -104,6 +106,27 @@ export class CommandManager extends EventEmitter<CommandManager.Events> {
         this.cache.clear();
         this.removeAllListeners();
     }
+
+    public static async register(options: CommandManager.RegisterOptions & { token: string; commands: AnyCommand[]; }): Promise<void> {
+        const commands = options.commands.map((command) => isJSONEncodable(command.data) ? command.data.toJSON() : command.data);
+        const rest = new REST().setToken(options.token);
+        const clientId = atob(options.token.split('.')[0]);
+
+
+        if (!options?.allowEmpty && !commands.length) {
+            throw new RecipleError(RecipleError.Code.CommandsRegisterError("No commands to register."));
+        }
+
+        if (options?.global) {
+            await rest.put(Routes.applicationCommands(clientId), { body: commands });
+        }
+
+        if (options?.guilds) {
+            for (const guildId of options.guilds) {
+                await rest.put(Routes.applicationGuildCommands(clientId, guildId), { body: commands });
+            }
+        }
+    }
 }
 
 export namespace CommandManager {
@@ -123,7 +146,7 @@ export namespace CommandManager {
     }
 
     export interface RegisterData {
-        global: Events['registeredGlobal'][0];
-        guilds: Collection<string, Events['registeredGuild'][0]>;
+        global: Collection<string, ApplicationCommand<{ guild: GuildResolvable; }>>;
+        guilds: Collection<string, Collection<string, ApplicationCommand<{}>>>;
     }
 }

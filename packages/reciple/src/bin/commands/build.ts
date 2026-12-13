@@ -57,17 +57,18 @@ export default defineCommand({
             building = true;
 
             let config = await ConfigLoader.find().then(c => c?.load({ jiti: { moduleCache: false } }));
-            let modules = new ModuleLoader({
-                ...config?.data.config?.modules,
-                jiti: {
-                    ...config?.data.config?.modules?.jiti,
-                    moduleCache: false
-                }
-            });
 
             if (!config?.filepath) {
                 throw new ConfigLoaderError('Config not found.');
             }
+
+            let modules = new ModuleLoader({
+                ...config.data.config?.modules,
+                jiti: {
+                    ...config.data.config?.modules?.jiti,
+                    moduleCache: false
+                }
+            });
 
             const builder = new ProjectBuilder({
                 entry,
