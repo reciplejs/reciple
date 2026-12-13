@@ -1,8 +1,8 @@
 import { type Logger } from '@prtty/print';
 import { ConfigLoader } from '../loaders/ConfigLoader.js';
-import { CommandType, type Client, type Config } from '@reciple/core';
+import { type Client, type Config } from '@reciple/core';
 import { ConfigLoaderError } from '../errors/ConfigError.js';
-import type { ShardingManagerOptions } from 'discord.js';
+import { ApplicationCommandType, type ShardingManagerOptions } from 'discord.js';
 import { Format, resolveEnvProtocol } from '@reciple/utils';
 import { ModuleManager } from '../managers/ModuleManager.js';
 import { EventListenerManager } from '../managers/EventListenerManager.js';
@@ -53,7 +53,7 @@ export class Runner {
         Reflect.set(useLogger, 'logger', this.logger);
     }
 
-    public async start(): Promise<void> {
+    public async start(options?: Runner.StartOptions): Promise<void> {
         if (!this.client) {
             throw new Error('Client not initialized.');
         }
@@ -74,38 +74,21 @@ export class Runner {
 
                     await this.client.modules.ready();
 
-                    await this.client.commands.registerApplicationCommands({
-                        ...this.config?.applicationCommandsRegister,
-                        commands: this.client.commands.applicationCommands
-                    });
+                    if (options?.registerCommands) {
+                        await this.client.commands.register(this.config?.commandsRegister);
+                    }
 
                     const commands = {
-                        contextMenus: this.client.commands.cache.filter(c => c.type === CommandType.ContextMenu).size,
-                        message: this.client.commands.cache.filter(c => c.type === CommandType.Message).size,
-                        slash: this.client.commands.cache.filter(c => c.type === CommandType.Slash).size
+                        user: this.client.commands.cache.filter(c => c.type === ApplicationCommandType.User).size,
+                        message: this.client.commands.cache.filter(c => c.type === ApplicationCommandType.Message).size,
+                        slash: this.client.commands.cache.filter(c => c.type === ApplicationCommandType.ChatInput).size
                     };
 
                     this.logger?.log(`🔑 Logged in as ${colors.bold(colors.cyan(this.client.user.displayName))} ${colors.magenta(`(${this.client.user.id})`)}`);
                     this.logger?.log(` ├─ Loaded ${colors.green(this.client.modules.cache.size.toLocaleString())} ${Format.plural(this.client.modules.cache.size, 'module')}.`);
-                    this.logger?.log(` ├─ Loaded ${colors.green(commands.contextMenus.toLocaleString())} context menu ${Format.plural(commands.contextMenus, 'command')}.`);
-                    this.logger?.log(` ├─ Loaded ${colors.green(commands.message.toLocaleString())} message ${Format.plural(commands.message, 'command')}.`);
-                    this.logger?.log(` ├─ Loaded ${colors.green(commands.slash.toLocaleString())} slash ${Format.plural(commands.slash, 'command')}.`);
-                    this.logger?.log(` ├─ Loaded ${colors.green(this.client.preconditions.cache.size.toLocaleString())} global ${Format.plural(this.client.preconditions.cache.size, 'precondition')}.`);
-                    this.logger?.log(` └─ Loaded ${colors.green(this.client.postconditions.cache.size.toLocaleString())} global ${Format.plural(this.client.postconditions.cache.size, 'postcondition')}.`);
-
-                    if (this.client.commands.cache.some(c => c.type === CommandType.Message) && !this.client.options.intents.has(['GuildMessages', 'MessageContent'])) {
-                        const missingIntents = (
-                            [
-                                'GuildMessages',
-                                'MessageContent'
-                            ] as const
-                        ).filter(intent => !this.client!.options.intents.has(intent));
-
-                        this.logger?.warn(
-                            colors.yellow().bold(`Message commands are enabled, but the following intents are not enabled:\n`) +
-                            `${missingIntents.map(s => `  • ${colors.redBright(s)}`).join('\n')}`
-                        );
-                    }
+                    this.logger?.log(` ├─ Loaded ${colors.green(commands.user.toLocaleString())} user context menu ${Format.plural(commands.user, 'command')}.`);
+                    this.logger?.log(` ├─ Loaded ${colors.green(commands.message.toLocaleString())} message context menu ${Format.plural(commands.message, 'command')}.`);
+                    this.logger?.log(` └─ Loaded ${colors.green(commands.slash.toLocaleString())} slash ${Format.plural(commands.slash, 'command')}.`);
 
                     process.stdin.resume();
                 });
@@ -165,5 +148,9 @@ export namespace Runner {
     export interface ExitOptions {
         signal?: NodeJS.Signals;
         exitProcess?: boolean|number;
+    }
+
+    export interface StartOptions {
+        registerCommands?: boolean;
     }
 }

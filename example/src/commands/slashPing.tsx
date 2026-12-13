@@ -1,16 +1,16 @@
-import { SlashCommand, SlashCommandBuilder, SlashCommandModule } from "reciple";
-import { ButtonStyle, inlineCode, InteractionContextType } from 'discord.js';
+import { SlashCommand, SlashCommandModule } from "reciple";
+import { ButtonStyle, inlineCode, InteractionContextType, SlashCommandBuilder } from 'discord.js';
 import { ActionRow, Button, Embed, EmbedAuthor, EmbedDescription } from '@reciple/jsx';
 import { InteractionListenerBuilder, InteractionListenerType } from '@reciple/modules';
 
 export class SlashPingCommand extends SlashCommandModule {
-    data = new SlashCommandBuilder()
+    public data = new SlashCommandBuilder()
         .setName('ping')
         .setDescription('Pong!')
         .setContexts(InteractionContextType.Guild, InteractionContextType.BotDM, InteractionContextType.PrivateChannel)
         .toJSON();
 
-    interactions = [
+    public interactions = [
         new InteractionListenerBuilder()
             .setType(InteractionListenerType.Button)
             .setFilter(interaction => interaction.customId === 'refresh-ping')
@@ -20,11 +20,11 @@ export class SlashPingCommand extends SlashCommandModule {
             })
     ];
 
-    async execute(data: SlashCommand.ExecuteData) {
+    public async onExecute(data: SlashCommand.ExecuteData) {
         await data.interaction.reply(this.createPingMessage(false));
     }
 
-    createPingMessage(disabled: boolean) {
+    public createPingMessage(disabled: boolean) {
         return {
             embeds: [
                 <Embed color="Blue" timestamp={null}>

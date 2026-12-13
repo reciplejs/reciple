@@ -1,14 +1,14 @@
 import { AttachmentBuilder, BaseChannel, codeBlock, Colors, EmbedBuilder, escapeCodeBlock, type Awaitable, type BaseMessageOptions as DJSBaseMessageOptions, type Message, type SendableChannels } from 'discord.js';
 import { inspect } from 'node:util';
-import { BaseModule, useLogger } from 'reciple';
+import { Module, useLogger } from 'reciple';
 
-export class RecipleAnticrash extends BaseModule implements RecipleAnticrash.Options {
+export class RecipleAnticrash extends Module implements RecipleAnticrash.Options {
     public readonly id: string = 'org.reciple.js.anticrash';
 
     public baseReportMessageOptions?: RecipleAnticrash.Options['baseReportMessageOptions'];
     public reportChannels: string[] = [];
 
-    private readonly logger = useLogger().clone({ label: 'Anticrash' });
+    private readonly logger = useLogger().clone({ label: 'Anticrash' })
 
     constructor(options?: RecipleAnticrash.Options) {
         super();
@@ -18,7 +18,7 @@ export class RecipleAnticrash extends BaseModule implements RecipleAnticrash.Opt
         this._captureErrorEvent = this._captureErrorEvent.bind(this);
     }
 
-    public async onEnable(data: BaseModule.EventData<boolean>): Promise<void> {
+    public async onEnable(data: Module.EventData<boolean>): Promise<void> {
         this.client.on('error', this._captureErrorEvent);
         this.client.on('shardError', this._captureErrorEvent);
         process.on('uncaughtException', this._captureErrorEvent);
@@ -26,7 +26,7 @@ export class RecipleAnticrash extends BaseModule implements RecipleAnticrash.Opt
         process.on('unhandledRejection', this._captureErrorEvent);
     }
 
-    public async onDisable(data: BaseModule.EventData<boolean>): Promise<void> {
+    public async onDisable(data: Module.EventData<boolean>): Promise<void> {
         this.client.off('error', this._captureErrorEvent);
         this.client.off('shardError', this._captureErrorEvent);
         process.off('uncaughtException', this._captureErrorEvent);

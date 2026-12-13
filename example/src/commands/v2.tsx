@@ -1,5 +1,6 @@
 import { Bold, Email, Heading, Hyperlink, InlineCode, Italic, LineBreak, List, ListItem, Mention, PhoneNumber, Section, Separator, Spoiler, Strike, SubList, SubText, TextDisplay, Thumbnail, Time, Underline } from '@reciple/jsx';
-import { SlashCommandBuilder, SlashCommandModule, type SlashCommand } from 'reciple';
+import { SlashCommandBuilder } from 'discord.js';
+import { SlashCommandModule, type SlashCommand } from 'reciple';
 
 export class V2 extends SlashCommandModule {
     public data = new SlashCommandBuilder()
@@ -9,7 +10,7 @@ export class V2 extends SlashCommandModule {
 
     public cooldown: number = 20_000;
 
-    public async execute(data: SlashCommand.ExecuteData): Promise<void> {
+    public async onExecute(data: SlashCommand.ExecuteData): Promise<void> {
         await data.interaction.reply({
             flags: ['IsComponentsV2'],
             components: <>

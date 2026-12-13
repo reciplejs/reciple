@@ -11,7 +11,7 @@ export class PingCommand extends SlashCommandModule {
         .setDescription('Replies with Pong!')
         .toJSON();
 
-    public async execute({ interaction }: SlashCommand.ExecuteData): Promise<void> {
+    public async onExecute({ interaction }: SlashCommand.ExecuteData): Promise<void> {
         await interaction.reply('Pong!');
     }
 }

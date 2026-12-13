@@ -1,10 +1,11 @@
-import { CommandType, type Client, type CommandManager } from '@reciple/core';
+import { type Client, type CommandManager } from '@reciple/core';
 import type EventEmitter from 'node:events';
 import { colors } from '@prtty/prtty';
 import { Format } from '@reciple/utils';
 import type { ModuleManager } from './ModuleManager.js';
 import type { ModuleLoader } from '../loaders/ModuleLoader.js';
-import { BaseModule } from '../modules/BaseModule.js';
+import { Module } from '../modules/Module.js';
+import { ApplicationCommandType, isJSONEncodable, type ClientEvents } from 'discord.js';
 
 export class EventListenerManager {
     public registeredEvents: EventListenerManager.RegisteredEvent[] = [];
@@ -56,18 +57,18 @@ export namespace EventListenerManager {
 
     export function registerModuleEventListeners(client: Client, moduleLoader?: ModuleLoader) {
         const defineModuleManagerEvent = <E extends keyof ModuleManager.Events>(event: E, onEvent: (...args: ModuleManager.Events[E]) => any): RegisteredEvent => ({ emitter: client.modules, event, onEvent });
-        const defineClientEvent = <E extends keyof Client.Events>(event: E, onEvent: (...args: Client.Events[E]) => any): RegisteredEvent => ({ emitter: client, event, onEvent });
+        const defineClientEvent = <E extends keyof ClientEvents>(event: E, onEvent: (...args: ClientEvents[E]) => any): RegisteredEvent => ({ emitter: client, event, onEvent });
 
         const events: RegisteredEvent[] = [
-            defineModuleManagerEvent('beforeEnable', (module) => client.logger?.log(`Enabling module ${colors.cyan(`"${BaseModule.getFilepath(module) || module.id}"`)}`)),
-            defineModuleManagerEvent('enabled', (module) => client.logger?.log(`Enabled module ${colors.cyan(`"${BaseModule.getFilepath(module) || module.id}"`)}`)),
-            defineModuleManagerEvent('beforeReady', (module) => client.logger?.log(`Preparing module ${colors.cyan(`"${BaseModule.getFilepath(module) || module.id}"`)}`)),
-            defineModuleManagerEvent('ready', (module) => client.logger?.log(`Ready module ${colors.cyan(`"${BaseModule.getFilepath(module) || module.id}"`)}`)),
-            defineModuleManagerEvent('beforeDisable', (module) => client.logger?.log(`Disabling module ${colors.cyan(`"${BaseModule.getFilepath(module) || module.id}"`)}`)),
-            defineModuleManagerEvent('disabled', (module) => client.logger?.log(`Disabled module ${colors.cyan(`"${BaseModule.getFilepath(module) || module.id}"`)}`)),
-            defineModuleManagerEvent('enableError', (module, error) => client.logger?.error(`Failed to enable module ${colors.cyan(`"${BaseModule.getFilepath(module) || module.id}"`)}:`, error)),
-            defineModuleManagerEvent('readyError', (module, error) => client.logger?.error(`Failed to ready module ${colors.cyan(`"${BaseModule.getFilepath(module) || module.id}"`)}:`, error)),
-            defineModuleManagerEvent('disableError', (module, error) => client.logger?.error(`Failed to disable module ${colors.cyan(`"${BaseModule.getFilepath(module) || module.id}"`)}:`, error)),
+            defineModuleManagerEvent('beforeEnable', (module) => client.logger?.log(`Enabling module ${colors.cyan(`"${Module.getFilepath(module) || module.id}"`)}`)),
+            defineModuleManagerEvent('enabled', (module) => client.logger?.log(`Enabled module ${colors.cyan(`"${Module.getFilepath(module) || module.id}"`)}`)),
+            defineModuleManagerEvent('beforeReady', (module) => client.logger?.log(`Preparing module ${colors.cyan(`"${Module.getFilepath(module) || module.id}"`)}`)),
+            defineModuleManagerEvent('ready', (module) => client.logger?.log(`Ready module ${colors.cyan(`"${Module.getFilepath(module) || module.id}"`)}`)),
+            defineModuleManagerEvent('beforeDisable', (module) => client.logger?.log(`Disabling module ${colors.cyan(`"${Module.getFilepath(module) || module.id}"`)}`)),
+            defineModuleManagerEvent('disabled', (module) => client.logger?.log(`Disabled module ${colors.cyan(`"${Module.getFilepath(module) || module.id}"`)}`)),
+            defineModuleManagerEvent('enableError', (module, error) => client.logger?.error(`Failed to enable module ${colors.cyan(`"${Module.getFilepath(module) || module.id}"`)}:`, error)),
+            defineModuleManagerEvent('readyError', (module, error) => client.logger?.error(`Failed to ready module ${colors.cyan(`"${Module.getFilepath(module) || module.id}"`)}:`, error)),
+            defineModuleManagerEvent('disableError', (module, error) => client.logger?.error(`Failed to disable module ${colors.cyan(`"${Module.getFilepath(module) || module.id}"`)}:`, error)),
             defineClientEvent('debug', (message) => client.logger?.debug(message)),
         ];
 
@@ -83,7 +84,7 @@ export namespace EventListenerManager {
             defineModuleLoaderEvent('resolvingMany', () => client.logger?.log(colors.green('🔍 Resolving modules...'))),
             defineModuleLoaderEvent('resolvedMany', (modules) => client.logger?.log(colors.green(`✅ Resolved ${modules.length} ${Format.plural(modules.length, 'module')}.`))),
             defineModuleLoaderEvent('resolving', (filepath) => client.logger?.debug(`Resolving module ${colors.cyan(`"${filepath}"`)}`)),
-            defineModuleLoaderEvent('resolved', (module) => client.logger?.debug(`Resolved module ${colors.cyan(`"${BaseModule.getFilepath(module) || module.id}"`)}`)),
+            defineModuleLoaderEvent('resolved', (module) => client.logger?.debug(`Resolved module ${colors.cyan(`"${Module.getFilepath(module) || module.id}"`)}`)),
             defineModuleLoaderEvent('resolveError', (error) => client.logger?.error(`Failed to resolve module:`, error)),
         ];
 
@@ -99,9 +100,20 @@ export namespace EventListenerManager {
             onEvent
         });
 
+        const commandTypeNames: Partial<Record<ApplicationCommandType, string>> = {
+            [ApplicationCommandType.ChatInput]: 'slash',
+            [ApplicationCommandType.User]: 'user context menu',
+            [ApplicationCommandType.Message]: 'message context menu'
+        }
+
         const events: RegisteredEvent[] = [
-            defineCommandsEvent('applicationCommandsRegister', (commands, guildId) => client.logger?.log(colors.green(`📩 Registered ${colors.cyan(commands.size.toLocaleString())} application ${Format.plural(commands.size, 'command')}${guildId ? ` to guild ${colors.magenta(guildId)}` : colors.magenta(' globally')}.`))),
-            defineCommandsEvent('commandExecute', (data) => client.logger?.debug(`Executed ${CommandType[data.command.type].toLowerCase()} command ${colors.cyan(`"${data.command.data.name}"`)} ${colors.magenta(`(${data.command.id})`)}`)),
+            defineCommandsEvent('registeredGlobal', commands => client.logger?.log(colors.green(`📩 Registered ${colors.cyan(commands.size.toLocaleString())} application ${Format.plural(commands.size, 'command')} ${colors.magenta('globally')}.`))),
+            defineCommandsEvent('registeredGuild', (commands, guildId) => client.logger?.log(colors.green(`📩 Registered ${colors.cyan(commands.size.toLocaleString())} application ${Format.plural(commands.size, 'command')} to guild ${colors.magenta(guildId)}.`))),
+            defineCommandsEvent('execute', ({ command }) => {
+                const data = isJSONEncodable(command.data) ? command.data.toJSON() : command.data;
+
+                client.logger?.debug(`Executed ${commandTypeNames[data.type ?? ApplicationCommandType.ChatInput]} command ${colors.cyan(`"${data.name}"`)}.`);
+            }),
         ];
 
         for (const event of events) {

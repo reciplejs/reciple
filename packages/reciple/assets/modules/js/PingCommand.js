@@ -14,7 +14,7 @@ export class PingCommand extends SlashCommandModule {
     /**
      * @param {import('reciple').SlashCommand.ExecuteData} param0 
      */
-    async execute({ interaction }) {
+    async onExecute({ interaction }) {
         await interaction.reply('Pong!');
     }
 }

@@ -123,6 +123,7 @@
         "@clack/prompts": "^1.9.0",
         "@prtty/print": "catalog:",
         "@reciple/utils": "workspace:^",
+        "@sapphire/snowflake": "catalog:",
         "chokidar": "^6.0.0",
         "citty": "^0.2.2",
         "dotenv": "^18.0.10",
