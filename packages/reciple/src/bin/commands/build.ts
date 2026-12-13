@@ -39,6 +39,12 @@ export default defineCommand({
             type: 'boolean',
             default: false,
             description: 'Watch for changes and rebuild automatically'
+        },
+        register: {
+            type: 'boolean',
+            default: false,
+            description: 'Register commands when starting the bot using the build output',
+            negativeDescription: 'Do not register commands when starting the bot using the build output'
         }
     },
     setup: async ctx => {
@@ -79,7 +85,7 @@ export default defineCommand({
                 }
             });
 
-            await builder.build();
+            await builder.build({ registerCommands: ctx.args.register });
         };
 
         const onBuild = debounce(

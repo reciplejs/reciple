@@ -53,7 +53,7 @@ export class Runner {
         Reflect.set(useLogger, 'logger', this.logger);
     }
 
-    public async start(): Promise<void> {
+    public async start(options?: Runner.StartOptions): Promise<void> {
         if (!this.client) {
             throw new Error('Client not initialized.');
         }
@@ -73,7 +73,10 @@ export class Runner {
                     EventListenerManager.registerCommandsEventListeners(this.client);
 
                     await this.client.modules.ready();
-                    await this.client.commands.register(this.config?.commandsRegister);
+
+                    if (options?.registerCommands) {
+                        await this.client.commands.register(this.config?.commandsRegister);
+                    }
 
                     const commands = {
                         user: this.client.commands.cache.filter(c => c.type === ApplicationCommandType.User).size,
@@ -145,5 +148,9 @@ export namespace Runner {
     export interface ExitOptions {
         signal?: NodeJS.Signals;
         exitProcess?: boolean|number;
+    }
+
+    export interface StartOptions {
+        registerCommands?: boolean;
     }
 }
