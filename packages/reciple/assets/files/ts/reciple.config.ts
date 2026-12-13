@@ -2,7 +2,6 @@ import { Client, useEnvFile, type Config } from 'reciple';
 import { Logger } from '@prtty/print';
 
 export const client: Client = new Client({
-    token: process.env.TOKEN,
     intents: [
         'Guilds',
         'GuildMessages',
