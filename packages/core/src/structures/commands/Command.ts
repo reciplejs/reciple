@@ -32,10 +32,7 @@ export namespace Command {
         client: Client<true>;
     }
 
-    export interface ExecuteErrorData<T extends ApplicationCommandType = ApplicationCommandType.ChatInput> {
-        interaction: Interaction<T>;
-        command: Command<T>;
-        client: Client<true>;
+    export interface ExecuteErrorData<T extends ApplicationCommandType = ApplicationCommandType.ChatInput> extends ExecuteData<T> {
         error: unknown;
     }
 }
