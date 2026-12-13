@@ -1,12 +1,14 @@
-import type { ApplicationCommandType } from 'discord.js';
+import { ApplicationCommandType } from 'discord.js';
 import { Command } from './Command.js';
 
 export abstract class UserContextMenuCommand extends Command<ApplicationCommandType.User> {
-    public abstract data: UserContextMenuCommand.Data;
+    public type: ApplicationCommandType.User = ApplicationCommandType.User;
+
+    public abstract data: UserContextMenuCommand.DataResolvable;
 
     public abstract onExecute(data: UserContextMenuCommand.ExecuteData): Promise<void>;
 
-    public abstract onError?(data: UserContextMenuCommand.ExecuteErrorData): Promise<void>;
+    public onError?(data: UserContextMenuCommand.ExecuteErrorData): Promise<void>;
 }
 
 export namespace UserContextMenuCommand {

@@ -2,11 +2,12 @@ import { ApplicationCommandType, type CacheType, type ChatInputCommandInteractio
 import type { Client } from '../Client.js';
 
 export abstract class Command<T extends ApplicationCommandType = ApplicationCommandType.ChatInput> {
+    public abstract type: T;
     public abstract data: Command.DataResolvable<T>;
 
     public abstract onExecute(data: Command.ExecuteData<T>): Promise<void>;
 
-    public abstract onError?(data: Command.ExecuteErrorData<T>): Promise<void>;
+    public onError?(data: Command.ExecuteErrorData<T>): Promise<void>;
 }
 
 export namespace Command {
@@ -15,7 +16,7 @@ export namespace Command {
         | JSONEncodable<Data<T>>;
 
     export type Data<T extends ApplicationCommandType = ApplicationCommandType.ChatInput> =
-        RESTPostAPIApplicationCommandsJSONBody & { type: T };
+        RESTPostAPIApplicationCommandsJSONBody & { type?: T };
 
     export type Interaction<T extends ApplicationCommandType = ApplicationCommandType.ChatInput, Cached extends CacheType = CacheType> =
         (

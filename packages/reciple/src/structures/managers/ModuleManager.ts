@@ -1,20 +1,22 @@
-import { BaseManager, type Client } from '@reciple/core';
-import { mix } from 'ts-mixer';
+import { type Client } from '@reciple/core';
 import type { AnyModule } from '../../helpers/types.js';
-import { BaseModule } from '../modules/BaseModule.js';
 import EventEmitter from 'node:events';
 import { Collection, normalizeArray, type RestOrArray } from 'discord.js';
 import { ModuleType } from '../../helpers/constants.js';
+import type { Module } from '../modules/Module.js';
 
-export interface ModuleManager extends BaseManager<string, AnyModule, BaseModule.Resolvable>, EventEmitter<ModuleManager.Events> {}
+export class ModuleManager extends EventEmitter<ModuleManager.Events> {
+    public cache: Collection<string, Module> = new Collection();
 
-@mix(BaseManager, EventEmitter)
-export class ModuleManager {
-    public readonly holds = BaseModule;
+    public readonly client: Client;
 
-    constructor(public readonly client: Client) {}
+    public constructor(client: Client) {
+        super();
 
-    public async add(...modules: RestOrArray<AnyModule>): Promise<void> {
+        this.client = client;
+    }
+
+    public async add(...modules: RestOrArray<Module>): Promise<void> {
         modules = normalizeArray(modules);
 
         for (const module of modules) {
@@ -23,7 +25,7 @@ export class ModuleManager {
         }
     }
 
-    public async remove(...modules: RestOrArray<AnyModule>): Promise<void> {
+    public async remove(...modules: RestOrArray<Module>): Promise<void> {
         modules = normalizeArray(modules);
 
         for (const module of modules) {
@@ -35,29 +37,22 @@ export class ModuleManager {
     public async enable(): Promise<Collection<string, AnyModule>> {
         const enabled: Collection<string, AnyModule> = new Collection();
 
-        for (const [id, module] of this.cache) {
+        for (const [id, module] of this.cache as Iterable<[string, AnyModule]>) {
             this.emit('beforeEnable', module);
 
-            await module
-                .onEnable({ client: this.client })
+            await Promise.resolve(module.onEnable?.({ client: this.client }))
                 .then(() => {
                     this.emit('enabled', module);
                     enabled.set(id, module);
 
-                    if (!('moduleType' in module)) return;
+                    if (!('module' in module)) return;
 
-                    switch (module.moduleType) {
+                    switch (module.module) {
                         case ModuleType.Command:
                             this.client.commands?.add(module);
                             break;
                         case ModuleType.Event:
                             this.client.events.register(module);
-                            break;
-                        case ModuleType.Precondition:
-                            this.client.preconditions?.cache.set(module.id, module);
-                            break;
-                        case ModuleType.Postcondition:
-                            this.client.postconditions?.cache.set(module.id, module);
                             break;
                         default:
                             break;
@@ -81,8 +76,7 @@ export class ModuleManager {
         for (const [id, module] of this.cache) {
             this.emit('beforeReady', module);
 
-            await module
-                .onReady({ client: this.client })
+            await Promise.resolve(module.onReady?.({ client: this.client }))
                 .then(() => {
                     this.emit('ready', module);
                     ready.set(id, module);
@@ -103,8 +97,7 @@ export class ModuleManager {
         for (const [id, module] of this.cache) {
             this.emit('beforeDisable', module);
 
-            await module
-                .onDisable({ client: this.client })
+            await Promise.resolve(module.onDisable?.({ client: this.client }))
                 .then(() => {
                     this.emit('disabled', module);
                     disabled.set(id, module);

@@ -1,15 +1,14 @@
-import { SlashCommandBuilder, SlashCommandModule, useLogger, type SlashCommand } from "reciple";
+import { SlashCommandModule, useLogger, type SlashCommand } from "reciple";
 import { Bold, Checkbox, CheckboxGroup, CheckboxGroupOption, File, FileUpload, Heading, Label, LineBreak, Modal, RadioGroup, RadioGroupOption, Separator, TextDisplay, TextInput } from '@reciple/jsx';
-import { AttachmentBuilder, TextInputStyle, type InteractionEditReplyOptions } from 'discord.js';
+import { AttachmentBuilder, SlashCommandBuilder, TextInputStyle, type InteractionEditReplyOptions } from 'discord.js';
 import { InteractionListenerBuilder, InteractionListenerType } from '@reciple/modules';
 
-export class MessagePollCommand extends SlashCommandModule {
-    data = new SlashCommandBuilder()
+export class ModalCommand extends SlashCommandModule {
+    public data = new SlashCommandBuilder()
         .setName('modal')
-        .setDescription('Test modal command')
-        .toJSON();
+        .setDescription('Test modal command');
 
-    interactions = [
+    public interactions = [
         new InteractionListenerBuilder()
             .setType(InteractionListenerType.ModalSubmit)
             .setFilter(interaction => interaction.customId === 'my-modal')
@@ -49,7 +48,7 @@ export class MessagePollCommand extends SlashCommandModule {
             })
     ];
 
-    async execute(data: SlashCommand.ExecuteData) {
+    public async onExecute(data: SlashCommand.ExecuteData) {
         await data.interaction.showModal(
             <Modal customId='my-modal' title='This is a modal rawr'>
                 <Label label='My Paragraph' description='This is an example paragraph input'>
@@ -80,4 +79,4 @@ export class MessagePollCommand extends SlashCommandModule {
     }
 }
 
-export default new MessagePollCommand();
+export default new ModalCommand();

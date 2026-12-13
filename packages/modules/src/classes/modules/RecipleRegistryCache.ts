@@ -1,9 +1,10 @@
+import type { ApplicationCommandType } from 'discord.js';
 import { createHash } from 'node:crypto';
 import { mkdir, readFile, rm, stat, writeFile } from 'node:fs/promises';
 import path from 'node:path';
-import { BaseModule, CommandType, useLogger, type AnyCommandData, type Config, type MessageCommand } from 'reciple';
+import { Module, useLogger, type Command, type Config } from 'reciple';
 
-export class RecipleRegistryCache extends BaseModule implements RecipleRegistryCache.Options {
+export class RecipleRegistryCache extends Module implements RecipleRegistryCache.Options {
     public readonly id: string = 'org.reciple.js.registry-cache';
 
     public createCacheEntryEvenIfDisabled: boolean = true;
@@ -27,9 +28,15 @@ export class RecipleRegistryCache extends BaseModule implements RecipleRegistryC
         const enabled = this.isEnabled();
 
         if (enabled || this.createCacheEntryEvenIfDisabled) {
-            this.client.commands?.once('applicationCommandsRegister', async (commands, guildId) => {
+            const writer = async () => {
+                this.client.commands?.off('registeredGlobal', writer);
+                this.client.commands?.off('registeredGuild', writer);
+
                 await this.writeCacheEntry();
-            });
+            }
+
+            this.client.commands?.once('registeredGuild', writer);
+            this.client.commands?.once('registeredGlobal', writer);
         }
 
         if (!enabled) {
@@ -47,10 +54,10 @@ export class RecipleRegistryCache extends BaseModule implements RecipleRegistryC
         const currentEntry = await this.createCacheEntry();
 
         if (cachedEntry && this.isCacheHit(cachedEntry, currentEntry)) {
-            this.client.config!.applicationCommandsRegister = {
-                ...this.client.config!.applicationCommandsRegister,
-                registerGlobally: false,
-                registerToGuilds: false
+            this.client.config!.commandsRegister = {
+                ...this.client.config!.commandsRegister,
+                global: false,
+                guilds: []
             }
 
             this.cached = true;
@@ -84,14 +91,14 @@ export class RecipleRegistryCache extends BaseModule implements RecipleRegistryC
 
     public async createCacheEntry(): Promise<RecipleRegistryCache.CacheEntry> {
         this.logger.debug('Creating current application commands cache entry...');
-        const commands = Array.from(this.client.commands?.cache.filter(cmd => cmd.type !== CommandType.Message).map(cmd => cmd.toJSON()).values() ?? []);
+        const commands = Array.from(this.client.commands?.cache.values() ?? []);
 
         for (const command of commands) {
             Object.assign(command, { id: "[cache_value]" });
         }
 
         const commandsHash = RecipleRegistryCache.createCommandsHash(commands);
-        const configHash = RecipleRegistryCache.createConfigHash(this.client.config?.applicationCommandsRegister ?? {});
+        const configHash = RecipleRegistryCache.createConfigHash(this.client.config ?? {});
 
         this.logger.debug(`Commands hash: ${commandsHash}`);
         this.logger.debug(`Config hash: ${configHash}`);
@@ -162,18 +169,11 @@ export namespace RecipleRegistryCache {
         createdAt: number;
     }
 
-    export type CommandData = Exclude<AnyCommandData, MessageCommand.Data>;
-
     export function checkClientIfEnabled(config: Config): boolean {
-        return config.applicationCommandsRegister?.registerGlobally
-            || config.applicationCommandsRegister?.registerToGuilds === true
-            || (
-                Array.isArray(config.applicationCommandsRegister?.registerToGuilds)
-                && config.applicationCommandsRegister?.registerToGuilds.length > 0
-            );
+        return config.commandsRegister?.global || !!config.commandsRegister?.guilds?.length;
     }
 
-    export function createCommandsHash(commands: Exclude<AnyCommandData, MessageCommand.Data>[]): string {
+    export function createCommandsHash(commands: Command<ApplicationCommandType>[]): string {
         const hash = createHash('sha256');
 
         hash.update(stringifyValue(commands));
@@ -183,7 +183,7 @@ export namespace RecipleRegistryCache {
 
     export function createConfigHash(config: Config): string {
         const hash = createHash('sha256');
-        const relevantConfig = { applicationCommandsRegister: config.applicationCommandsRegister };
+        const relevantConfig = { commandsRegister: config.commandsRegister };
 
         hash.update(stringifyValue(relevantConfig));
 

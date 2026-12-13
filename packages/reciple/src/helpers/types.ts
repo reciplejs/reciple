@@ -1,12 +1,11 @@
-import type { BaseModule } from '../structures/modules/BaseModule.js';
-import type { ContextMenuCommandModule } from '../structures/modules/commands/ContextMenuCommandModule.js';
-import type { EventModule } from '../structures/modules/events/EventModule.js';
-import type { MessageCommandModule } from '../structures/modules/commands/MessageCommandModule.js';
-import type { PostconditionModule } from '../structures/modules/PostconditionModule.js';
-import type { PreconditionModule } from '../structures/modules/PreconditionModule.js';
+import type { ClientEvents, RestEvents, ShardingManagerOptions } from 'discord.js';
+import type { UserContextMenuCommandModule } from '../structures/modules/commands/UserContextMenuCommandModule.js';
+import type { MessageContextMenuCommandModule } from '../structures/modules/commands/MessageContextMenuCommandModule.js';
 import type { SlashCommandModule } from '../structures/modules/commands/SlashCommandModule.js';
-import type { CommandType } from '@reciple/core';
-import type { ShardingManagerOptions } from 'discord.js';
+import type { EventModule } from '../structures/modules/events/EventModule.js';
+import type { ClientEventModule } from '../structures/modules/events/ClientEventModule.js';
+import type { RESTEventModule } from '../structures/modules/events/RESTEventModule.js';
+import type { Module } from '../structures/modules/Module.js';
 
 export type AnyCommandBuilderMethods =
     |'setCommand'
@@ -23,33 +22,18 @@ export type AnyCommandBuilderMethods =
     |'setExecute';
 
 export type AnyModule =
-    |BaseModule
+    |Module
     |AnyCommandModule
-    |PreconditionModule
-    |PostconditionModule
-    |EventModule;
+    |AnyEventModule;
 
-export type AnyModuleData =
-    |BaseModule.Data
-    |AnyCommandModuleData
-    |PreconditionModule.Data
-    |PostconditionModule.Data
-    |EventModule.Data;
+export type AnyCommandModule =
+    |SlashCommandModule
+    |UserContextMenuCommandModule
+    |MessageContextMenuCommandModule;
 
-export type AnyCommandModule<T extends CommandType = CommandType> = T extends CommandType.Message
-    ? MessageCommandModule
-    : T extends CommandType.Slash
-        ? SlashCommandModule
-        : T extends CommandType.ContextMenu
-            ? ContextMenuCommandModule
-            : MessageCommandModule|SlashCommandModule|ContextMenuCommandModule;
-
-export type AnyCommandModuleData<T extends CommandType = CommandType> = T extends CommandType.Message
-    ? MessageCommandModule.Data
-    : T extends CommandType.Slash
-        ? SlashCommandModule.Data
-        : T extends CommandType.ContextMenu
-            ? ContextMenuCommandModule.Data
-            : MessageCommandModule.Data|SlashCommandModule.Data|ContextMenuCommandModule.Data;
+export type AnyEventModule =
+    |EventModule
+    |ClientEventModule<keyof ClientEvents>
+    |RESTEventModule<keyof RestEvents>;
 
 export type ShardingConfig = Omit<ShardingManagerOptions, 'shardArgs'|'token'|'execArgv'>;

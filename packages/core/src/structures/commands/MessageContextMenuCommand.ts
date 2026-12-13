@@ -1,12 +1,14 @@
-import type { ApplicationCommandType } from 'discord.js';
+import { ApplicationCommandType } from 'discord.js';
 import { Command } from './Command.js';
 
 export abstract class MessageContextMenuCommand extends Command<ApplicationCommandType.Message> {
+    public type: ApplicationCommandType.Message = ApplicationCommandType.Message;
+
     public abstract data: MessageContextMenuCommand.DataResolvable;
 
     public abstract onExecute(data: MessageContextMenuCommand.ExecuteData): Promise<void>;
 
-    public abstract onError?(data: MessageContextMenuCommand.ExecuteErrorData): Promise<void>;
+    public onError?(data: MessageContextMenuCommand.ExecuteErrorData): Promise<void>;
 }
 
 export namespace MessageContextMenuCommand {

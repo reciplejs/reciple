@@ -5,7 +5,7 @@ import type { Client } from '../Client.js';
 import { RecipleError } from '../errors/RecipleError.js';
 
 export class CommandManager extends EventEmitter<CommandManager.Events> {
-    public cache: Collection<string, Command> = new Collection();
+    public cache: Collection<string, Command<ApplicationCommandType>> = new Collection();
     public readonly client: Client;
 
     public constructor(client: Client) {
@@ -14,21 +14,21 @@ export class CommandManager extends EventEmitter<CommandManager.Events> {
         this.client = client;
     }
 
-    public add(command: Command): void {
+    public add<T extends ApplicationCommandType>(command: Command<T>): void {
         this.cache.set(
             isJSONEncodable(command.data) ? command.data.toJSON().name : command.data.name,
             command
         );
 
-        this.emit('commandAdd', command);
+        this.emit('added', command);
     }
 
-    public remove(command: Command): void {
+    public remove<T extends ApplicationCommandType>(command: Command<T>): void {
         this.cache.delete(
             isJSONEncodable(command.data) ? command.data.toJSON().name : command.data.name
         );
 
-        this.emit('commandRemove', command);
+        this.emit('removed', command);
     }
 
     public async register(options?: CommandManager.RegisterOptions): Promise<CommandManager.RegisterData> {
@@ -96,6 +96,8 @@ export class CommandManager extends EventEmitter<CommandManager.Events> {
                 ));
             }
         }
+
+        this.emit('execute', data as Command.ExecuteData);
     }
 
     public destroy(): void {
@@ -106,11 +108,12 @@ export class CommandManager extends EventEmitter<CommandManager.Events> {
 
 export namespace CommandManager {
     export interface Events {
-        commandAdd: [command: Command];
-        commandRemove: [command: Command];
+        added: [command: Command<ApplicationCommandType>];
+        removed: [command: Command<ApplicationCommandType>];
         registeredGlobal: [commands: Collection<string, ApplicationCommand<{ guild: GuildResolvable; }>>];
         registeredGuild: [commands: Collection<string, ApplicationCommand<{}>>, guildId: string];
         executeError: [data: Command.ExecuteErrorData];
+        execute: [data: Command.ExecuteData];
     }
 
     export interface RegisterOptions {

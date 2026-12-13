@@ -1,14 +1,15 @@
-import type { ApplicationCommandType } from 'discord.js';
+import { ApplicationCommandType } from 'discord.js';
 import { Command } from './Command.js';
 
 export abstract class SlashCommand extends Command<ApplicationCommandType.ChatInput> {
-    public abstract data: SlashCommand.Data;
+    public type: ApplicationCommandType.ChatInput = ApplicationCommandType.ChatInput;
+
+    public abstract data: SlashCommand.DataResolvable;
 
     public abstract onExecute(data: SlashCommand.ExecuteData): Promise<void>;
 
-    public abstract onAutocomplete(data: SlashCommand.AutocompleteData): Promise<void>;
-
-    public abstract onError?(data: SlashCommand.ExecuteErrorData): Promise<void>;
+    public onAutocomplete?(data: SlashCommand.AutocompleteData): Promise<void>;
+    public onError?(data: SlashCommand.ExecuteErrorData): Promise<void>;
 }
 
 export namespace SlashCommand {
