@@ -86,7 +86,7 @@ export default defineCommand({
                 console.clear();
 
                 return build()
-                    .then(() => console.log(colors.green('Build completed successfully. Watching for changes...')))
+                    .then(() => console.log(colors.green(`Build completed successfully. ${ctx.args.watch ? 'Watching for changes...' : ''}`)))
                     .catch(err => {
                         console.error(err);
                         console.error(colors.red('Error occurred while building. Watching for changes...'));
