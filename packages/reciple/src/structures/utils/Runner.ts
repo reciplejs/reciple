@@ -73,7 +73,6 @@ export class Runner {
                     EventListenerManager.registerCommandsEventListeners(this.client);
 
                     await this.client.modules.ready();
-
                     await this.client.commands.register(this.config?.commandsRegister);
 
                     const commands = {

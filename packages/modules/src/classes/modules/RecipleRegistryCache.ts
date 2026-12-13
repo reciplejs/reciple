@@ -2,6 +2,7 @@ import type { ApplicationCommandType } from 'discord.js';
 import { createHash } from 'node:crypto';
 import { mkdir, readFile, rm, stat, writeFile } from 'node:fs/promises';
 import path from 'node:path';
+import { inspect } from 'node:util';
 import { Module, useLogger, type Command, type Config } from 'reciple';
 
 export class RecipleRegistryCache extends Module implements RecipleRegistryCache.Options {
@@ -176,64 +177,16 @@ export namespace RecipleRegistryCache {
     export function createCommandsHash(commands: Command<ApplicationCommandType>[]): string {
         const hash = createHash('sha256');
 
-        hash.update(stringifyValue(commands));
+        hash.update(inspect(commands, true, null, false));
 
         return hash.digest('hex');
     }
 
     export function createConfigHash(config: Config): string {
         const hash = createHash('sha256');
-        const relevantConfig = { commandsRegister: config.commandsRegister };
 
-        hash.update(stringifyValue(relevantConfig));
+        hash.update(JSON.stringify(config.commandsRegister ?? {}));
 
         return hash.digest('hex');
-    }
-
-    export function stringifyValue(object: any): string {
-        switch (typeof object) {
-            case 'string':
-                return `"${object}"`;
-            case 'number':
-            case 'bigint':
-            case 'boolean':
-            case 'symbol':
-            case 'function':
-                return `"${object.toString()}"`;
-            case 'undefined':
-                return 'undefined';
-            case 'object':
-                if (object === null) {
-                    return 'null';
-                }
-
-                if (Array.isArray(object)) {
-                    return `[${object.map(s => stringifyValue(s)).join(', ')}]`;
-                }
-
-                if (object instanceof Map) {
-                    return `{${Array.from(object.entries()).map(([k, v]) => `${stringifyValue(k)}: ${stringifyValue(v)}`).join(', ')}}`;
-                }
-
-                if (object instanceof Set) {
-                    return `{${Array.from(object.values()).map(v => stringifyValue(v)).join(', ')}}`;
-                }
-
-                if (object instanceof Date) {
-                    return `"${object.toISOString()}"`;
-                }
-
-                try {
-                    const newObject: Record<string, string> = {};
-
-                    for (const [key, value] of Object.entries(object)) {
-                        newObject[key] = stringifyValue(value);
-                    }
-
-                    return JSON.stringify(newObject);
-                } catch {
-                    return String(object);
-                }
-        }
     }
 }
