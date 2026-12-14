@@ -4,7 +4,12 @@
     import { ArrowRightIcon, CodeXmlIcon, SunMoonIcon } from '@lucide/svelte';
     import { SiGithub } from '@icons-pack/svelte-simple-icons';
     import { toggleMode } from 'mode-watcher';
-    import { Card, CardContent, CardFooter, CardHeader, CardTitle } from '../../lib/components/ui/card';
+    import {
+        Card,
+        CardContent, CardFooter,
+        CardHeader,
+        CardTitle
+    } from '../../lib/components/ui/card';
     import { Tabs, TabsContent, TabsList, TabsTrigger } from '../../lib/components/ui/tabs';
     import {
         CodeBlock,
@@ -16,6 +21,7 @@
         CodeBlockTitle
     } from '../../lib/components/ui/code-block';
     import { useHighlightedCode } from '../../lib/hooks/use-highlighted-code.svelte';
+    import { Avatar, AvatarFallback } from '../../lib/components/ui/avatar';
 
     const installCommands = {
         npm: 'npx reciple@latest create my-bot',
@@ -167,19 +173,52 @@
             </p>
         </div>
 
-        <CodeBlock class="border border-primary shadow-xl shadow-primary/10">
-            <CodeBlockHeader>
-                <CodeBlockTitle class="font-mono text-xs">src/commands/PingCommand.ts</CodeBlockTitle>
-                <CodeBlockActions>
-                    <CodeBlockCopyButton value={commandExample}/>
-                </CodeBlockActions>
-            </CodeBlockHeader>
-            <CodeBlockContent lineNumbers>
-                {#each lines.current as line}
-                    <CodeBlockLine code={line}/>
-                {/each}
-            </CodeBlockContent>
-        </CodeBlock>
+        <div class="flex min-w-0 flex-col gap-6">
+            <CodeBlock class="border-2 border-primary rounded-[min(var(--radius-4xl),24px)] shadow-xl shadow-primary/10">
+                <CodeBlockHeader>
+                    <CodeBlockTitle class="font-mono text-xs">src/commands/PingCommand.ts</CodeBlockTitle>
+                    <CodeBlockActions>
+                        <CodeBlockCopyButton value={commandExample}/>
+                    </CodeBlockActions>
+                </CodeBlockHeader>
+                <CodeBlockContent lineNumbers>
+                    {#each lines.current as line}
+                        <CodeBlockLine code={line}/>
+                    {/each}
+                </CodeBlockContent>
+            </CodeBlock>
+            <Card class="w-full overflow-hidden border border-border">
+                <CardContent class="flex flex-col gap-2">
+                    <div class="flex items-start gap-2">
+                        <Avatar class="size-9 shrink-0">
+                            <AvatarFallback>Y</AvatarFallback>
+                        </Avatar>
+                        <div class="min-w-0 space-y-1">
+                            <div class="flex flex-wrap items-baseline gap-x-2">
+                                <span class="text-sm font-semibold">You</span>
+                                <span class="text-xs text-muted-foreground">just now</span>
+                            </div>
+                            <p class="text-sm text-primary font-semibold">/ping</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start gap-2">
+                        <Avatar class="size-9 shrink-0 ">
+                            <AvatarFallback class="bg-primary text-primary-foreground">R</AvatarFallback>
+                        </Avatar>
+                        <div class="min-w-0 space-y-1">
+                            <div class="flex flex-wrap items-baseline gap-x-2">
+                                <span class="text-sm font-semibold">Reciple</span>
+                                <span class="rounded bg-primary px-1 py-0.5 text-[10px] font-semibold leading-none text-primary-foreground">
+                                    BOT
+                                </span>
+                                <span class="text-xs text-muted-foreground">just now</span>
+                            </div>
+                            <p class="text-sm">Pong!</p>
+                        </div>
+                    </div>
+                </CardContent>
+            </Card>
+        </div>
     </section>
 </main>
 
