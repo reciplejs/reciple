@@ -10,6 +10,7 @@ import { tabs } from '@mdsvex/plugin-tabs';
 import { steps } from '@mdsvex/plugin-steps';
 import { elements } from '@mdsvex/plugin-elements';
 import { mdsvex } from 'mdsvex';
+
 import tailwindcss from '@tailwindcss/vite';
 import adapter from '@sveltejs/adapter-vercel';
 import { sveltekit } from '@sveltejs/kit/vite';
