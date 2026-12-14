@@ -5,6 +5,7 @@ node_modules
 .vercel
 .netlify
 .wrangler
+.cloudflare
 /.svelte-kit
 /build
 
@@ -21,5 +22,3 @@ Thumbs.db
 # Vite
 vite.config.js.timestamp-*
 vite.config.ts.timestamp-*
-
-!docs
