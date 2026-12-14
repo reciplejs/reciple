@@ -7,7 +7,7 @@
   "scripts": {
     "build": "turbo run build",
     "build:packages": "turbo run build --filter !@reciple/website --filter !example",
-    "docs": "bunx typedoc ./",
+    "docs": "turbo run docs",
     "check": "turbo run check",
     "test": "bun run --cwd ./example dev",
     "bump": "bun ./scripts/bump.ts",
