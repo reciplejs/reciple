@@ -6,13 +6,49 @@
     import { toggleMode } from 'mode-watcher';
     import { Card, CardContent, CardFooter, CardHeader, CardTitle } from '../../lib/components/ui/card';
     import { Tabs, TabsContent, TabsList, TabsTrigger } from '../../lib/components/ui/tabs';
-    import { CodeBlock, CodeBlockContent, CodeBlockActions, CodeBlockCopyButton } from '../../lib/components/ui/code-block';
+    import {
+        CodeBlock,
+        CodeBlockActions,
+        CodeBlockContent,
+        CodeBlockCopyButton,
+        CodeBlockHeader,
+        CodeBlockLine,
+        CodeBlockTitle
+    } from '../../lib/components/ui/code-block';
+    import { useHighlightedCode } from '../../lib/hooks/use-highlighted-code.svelte';
 
     const installCommands = {
         npm: 'npx reciple@latest create my-bot',
         pnpm: 'pnpx reciple@latest create my-bot',
         bun: 'bunx reciple@latest create my-bot'
     };
+
+    const commandExample = [
+        "import { ApplicationIntegrationType } from 'discord.js';",
+        "import { SlashCommandBuilder, SlashCommandModule, type SlashCommand } from 'reciple';",
+        '',
+        'export class PingCommand extends SlashCommandModule {',
+        '    public data = new SlashCommandBuilder()',
+        "        .setName('ping')",
+        '        .setIntegrationTypes(',
+        '            ApplicationIntegrationType.GuildInstall,',
+        '            ApplicationIntegrationType.UserInstall',
+        '        )',
+        "        .setDescription('Replies with Pong!')",
+        '        .toJSON();',
+        '',
+        '    public async onExecute({ interaction }: SlashCommand.ExecuteData): Promise<void> {',
+        "        await interaction.reply('Pong!');",
+        '    }',
+        '}',
+        '',
+        'export default new PingCommand();'
+    ].join('\n');
+
+    const lines = useHighlightedCode(
+        () => commandExample,
+        () => 'typescript'
+    );
 
     let currentTab: keyof typeof installCommands = $state('npm');
 </script>
@@ -55,7 +91,7 @@
     </div>
 </header>
 
-<main class="w-full min-h-130 flex justify-center px-4">
+<main class="w-full min-h-130 flex flex-col items-center px-4">
     <div class="container grid md:grid-cols-2 gap-5">
         <div class="flex flex-col justify-center gap-4 min-h-100">
             <h1 class="text-6xl sm:text-6xl lg:text-7xl font-heading font-bold tracking-tight">
@@ -121,5 +157,29 @@
             </Card>
         </div>
     </div>
+    <section class="container grid items-center gap-10 border-t py-20 md:grid-cols-2">
+        <div class="flex max-w-lg flex-col gap-5">
+            <h2 class="text-4xl font-heading font-bold tracking-tight sm:text-5xl">
+                Every <span class="font-mono text-primary">/command</span> is a module
+            </h2>
+            <p class="text-lg leading-tight text-muted-foreground">
+                Keep command data and interaction logic together in a focused, easy-to-follow module.
+            </p>
+        </div>
+
+        <CodeBlock class="border border-primary shadow-xl shadow-primary/10">
+            <CodeBlockHeader>
+                <CodeBlockTitle class="font-mono text-xs">src/commands/PingCommand.ts</CodeBlockTitle>
+                <CodeBlockActions>
+                    <CodeBlockCopyButton value={commandExample}/>
+                </CodeBlockActions>
+            </CodeBlockHeader>
+            <CodeBlockContent lineNumbers>
+                {#each lines.current as line}
+                    <CodeBlockLine code={line}/>
+                {/each}
+            </CodeBlockContent>
+        </CodeBlock>
+    </section>
 </main>
 
