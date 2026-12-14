@@ -33,10 +33,12 @@ export default defineConfig({
 				external_links(),
 				references(),
 				page_data()
-			]
+			],
+            extensions: ['.md', '.svx']
 		}),
 		tailwindcss(),
 		sveltekit({
+            extensions: ['.svelte', '.md', '.svx'],
 			compilerOptions: {
 				// Force runes mode for the project, except for libraries. Can be removed in svelte 6.
 				runes: ({ filename }) =>

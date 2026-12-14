@@ -172,7 +172,6 @@
                 Keep command data and interaction logic together in a focused, easy-to-follow module.
             </p>
         </div>
-
         <div class="flex min-w-0 flex-col gap-6">
             <CodeBlock class="border-2 border-primary rounded-[min(var(--radius-4xl),24px)] shadow-xl shadow-primary/10">
                 <CodeBlockHeader>
