@@ -1,5 +1,5 @@
 import type { TypedocManager } from './TypedocManager.svelte';
-import { Comment, FileRegistry, setTranslations, type JSONOutput, type ProjectReflection } from "typedoc/browser";
+import { Comment, FileRegistry, ReflectionKind, setTranslations, type JSONOutput, type ProjectReflection, type Reflection } from "typedoc/browser";
 import translations from "typedoc/browser/en";
 
 setTranslations(translations);
@@ -22,6 +22,34 @@ export class Documentation {
         this.name = options.name;
         this.version = options.version;
         this.file = options.file;
+    }
+
+    public get classes(): Reflection[] {
+        return this.project?.getReflectionsByKind(ReflectionKind.Class) ?? [];
+    }
+
+    public get namespaces(): Reflection[] {
+        return this.project?.getReflectionsByKind(ReflectionKind.Namespace) ?? [];
+    }
+
+    public get interfaces(): Reflection[] {
+        return this.project?.getReflectionsByKind(ReflectionKind.Interface) ?? [];
+    }
+
+    public get functions(): Reflection[] {
+        return this.project?.getReflectionsByKind(ReflectionKind.Function) ?? [];
+    }
+
+    public get enums(): Reflection[] {
+        return this.project?.getReflectionsByKind(ReflectionKind.Enum) ?? [];
+    }
+
+    public get typeAliases(): Reflection[] {
+        return this.project?.getReflectionsByKind(ReflectionKind.TypeAlias) ?? [];
+    }
+
+    public get variables(): Reflection[] {
+        return this.project?.getReflectionsByKind(ReflectionKind.Variable) ?? [];
     }
 
     public async fetch(options?: { force?: boolean } & Documentation.FetchOptions): Promise<this> {
