@@ -1,6 +1,9 @@
+import { BlocksIcon, BoxIcon, ContainerIcon, ScrollTextIcon, SquareFunctionIcon, VariableIcon, WorkflowIcon, type Icon } from '@lucide/svelte';
 import type { TypedocManager } from './TypedocManager.svelte';
 import { Comment, FileRegistry, ReflectionKind, setTranslations, type JSONOutput, type ProjectReflection, type Reflection } from "typedoc/browser";
 import translations from "typedoc/browser/en";
+import { resolve } from '$app/paths';
+import type { Component } from 'svelte';
 
 setTranslations(translations);
 
@@ -77,6 +80,141 @@ export class Documentation {
 
         return this;
     }
+
+    public get sidebarMenus(): Documentation.SidebarGroupMenu[] {
+        const menus: Documentation.SidebarGroupMenu[] = [];
+
+        if (this.project?.readme) {
+            menus.push({
+                label: 'Readme',
+                icon: ScrollTextIcon,
+                open: true,
+                items: [
+                    {
+                        label: 'Readme',
+                        href: resolve('/docs/[package]/[version]', {
+                            package: this.name,
+                            version: this.version
+                        })
+                    }
+                ]
+            });
+        }
+
+        if (this.classes.length > 0) {
+            menus.push({
+                label: 'Classes',
+                icon: BoxIcon,
+                open: true,
+                items: this.classes.map(i => ({
+                    label: i.getFriendlyFullName(),
+                    href: resolve('/docs/[package]/[version]/[...slug]', {
+                        package: this.name,
+                        version: this.version,
+                        slug: Documentation.toPathname(i)
+                    })
+                }))
+            });
+        }
+
+        if (this.interfaces.length > 0) {
+            menus.push({
+                label: 'Interfaces',
+                icon: BlocksIcon,
+                open: true,
+                items: this.interfaces.map(i => ({
+                    label: i.getFriendlyFullName(),
+                    href: resolve('/docs/[package]/[version]/[...slug]', {
+                        package: this.name,
+                        version: this.version,
+                        slug: Documentation.toPathname(i)
+                    })
+                }))
+            });
+        }
+
+        if (this.functions.length > 0) {
+            menus.push({
+                label: 'Functions',
+                icon: SquareFunctionIcon,
+                open: true,
+                items: this.functions.map(i => ({
+                    label: i.getFriendlyFullName(),
+                    href: resolve('/docs/[package]/[version]/[...slug]', {
+                        package: this.name,
+                        version: this.version,
+                        slug: Documentation.toPathname(i)
+                    })
+                }))
+            });
+        }
+
+        if (this.variables.length > 0) {
+            menus.push({
+                label: 'Variables',
+                icon: VariableIcon,
+                open: true,
+                items: this.variables.map(i => ({
+                    label: i.getFriendlyFullName(),
+                    href: resolve('/docs/[package]/[version]/[...slug]', {
+                        package: this.name,
+                        version: this.version,
+                        slug: Documentation.toPathname(i)
+                    })
+                }))
+            });
+        }
+
+        if (this.typeAliases.length > 0) {
+            menus.push({
+                label: 'Type Aliases',
+                icon: WorkflowIcon,
+                open: true,
+                items: this.typeAliases.map(i => ({
+                    label: i.getFriendlyFullName(),
+                    href: resolve('/docs/[package]/[version]/[...slug]', {
+                        package: this.name,
+                        version: this.version,
+                        slug: Documentation.toPathname(i)
+                    })
+                }))
+            });
+        }
+
+        if (this.enums.length > 0) {
+            menus.push({
+                label: 'Enums',
+                icon: ScrollTextIcon,
+                open: true,
+                items: this.enums.map(i => ({
+                    label: i.getFriendlyFullName(),
+                    href: resolve('/docs/[package]/[version]/[...slug]', {
+                        package: this.name,
+                        version: this.version,
+                        slug: Documentation.toPathname(i)
+                    })
+                }))
+            });
+        }
+
+        if (this.namespaces.length > 0) {
+            menus.push({
+                label: 'Namespaces',
+                icon: ContainerIcon,
+                open: true,
+                items: this.namespaces.map(i => ({
+                    label: i.getFriendlyFullName(),
+                    href: resolve('/docs/[package]/[version]/[...slug]', {
+                        package: this.name,
+                        version: this.version,
+                        slug: Documentation.toPathname(i)
+                    })
+                }))
+            });
+        }
+
+        return menus;
+    }
 }
 
 export namespace Documentation {
@@ -89,5 +227,28 @@ export namespace Documentation {
 
     export interface FetchOptions {
         fetch?: typeof globalThis.fetch;
+    }
+
+    export interface SidebarGroup {
+        label?: string;
+        items: SidebarGroupMenu[];
+    }
+
+    export interface SidebarGroupMenu {
+        label?: string;
+        icon?: Component<Icon>;
+        open?: boolean;
+        items: SidebarGroupMenuItem[];
+    }
+
+    export interface SidebarGroupMenuItem {
+        label: string;
+        href: string;
+    }
+
+    export function toPathname(ref: Reflection): string {
+        const kind = ReflectionKind.singularString(ref.kind);
+        const name = ref.getFriendlyFullName();
+        return `${kind}/${name}`;
     }
 }
