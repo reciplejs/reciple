@@ -33,7 +33,7 @@ export function sortVersions(versions: string[], removeOldPatches: boolean = tru
     return [...nonSemvers, ...semvers.map(v => v.toString())];
 }
 
-export function getLatestVersion(versions: string[]): string|null {
+export function selectLatestVersion(versions: string[]): string|null {
     return sortVersions(versions)
         .filter(v => valid(v) !== null)
         .at(0) ?? null;
