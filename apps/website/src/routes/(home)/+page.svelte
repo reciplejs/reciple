@@ -4,24 +4,11 @@
     import { ArrowRightIcon, CodeXmlIcon, SunMoonIcon } from '@lucide/svelte';
     import { SiGithub } from '@icons-pack/svelte-simple-icons';
     import { toggleMode } from 'mode-watcher';
-    import {
-        Card,
-        CardContent, CardFooter,
-        CardHeader,
-        CardTitle
-    } from '../../lib/components/ui/card';
-    import { Tabs, TabsContent, TabsList, TabsTrigger } from '../../lib/components/ui/tabs';
-    import {
-        CodeBlock,
-        CodeBlockActions,
-        CodeBlockContent,
-        CodeBlockCopyButton,
-        CodeBlockHeader,
-        CodeBlockLine,
-        CodeBlockTitle
-    } from '../../lib/components/ui/code-block';
-    import { useHighlightedCode } from '../../lib/hooks/use-highlighted-code.svelte';
-    import { Avatar, AvatarFallback } from '../../lib/components/ui/avatar';
+    import { Card, CardContent, CardFooter, CardHeader, CardTitle } from '#lib/components/ui/card/index.ts';
+    import { Tabs, TabsContent, TabsList, TabsTrigger } from '#lib/components/ui/tabs/index.ts';
+    import { CodeBlock, CodeBlockActions, CodeBlockContent, CodeBlockCopyButton, CodeBlockHeader, CodeBlockLine, CodeBlockTitle } from '#lib/components/ui/code-block/index.ts';
+    import { useHighlightedCode } from '#lib/hooks/use-highlighted-code.svelte.ts';
+    import { Avatar, AvatarFallback } from '#lib/components/ui/avatar/index.ts';
 
     const installCommands = {
         npm: 'npx reciple@latest create my-bot',
@@ -68,7 +55,7 @@
             <span>reciple</span>
         </a>
         <nav class="flex gap-5 font-medium text-muted-foreground">
-            <a href="#docs">
+            <a href={resolve('/docs/(picker)')}>
                 Docs
             </a>
             <a href="#examples">
@@ -108,15 +95,16 @@
             </p>
             <div class="flex gap-2">
                 <Button
-                    variant="default"
                     size="lg"
+                    variant="default"
                 >
                     Get Started
                     <ArrowRightIcon/>
                 </Button>
                 <Button
-                    variant="outline"
                     size="lg"
+                    variant="outline"
+                    href={resolve('/docs/(picker)')}
                 >
                     Documentation
                     <CodeXmlIcon/>
