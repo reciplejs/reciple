@@ -2,6 +2,7 @@ import { Documentation } from './Documentation';
 import pathe from "pathe";
 import { SvelteMap } from 'svelte/reactivity';
 import { ConsoleLogger, Deserializer } from 'typedoc/browser';
+import { sortVersions } from '../helpers/utils';
 
 export class TypedocManager {
     public repository: TypedocManager.Options["repository"];
@@ -32,7 +33,7 @@ export class TypedocManager {
         }
 
         const data: TypedocManager.APIResponse = await response.json();
-        const packages: string[] = [];
+        const packages: Set<string> = new Set(this.packages.keys()); 
 
         for (const file of data.files) {
             if (this.filter && !this.filter(file)) continue;
@@ -49,20 +50,30 @@ export class TypedocManager {
             });
 
             versions.set(version, doc);
-            packages.push(name);
+            packages.add(name);
         }
 
-        const notFetched = this.packages.keys().filter((name) => !packages.includes(name));
+        const notFetched = this.packages.keys().filter((name) => !packages.has(name));
 
         for (const name of notFetched) {
             this.packages.delete(name);
         }
 
+        for (const [name, versions] of this.packages) {
+            const sorted = new SvelteMap<string, Documentation>();
+
+            for (const version of sortVersions(versions.keys().toArray())) {
+                sorted.set(version, versions.get(version)!);
+            }
+
+            this.packages.set(name, sorted);
+        }
+
         return this;
     }
 
-    public async fetchPackage(options: { name: string; } & TypedocManager.FetchOptions): Promise<SvelteMap<string, Documentation>> {
-        return this.packages.get(options.name) ?? ((await this.fetch(options)).fetchPackage(options));
+    public async fetchPackage(options: { package: string; } & TypedocManager.FetchOptions): Promise<SvelteMap<string, Documentation>> {
+        return this.packages.get(options.package) ?? ((await this.fetch(options)).fetchPackage(options));
     }
 
     public async fetchPackages(options?: TypedocManager.FetchOptions): Promise<string[]> {
@@ -71,7 +82,7 @@ export class TypedocManager {
             : (await this.fetch(options)).fetchPackages(options);
     }
 
-    public async fetchVersions(options: { name: string } & TypedocManager.FetchOptions): Promise<string[]> {
+    public async fetchVersions(options: { package: string } & TypedocManager.FetchOptions): Promise<string[]> {
         return (await this.fetchPackage(options)).keys().toArray();
     }
 }
