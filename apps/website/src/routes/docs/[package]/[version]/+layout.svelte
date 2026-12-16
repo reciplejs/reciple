@@ -1,5 +1,5 @@
 <script lang="ts">
-    import { SidebarProvider, Sidebar, SidebarHeader, SidebarContent, SidebarGroup, SidebarInset, SidebarGroupLabel, SidebarMenu, SidebarMenuButton, SidebarMenuSub, SidebarMenuSubItem, SidebarMenuSubButton, SidebarMenuItem } from '#lib/components/ui/sidebar/index.ts';
+    import { SidebarProvider, Sidebar, SidebarHeader, SidebarContent, SidebarGroup, SidebarInset, SidebarGroupLabel, SidebarMenu, SidebarMenuButton, SidebarMenuSub, SidebarMenuSubItem, SidebarMenuSubButton, SidebarMenuItem, useSidebar } from '#lib/components/ui/sidebar/index.ts';
     import { page } from '$app/state';
     import { ChevronRightIcon, PackageIcon, PanelLeftCloseIcon, PanelLeftOpenIcon, SunMoonIcon, TagsIcon } from '@lucide/svelte';
     import type { Documentation } from '#lib/classes/Documentation.ts';
@@ -17,10 +17,9 @@
 
     let documentation = $derived(page.data.documentation as Documentation|undefined);
     let sidebarMenus = $derived(documentation?.sidebarMenus ?? []);
-    let sidebar = $state(true);
 </script>
 
-<SidebarProvider style="--sidebar-width: 20rem;" bind:open={sidebar}>
+<SidebarProvider style="--sidebar-width: 20rem;">
     <Sidebar>
         <SidebarHeader>
             <Button
@@ -125,13 +124,14 @@
         </SidebarContent>
     </Sidebar>
     <SidebarInset>
+        {@const sidebar = useSidebar()}
         <header class="flex gap-2 px-4 py-2 items-center">
             <Button
                 size="icon-lg"
                 variant="secondary"
-                onclick={() => sidebar = !sidebar}
+                onclick={sidebar.toggle}
             >
-                {#if !sidebar}
+                {#if sidebar.isMobile ? !sidebar.openMobile : !sidebar.open}
                     <PanelLeftOpenIcon/>
                 {:else}
                     <PanelLeftCloseIcon/>
