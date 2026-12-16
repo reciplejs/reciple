@@ -12,6 +12,8 @@ import { references } from '@mdsvex/plugin-references';
 import { page_data } from '@mdsvex/plugin-page-data';
 import type { MdsvexOptions } from 'mdsvex';
 import { cn } from 'cn';
+import { ReflectionKind } from 'typedoc/browser';
+import { BlocksIcon, BoxIcon, ContainerIcon, ScrollTextIcon, SquareFunctionIcon, VariableIcon, WorkflowIcon } from '@lucide/svelte';
 
 export const docs = new TypedocManager({
     repository: {
@@ -46,3 +48,13 @@ export const proseClasses: string = cn([
     "prose-blockquote:prose-p:before:content-none prose-blockquote:prose-p:after:content-none",
     "prose-a:text-primary dark:prose-a:text-blue-400 prose-a:no-underline"
 ]);
+
+export const reflectionKindIcons = {
+    [ReflectionKind.Class]: BoxIcon,
+    [ReflectionKind.Interface]: BlocksIcon,
+    [ReflectionKind.Function]: SquareFunctionIcon,
+    [ReflectionKind.Variable]: VariableIcon,
+    [ReflectionKind.TypeAlias]: WorkflowIcon,
+    [ReflectionKind.Enum]: ScrollTextIcon,
+    [ReflectionKind.Namespace]: ContainerIcon
+};

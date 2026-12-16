@@ -1,9 +1,10 @@
-import { BlocksIcon, BoxIcon, ContainerIcon, ScrollTextIcon, SquareFunctionIcon, VariableIcon, WorkflowIcon, type Icon } from '@lucide/svelte';
+import { ScrollTextIcon, type Icon } from '@lucide/svelte';
 import type { TypedocManager } from './TypedocManager.svelte';
 import { Comment, FileRegistry, ReflectionKind, setTranslations, type JSONOutput, type ProjectReflection, type Reflection } from "typedoc/browser";
 import translations from "typedoc/browser/en";
 import { resolve } from '$app/paths';
 import type { Component } from 'svelte';
+import { reflectionKindIcons } from '../helpers/constants';
 
 setTranslations(translations);
 
@@ -104,7 +105,7 @@ export class Documentation {
         if (this.classes.length > 0) {
             menus.push({
                 label: 'Classes',
-                icon: BoxIcon,
+                icon: reflectionKindIcons[ReflectionKind.Class],
                 open: true,
                 items: this.classes.map(i => ({
                     label: i.getFriendlyFullName(),
@@ -120,7 +121,7 @@ export class Documentation {
         if (this.interfaces.length > 0) {
             menus.push({
                 label: 'Interfaces',
-                icon: BlocksIcon,
+                icon: reflectionKindIcons[ReflectionKind.Interface],
                 open: true,
                 items: this.interfaces.map(i => ({
                     label: i.getFriendlyFullName(),
@@ -136,7 +137,7 @@ export class Documentation {
         if (this.functions.length > 0) {
             menus.push({
                 label: 'Functions',
-                icon: SquareFunctionIcon,
+                icon: reflectionKindIcons[ReflectionKind.Function],
                 open: true,
                 items: this.functions.map(i => ({
                     label: i.getFriendlyFullName(),
@@ -152,7 +153,7 @@ export class Documentation {
         if (this.variables.length > 0) {
             menus.push({
                 label: 'Variables',
-                icon: VariableIcon,
+                icon: reflectionKindIcons[ReflectionKind.Variable],
                 open: true,
                 items: this.variables.map(i => ({
                     label: i.getFriendlyFullName(),
@@ -168,7 +169,7 @@ export class Documentation {
         if (this.typeAliases.length > 0) {
             menus.push({
                 label: 'Type Aliases',
-                icon: WorkflowIcon,
+                icon: reflectionKindIcons[ReflectionKind.TypeAlias],
                 open: true,
                 items: this.typeAliases.map(i => ({
                     label: i.getFriendlyFullName(),
@@ -184,7 +185,7 @@ export class Documentation {
         if (this.enums.length > 0) {
             menus.push({
                 label: 'Enums',
-                icon: ScrollTextIcon,
+                icon: reflectionKindIcons[ReflectionKind.Enum],
                 open: true,
                 items: this.enums.map(i => ({
                     label: i.getFriendlyFullName(),
@@ -200,7 +201,7 @@ export class Documentation {
         if (this.namespaces.length > 0) {
             menus.push({
                 label: 'Namespaces',
-                icon: ContainerIcon,
+                icon: reflectionKindIcons[ReflectionKind.Namespace],
                 open: true,
                 items: this.namespaces.map(i => ({
                     label: i.getFriendlyFullName(),
