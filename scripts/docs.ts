@@ -1,46 +1,17 @@
-import { spawn } from "node:child_process";
-import { mkdir, readdir, stat, rm, readFile, writeFile } from "node:fs/promises";
-import path from "node:path";
-import { getGitRef, getGitRemote } from './utils/git.js';
+import path from 'node:path';
+import { resolveWorkspaces } from './utils/workspaces.js';
+import { copyFile, mkdir, rm, stat } from 'node:fs/promises';
 
-const root = path.join(import.meta.dirname, '../');
-const packages = await readdir(path.join(root, "./packages"));
-const outDir = path.join(root, './docs');
-const gitPath = `${await getGitRemote()}/blob/${await getGitRef()}/`;
+let workspaces = await resolveWorkspaces();
+    workspaces = workspaces.filter(w => !w.pkg.private && !!w.pkg.scripts?.docs);
 
-await new Promise((res, rej) => {
-    const child = spawn(`turbo run docs`, {
-        env: process.env,
-        shell: true,
-        stdio: 'inherit'
-    });
+for (const workspace of workspaces) {
+    const docs = path.join(workspace.root, 'docs.json');
+    const out = path.join('docs', path.basename(path.dirname(docs)), 'docs.json');
 
-    child.once('error', rej);
-    child.once('exit', code => {
-        if (code) {
-            rej(new Error(`Exited with code: ${code}`));
-        } else {
-            res(void 0);
-        }
-    });
-});
+    if (!(await stat(docs).catch(() => false))) continue;
 
-for (const pkg of packages) {
-    const entry = path.join("./packages", pkg, "docs.json");
-    const newDir = path.join(outDir, pkg);
-
-    const exists = await stat(entry).then(r => r.isFile()).catch(() => false);
-    if (!exists) continue;
-
-    const data = JSON.parse(await readFile(entry, 'utf-8').then(data => data.replaceAll(`file://${path.join(root)}`, gitPath)));
-
-    const readme = path.join("./packages", pkg, "README.md");
-
-    if (await stat(readme).then(r => r.isFile()).catch(() => false)) {
-        data.readme = await readFile(readme, 'utf-8');
-    }
-
-    await rm(entry);
-    await mkdir(newDir, { recursive: true });
-    await writeFile(path.join(newDir, `docs.json`), JSON.stringify(data, null, 2));
+    await mkdir(path.dirname(out), { recursive: true });
+    await copyFile(docs, out);
+    await rm(docs);
 }

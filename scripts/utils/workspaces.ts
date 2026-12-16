@@ -5,7 +5,7 @@ import { fileURLToPath } from 'node:url';
 
 export interface WorkspaceData {
     root: string;
-    pkg: Omit<PackageJson, 'name'|'version'> & {
+    pkg: PackageJson & {
         name: string;
         version: string;
     };

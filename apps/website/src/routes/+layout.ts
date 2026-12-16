@@ -1,26 +1,23 @@
 import { defineBaseMetaTags } from 'svelte-meta-tags';
 
 export async function load({ url }) {
-    return {
-        ...defineBaseMetaTags({
+	return {
+		...defineBaseMetaTags({
             title: 'reciple',
-            description: '⚡ Reciple is a Discord.js command framework that just works.',
-            keywords: ['reciple', 'discord.js', 'framework'],
+            description: 'A Discord.js framework that doesn\'t get in your way.',
             canonical: new URL(url.pathname, url.origin).href,
-            openGraph: {
-                type: 'website',
+			openGraph: {
                 title: 'reciple',
+                description: 'A Discord.js framework that doesn\'t get in your way.',
+				type: 'website',
                 siteName: 'reciple',
-                description: '⚡ Reciple is a Discord.js command framework that just works.',
-                url: url.origin,
-            },
-            twitter: {
-                cardType: 'summary_large_image',
+				url: new URL(url.pathname, url.origin).href
+			},
+			twitter: {
                 title: 'reciple',
-                description: '⚡ Reciple is a Discord.js command framework that just works.',
-                image: `${url.origin}/assets/reciple-art.png`
-            },
-            robots: true
-        })
-    }
+                description: 'A Discord.js framework that doesn\'t get in your way.',
+                cardType: 'summary'
+            }
+		})
+	};
 }

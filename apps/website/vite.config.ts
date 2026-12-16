@@ -1,82 +1,51 @@
-import adapter from '@sveltejs/adapter-auto';
+import { page_data } from '@mdsvex/plugin-page-data';
+import { references } from '@mdsvex/plugin-references';
+import { external_links } from '@mdsvex/plugin-external-links';
+import { toc } from '@mdsvex/plugin-toc';
+import { anchors } from '@mdsvex/plugin-anchors';
+import { figures } from '@mdsvex/plugin-figures';
+import { embeds } from '@mdsvex/plugin-embeds';
+import { code_blocks } from '@mdsvex/plugin-code-blocks';
+import { tabs } from '@mdsvex/plugin-tabs';
+import { steps } from '@mdsvex/plugin-steps';
+import { elements } from '@mdsvex/plugin-elements';
+import { mdsvex } from 'mdsvex';
+
 import tailwindcss from '@tailwindcss/vite';
+import adapter from '@sveltejs/adapter-vercel';
 import { sveltekit } from '@sveltejs/kit/vite';
 import { defineConfig } from 'vite';
-import { vitePreprocess } from '@sveltejs/vite-plugin-svelte';
-import rehypeAutolinkHeadings from 'rehype-autolink-headings';
-import rehypeExternalLinks from 'rehype-external-links';
-import { escapeSvelte, mdsvex } from 'mdsvex';
-import { createHighlighter, type BundledLanguage } from 'shiki';
-import rehypeSlug from 'rehype-slug';
-
-/**
- * @type {Record<string, import('shiki').BundledTheme>}
- */
-const themes = {
-    light: 'github-light',
-    dark: 'dark-plus'
-};
-
-const highlighter = await createHighlighter({
-    themes: Object.values(themes),
-    langAlias: {
-        js: 'javascript',
-        ts: 'typescript',
-        md: 'markdown',
-    },
-    langs: [
-        "javascript",
-        "typescript",
-        "svelte",
-        "html",
-        "markdown",
-        "properties",
-        "sh",
-        "powershell",
-        "diff",
-        "json",
-        "jsonc",
-        "yaml",
-        "css"
-    ]
-});
 
 export default defineConfig({
-    plugins: [
-        tailwindcss(),
-        sveltekit({
-            // Consult https://svelte.dev/docs/kit/integrations
-            // for more information about preprocessors
-            preprocess: [
-                vitePreprocess(),
-                mdsvex({
-                    extensions: ['.svx', '.md'],
-                    rehypePlugins: [
-                        rehypeSlug,
-                        [rehypeExternalLinks, { rel: ['nofollow'], target: '_blank' }],
-                        [rehypeAutolinkHeadings(), {
-                            behavior: 'append'
-                        }]
-                    ],
-                    highlight: {
-                        highlighter: (code, lang = 'text') => {
-                            const html = escapeSvelte(highlighter.codeToHtml(code, {
-                                defaultColor: false,
-                                lang: lang as BundledLanguage,
-                                themes
-                            }));
-
-                            return `{@html \`${html}\`}`;
-                        }
-                    }
-                })
-            ],
-            adapter: adapter(),
-            extensions: ['.svelte', '.svx', '.md'],
-            // TODO: Deprecated
-            alias: {
-                $lib: '/src/lib'
-            }
-        })
-    ]
+	plugins: [
+		mdsvex({
+			heading_ids: true,
+			unwrap_images: true,
+			plugins: [
+				elements(),
+				steps(),
+				tabs(),
+				code_blocks(),
+				embeds(),
+				figures(),
+				anchors(),
+				toc(),
+				external_links(),
+				references(),
+				page_data()
+			],
+            extensions: ['.md', '.svx'],
+            highlight: {}
+		}),
+		tailwindcss(),
+		sveltekit({
+            extensions: ['.svelte', '.md', '.svx'],
+			compilerOptions: {
+				// Force runes mode for the project, except for libraries. Can be removed in svelte 6.
+				runes: ({ filename }) =>
+					filename.split(/[/\\]/).includes('node_modules') ? undefined : true
+			},
+			adapter: adapter()
+		})
+	]
 });
