@@ -1,0 +1,1 @@
+<h1 class="text-2xl font-bold p-5 text-primary">Lorem ipsum dolor sit amet consectetur adipisicing elit. Accusamus velit, debitis corporis eligendi aliquid nam amet ea, animi at iure vel ipsam delectus molestiae provident ab! Culpa laudantium harum sed!</h1>
