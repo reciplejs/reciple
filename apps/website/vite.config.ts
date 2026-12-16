@@ -34,7 +34,8 @@ export default defineConfig({
 				references(),
 				page_data()
 			],
-            extensions: ['.md', '.svx']
+            extensions: ['.md', '.svx'],
+            highlight: {}
 		}),
 		tailwindcss(),
 		sveltekit({

@@ -1,0 +1,32 @@
+@import '@twinkleplop/theme-github/dark' (prefers-color-scheme: dark);
+
+pre.twinkleplop {
+	padding: 1em;
+	overflow-x: auto;
+	background: var(--twp-background);
+}
+
+.twinkleplop .highlight,
+.twinkleplop .highlighted-word {
+	background: rgb(127 127 127 / 0.2);
+}
+
+.twinkleplop .diff-add {
+	background: rgb(0 200 0 / 0.15);
+}
+
+.twinkleplop .diff-del {
+	background: rgb(200 0 0 / 0.15);
+}
+
+.twinkleplop .ln {
+	display: inline-block;
+	width: 2em;
+	margin-right: 1em;
+	text-align: right;
+	opacity: 0.5;
+}
+
+.has-focus .l:not(.focus) {
+	opacity: 0.5;
+}
