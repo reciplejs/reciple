@@ -1,11 +1,13 @@
 <script lang="ts">
     import { SidebarProvider, Sidebar, SidebarHeader, SidebarContent, SidebarGroup, SidebarInset, SidebarGroupLabel, SidebarMenu, SidebarMenuButton, SidebarMenuSub, SidebarMenuSubItem, SidebarMenuSubButton, SidebarMenuItem } from '#lib/components/ui/sidebar/index.ts';
     import { page } from '$app/state';
-    import { ChevronRightIcon, PanelLeftCloseIcon, PanelLeftOpenIcon } from '@lucide/svelte';
+    import { ChevronRightIcon, PanelLeftCloseIcon, PanelLeftOpenIcon, SunMoonIcon } from '@lucide/svelte';
     import type { Documentation } from '#lib/classes/Documentation.ts';
     import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '#lib/components/ui/collapsible/index.ts';
     import { cn } from 'cn';
     import { Button } from '#lib/components/ui/button/index.ts';
+    import { SiGithub } from '@icons-pack/svelte-simple-icons';
+    import { toggleMode } from 'mode-watcher';
 
     let { children } = $props();
 
@@ -91,8 +93,24 @@
                 {/if}
             </Button>
             <h1 class="text-lg font-semibold w-full truncate">
-                {page.url.pathname.split('/').filter(Boolean).join('/')}
+                {page.url.pathname.split('/').at(-1)}
             </h1>
+            <div class="flex gap-1 ms-auto">
+                <Button
+                    size="icon-lg"
+                    variant="secondary"
+                    onclick={toggleMode}
+                >
+                    <SunMoonIcon class="size-4.5"/>
+                </Button>
+                <Button
+                    size="icon-lg"
+                    variant="secondary"
+                    href="##"
+                >
+                    <SiGithub class="size-4.5"/>
+                </Button>
+            </div>
         </header>
         <section class="size-full relative @container">
             {@render children?.()}
