@@ -55,7 +55,7 @@
             <span>reciple</span>
         </a>
         <nav class="flex gap-5 font-medium text-muted-foreground">
-            <a href={resolve('/docs/(picker)')}>
+            <a href={resolve('/docs')}>
                 Docs
             </a>
             <a href="#examples">
@@ -104,7 +104,7 @@
                 <Button
                     size="lg"
                     variant="outline"
-                    href={resolve('/docs/(picker)')}
+                    href={resolve('/docs')}
                 >
                     Documentation
                     <CodeXmlIcon/>
