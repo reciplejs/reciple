@@ -3,7 +3,7 @@ import { docs } from '#lib/helpers/constants.ts';
 import { resolve } from '$app/paths';
 import { selectLatestVersion } from '#lib/helpers/utils.js';
 
-export async function GET({ fetch }) {
+export async function load({ fetch }) {
     const packages = await docs.fetchPackages({ fetch });
 
     if (!packages.length) {

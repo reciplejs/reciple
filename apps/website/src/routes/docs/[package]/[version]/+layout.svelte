@@ -1,13 +1,17 @@
 <script lang="ts">
     import { SidebarProvider, Sidebar, SidebarHeader, SidebarContent, SidebarGroup, SidebarInset, SidebarGroupLabel, SidebarMenu, SidebarMenuButton, SidebarMenuSub, SidebarMenuSubItem, SidebarMenuSubButton, SidebarMenuItem } from '#lib/components/ui/sidebar/index.ts';
     import { page } from '$app/state';
-    import { ChevronRightIcon, PanelLeftCloseIcon, PanelLeftOpenIcon, SunMoonIcon } from '@lucide/svelte';
+    import { ChevronRightIcon, PackageIcon, PanelLeftCloseIcon, PanelLeftOpenIcon, SunMoonIcon, TagsIcon } from '@lucide/svelte';
     import type { Documentation } from '#lib/classes/Documentation.ts';
     import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '#lib/components/ui/collapsible/index.ts';
     import { cn } from 'cn';
     import { Button } from '#lib/components/ui/button/index.ts';
     import { SiGithub } from '@icons-pack/svelte-simple-icons';
     import { toggleMode } from 'mode-watcher';
+    import { resolve } from '$app/paths';
+    import { docs } from '#lib/helpers/constants.ts';
+    import { Combobox } from '#lib/components/ui/combobox/index.ts';
+    import { goto } from '$app/navigation';
 
     let { children } = $props();
 
@@ -18,7 +22,48 @@
 
 <SidebarProvider style="--sidebar-width: 20rem;" bind:open={sidebar}>
     <Sidebar>
-        <SidebarHeader></SidebarHeader>
+        <SidebarHeader>
+            <Button
+                size="lg"
+                variant="ghost"
+                class="font-bold text-2xl justify-start w-fit"
+                href={resolve('/(home)')}
+            >
+                reciple
+            </Button>
+            {#if documentation}
+                {#await docs.fetchPackages() then packages}
+                    <SidebarMenu>
+                        <SidebarMenuItem>
+                            <Combobox
+                                items={packages.map(pkg => ({ label: pkg, value: pkg }))}
+                                placeholder="Search package..."
+                                label="Select a package"
+                                value={documentation?.name}
+                                icon={PackageIcon}
+                                class="w-full font-semibold"
+                                onselect={(value: string) => goto(resolve('/docs/[package]', { package: value }))}
+                            />
+                        </SidebarMenuItem>
+                    </SidebarMenu>
+                {/await}
+                {#await docs.fetchVersions({ package: documentation.name }) then versions}
+                    <SidebarMenu>
+                        <SidebarMenuItem>
+                            <Combobox
+                                items={versions.map(version => ({ label: version, value: version }))}
+                                placeholder="Search versions..."
+                                label="Select a version"
+                                value={documentation?.version}
+                                icon={TagsIcon}
+                                class="w-full font-semibold"
+                                onselect={(value: string) => goto(resolve('/docs/[package]/[version]', { package: documentation.name, version: value }))}
+                            />
+                        </SidebarMenuItem>
+                    </SidebarMenu>
+                {/await}
+            {/if}
+        </SidebarHeader>
         <SidebarContent>
             {#if documentation}
                 <SidebarGroup>
@@ -112,7 +157,7 @@
                 </Button>
             </div>
         </header>
-        <section class="size-full relative @container">
+        <section class="size-full p-4 pt-0 relative @container">
             {@render children?.()}
         </section>
     </SidebarInset>
