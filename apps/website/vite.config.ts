@@ -21,11 +21,14 @@ export default defineConfig({
 		mdsvex({
 			heading_ids: true,
 			unwrap_images: true,
+            smart_punctuation: false,
 			plugins: [
 				elements(),
 				steps(),
 				tabs(),
-				code_blocks(),
+				code_blocks({
+                    css: true
+                }),
 				embeds(),
 				figures(),
 				anchors(),

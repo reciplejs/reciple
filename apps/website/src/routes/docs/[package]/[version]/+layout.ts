@@ -1,7 +1,5 @@
 import { docs } from '#lib/helpers/constants.js';
 
-export const prerender = true;
-
 export async function load({ fetch, params }) {
     const versions = await docs.fetchPackage({ package: params.package, fetch });
     const documentation = versions.get(params.version);
@@ -12,5 +10,9 @@ export async function load({ fetch, params }) {
 
     await documentation.fetch({ fetch });
 
-    return { documentation };
+    return {
+        documentation,
+        versions: versions.keys().toArray(),
+        packages: await docs.fetchPackages({ fetch })
+    };
 }

@@ -2,20 +2,20 @@
     import { SidebarProvider, Sidebar, SidebarHeader, SidebarContent, SidebarGroup, SidebarInset, SidebarGroupLabel, SidebarMenu, SidebarMenuButton, SidebarMenuSub, SidebarMenuSubItem, SidebarMenuSubButton, SidebarMenuItem, useSidebar } from '#lib/components/ui/sidebar/index.ts';
     import { page } from '$app/state';
     import { ChevronRightIcon, PackageIcon, PanelLeftCloseIcon, PanelLeftOpenIcon, SunMoonIcon, TagsIcon } from '@lucide/svelte';
-    import type { Documentation } from '#lib/classes/Documentation.ts';
     import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '#lib/components/ui/collapsible/index.ts';
     import { cn } from 'cn';
     import { Button } from '#lib/components/ui/button/index.ts';
     import { SiGithub } from '@icons-pack/svelte-simple-icons';
     import { toggleMode } from 'mode-watcher';
     import { resolve } from '$app/paths';
-    import { docs } from '#lib/helpers/constants.ts';
     import { Combobox } from '#lib/components/ui/combobox/index.ts';
     import { goto } from '$app/navigation';
 
-    let { children } = $props();
+    let { children, data } = $props();
 
-    let documentation = $derived(page.data.documentation as Documentation|undefined);
+    let documentation = $derived(data.documentation);
+    let packages = $derived(data.packages ?? []);
+    let versions = $derived(data.versions ?? []);
     let sidebarMenus = $derived(documentation?.sidebarMenus ?? []);
 </script>
 
@@ -30,8 +30,8 @@
             >
                 reciple
             </Button>
-            {#if documentation}
-                {#await docs.fetchPackages() then packages}
+            {#if documentation && versions.length}
+                {#if packages.length}
                     <SidebarMenu>
                         <SidebarMenuItem>
                             <Combobox
@@ -45,22 +45,20 @@
                             />
                         </SidebarMenuItem>
                     </SidebarMenu>
-                {/await}
-                {#await docs.fetchVersions({ package: documentation.name }) then versions}
-                    <SidebarMenu>
-                        <SidebarMenuItem>
-                            <Combobox
-                                items={versions.map(version => ({ label: version, value: version }))}
-                                placeholder="Search versions..."
-                                label="Select a version"
-                                value={documentation?.version}
-                                icon={TagsIcon}
-                                class="w-full font-semibold"
-                                onselect={(value: string) => goto(resolve('/docs/[package]/[version]', { package: documentation.name, version: value }))}
-                            />
-                        </SidebarMenuItem>
-                    </SidebarMenu>
-                {/await}
+                {/if}
+                <SidebarMenu>
+                    <SidebarMenuItem>
+                        <Combobox
+                            items={versions.map(version => ({ label: version, value: version }))}
+                            placeholder="Search versions..."
+                            label="Select a version"
+                            value={documentation?.version}
+                            icon={TagsIcon}
+                            class="w-full font-semibold"
+                            onselect={(value: string) => goto(resolve('/docs/[package]/[version]', { package: documentation.name, version: value }))}
+                        />
+                    </SidebarMenuItem>
+                </SidebarMenu>
             {/if}
         </SidebarHeader>
         <SidebarContent>
