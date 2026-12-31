@@ -4,6 +4,4 @@
     let { data } = $props();
 </script>
 
-<Markdown
-    source={data.documentation.readme ?? 'No readme available.'}
-/>
+<Markdown source={data.documentation.readme ?? 'No readme available.'}/>

@@ -1,6 +1,6 @@
 import { ScrollTextIcon, type Icon } from '@lucide/svelte';
 import type { TypedocManager } from './TypedocManager.svelte';
-import { Comment, FileRegistry, ReflectionKind, setTranslations, type JSONOutput, type ProjectReflection, type Reflection } from "typedoc/browser";
+import { Comment, FileRegistry, ReflectionKind, setTranslations, type DeclarationReflection, type JSONOutput, type ProjectReflection, type Reflection } from "typedoc/browser";
 import translations from "typedoc/browser/en";
 import { resolve } from '$app/paths';
 import type { Component } from 'svelte';
@@ -80,6 +80,14 @@ export class Documentation {
         );
 
         return this;
+    }
+
+    public get(kind: ReflectionKind, name: string): DeclarationReflection|null {
+        const reflection = this.project
+            ?.getReflectionsByKind(kind)
+            .find(reflection => reflection.getFriendlyFullName() === name) ?? null;
+
+        return reflection?.isDeclaration() ? reflection : null;
     }
 
     public get sidebarMenus(): Documentation.SidebarGroupMenu[] {
@@ -248,7 +256,7 @@ export namespace Documentation {
     }
 
     export function toPathname(ref: Reflection): string {
-        const kind = ReflectionKind.singularString(ref.kind);
+        const kind = ReflectionKind[ref.kind];
         const name = ref.getFriendlyFullName();
         return `${kind}/${name}`;
     }

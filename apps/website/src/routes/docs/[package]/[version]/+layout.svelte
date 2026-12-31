@@ -155,8 +155,10 @@
                 </Button>
             </div>
         </header>
-        <section class="size-full p-4 pt-0 relative @container">
-            {@render children?.()}
+        <section class="size-full p-4 pt-0 relative flex justify-center">
+            <div class="size-full container xl:max-w-7xl @container">
+                {@render children?.()}
+            </div>
         </section>
     </SidebarInset>
 </SidebarProvider>
