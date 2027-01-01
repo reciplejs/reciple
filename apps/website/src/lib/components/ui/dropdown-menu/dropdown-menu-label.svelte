@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { cn, type WithElementRef } from "$lib/helpers/utils.js";
+	import { cn, type WithElementRef } from "#lib/helpers/utils.js";
 	import type { HTMLAttributes } from "svelte/elements";
 
 	let {
@@ -17,7 +17,7 @@
 	bind:this={ref}
 	data-slot="dropdown-menu-label"
 	data-inset={inset}
-	class={cn("px-2 py-1.5 text-sm font-semibold data-[inset]:ps-8", className)}
+	class={cn("text-muted-foreground px-2 py-1 text-xs data-inset:pl-7", className)}
 	{...restProps}
 >
 	{@render children?.()}

@@ -1,0 +1,8 @@
+{
+  "entryPoints": ["src/index.ts"],
+  "json": "./docs.json",
+  "plugin": [
+    "typedoc-plugin-mdn-links",
+    "typedoc-plugin-dt-links"
+  ]
+}

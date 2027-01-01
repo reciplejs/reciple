@@ -18,6 +18,7 @@
   ],
   "scripts": {
     "build": "tsdown --config-loader unrun",
+    "docs": "typedoc",
     "check": "tsc --noEmit",
     "prepack": "bun run build"
   },

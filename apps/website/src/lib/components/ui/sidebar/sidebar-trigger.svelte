@@ -1,36 +1,29 @@
 <script lang="ts">
-	import { Button } from "$lib/components/ui/button/index.js";
-	import { cn } from "$lib/helpers/utils.js";
-	import PanelLeftCloseIcon from "@lucide/svelte/icons/panel-left-close";
-	import PanelLeftOpenIcon from "@lucide/svelte/icons/panel-left-open";
-	import type { ComponentProps, Snippet } from "svelte";
+	import PanelLeftIcon from '@lucide/svelte/icons/panel-left';
+	import { Button } from "#lib/components/ui/button/index.js";
+	import { cn } from "#lib/helpers/utils.js";
 	import { useSidebar } from "./context.svelte.js";
-	import type { Icon } from '@lucide/svelte';
+	import type { ComponentProps } from "svelte";
 
 	let {
 		ref = $bindable(null),
 		class: className,
 		onclick,
-        closeIcon,
-        openIcon,
-        children,
 		...restProps
 	}: ComponentProps<typeof Button> & {
 		onclick?: (e: MouseEvent) => void;
-        closeIcon?: typeof Icon;
-        openIcon?: typeof Icon;
-        children?: Snippet;
 	} = $props();
 
 	const sidebar = useSidebar();
 </script>
 
 <Button
+	bind:ref
 	data-sidebar="trigger"
 	data-slot="sidebar-trigger"
 	variant="ghost"
-	size="icon"
-	class={cn("size-7", className)}
+	size="icon-sm"
+	class={cn(className)}
 	type="button"
 	onclick={(e) => {
 		onclick?.(e);
@@ -38,13 +31,6 @@
 	}}
 	{...restProps}
 >
-	{#if sidebar.isMobile ? sidebar.openMobile : sidebar.open}
-        {@const CloseIcon = closeIcon ?? PanelLeftCloseIcon}
-        <CloseIcon/>
-    {:else}
-        {@const OpenIcon = openIcon ?? PanelLeftOpenIcon}
-        <OpenIcon/>
-    {/if}
-    {@render children?.()}
+	<PanelLeftIcon class="cn-rtl-flip" />
 	<span class="sr-only">Toggle Sidebar</span>
 </Button>

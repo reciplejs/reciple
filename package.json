@@ -7,7 +7,7 @@
   "scripts": {
     "build": "turbo run build",
     "build:packages": "turbo run build --filter !@reciple/website --filter !example",
-    "docs": "bun ./scripts/docs.ts",
+    "docs": "turbo run docs",
     "check": "turbo run check",
     "test": "bun run --cwd ./example dev",
     "bump": "bun ./scripts/bump.ts",
@@ -19,6 +19,7 @@
     "@types/node": "catalog:",
     "tsdown": "catalog:",
     "turbo": "^2.11.14",
+    "typedoc": "catalog:",
     "typescript": "^6.0.3",
     "unrun": "^0.3.1"
   },
@@ -35,10 +36,17 @@
       "@sapphire/shapeshift": "^6.0.1",
       "@sapphire/snowflake": "^4.0.1",
       "@types/node": "^26.6.11",
+      "@types/semver": "^7.8.0",
       "discord.js": "^14.28.1",
       "pkg-types": "^2.4.0",
+      "semver": "^7.8.6",
       "tsdown": "^0.23.8",
+      "typedoc": "^0.28.20",
       "typescript": "^7.0.2"
     }
+  },
+  "dependencies": {
+    "typedoc-plugin-dt-links": "^2.0.85",
+    "typedoc-plugin-mdn-links": "^5.1.1"
   }
 }
