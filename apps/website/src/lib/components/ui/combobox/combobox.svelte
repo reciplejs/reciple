@@ -57,7 +57,7 @@
                 >
                     <p class="flex items-center gap-2">
                         {#if icon}
-                            {@const Icon = icon}
+                            {const Icon = $derived(icon)}
                             <Icon/>
                         {/if}
                         <span>{value || label}</span>

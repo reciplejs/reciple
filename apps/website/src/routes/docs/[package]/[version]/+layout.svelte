@@ -80,7 +80,7 @@
                                                     class="font-semibold"
                                                 >
                                                     {#if menu.icon}
-                                                        {@const Icon = menu.icon}
+                                                        {const Icon = $derived(menu.icon)}
                                                         <Icon/>
                                                     {/if}
                                                     <span>{menu.label}</span>
@@ -91,7 +91,7 @@
                                         <CollapsibleContent>
                                             <SidebarMenuSub class="gap-0">
                                                 {#each menu.items as item}
-                                                    {@const isActive = page.url.pathname == item.href}
+                                                    {const isActive = $derived(page.url.pathname == item.href)}
                                                     <SidebarMenuSubItem>
                                                         <SidebarMenuSubButton>
                                                             {#snippet child({ props })}
@@ -122,7 +122,7 @@
         </SidebarContent>
     </Sidebar>
     <SidebarInset>
-        {@const sidebar = useSidebar()}
+        {const sidebar = useSidebar()}
         <header class="flex gap-2 px-4 py-2 items-center">
             <Button
                 size="icon-lg"

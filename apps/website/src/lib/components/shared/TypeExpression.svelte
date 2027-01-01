@@ -58,7 +58,7 @@
             {line}
         {:else}
             {#each line as token, tokenIndex (tokenIndex)}
-                {@const href = links.get(token.content)}
+                {const href = $derived(links.get(token.content))}
                 {#if href}
                     <a
                         href={href}
