@@ -53,6 +53,9 @@ export class ModuleManager extends EventEmitter<ModuleManager.Events> {
                         case ModuleType.Event:
                             this.client.events.register(module);
                             break;
+                        case ModuleType.Precondition:
+                            this.client.preconditions?.add(module);
+                            break;
                         default:
                             break;
                     }

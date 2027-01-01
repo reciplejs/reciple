@@ -85,6 +85,10 @@ export class CommandManager extends EventEmitter<CommandManager.Events> {
             preconditions: {}
         };
 
+        const commandData = isJSONEncodable(command.data)
+            ? command.data.toJSON()
+            : command.data;
+
         try {
             data.preconditions = await this.client.preconditions.execute(data, preconditions);
 
@@ -101,7 +105,7 @@ export class CommandManager extends EventEmitter<CommandManager.Events> {
         } catch (error) {
             if (typeof command.onError !== 'function') {
                 throw new RecipleError(RecipleError.Code.CommandExecuteError(
-                    isJSONEncodable(command.data) ? command.data.toJSON().name : command.data.name,
+                    commandData.name,
                     error
                 ));
             }
@@ -110,7 +114,7 @@ export class CommandManager extends EventEmitter<CommandManager.Events> {
                 await command.onError({ ...data, error });
             } catch (error) {
                 throw new RecipleError(RecipleError.Code.CommandExecuteError(
-                    isJSONEncodable(command.data) ? command.data.toJSON().name : command.data.name,
+                    commandData.name,
                     error
                 ));
             }

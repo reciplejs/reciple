@@ -6,6 +6,7 @@ import type { EventModule } from '../structures/modules/events/EventModule.js';
 import type { ClientEventModule } from '../structures/modules/events/ClientEventModule.js';
 import type { RESTEventModule } from '../structures/modules/events/RESTEventModule.js';
 import type { Module } from '../structures/modules/Module.js';
+import type { PreconditionModule } from '../structures/modules/PreconditionModule.js';
 
 export type AnyCommandBuilderMethods =
     |'setCommand'
@@ -24,7 +25,8 @@ export type AnyCommandBuilderMethods =
 export type AnyModule =
     |Module
     |AnyCommandModule
-    |AnyEventModule;
+    |AnyEventModule
+    |PreconditionModule;
 
 export type AnyCommandModule =
     |SlashCommandModule

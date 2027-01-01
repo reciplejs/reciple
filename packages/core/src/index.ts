@@ -5,4 +5,6 @@ export * from './structures/commands/SlashCommand.js';
 export * from './structures/commands/UserContextMenuCommand.js';
 export * from './structures/errors/RecipleError.js';
 export * from './structures/managers/CommandManager.js';
+export * from './structures/managers/PreconditionManager.js';
+export * from './structures/Precondition.js';
 export * from './structures/Client.js';
