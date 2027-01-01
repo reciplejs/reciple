@@ -143,12 +143,13 @@
         "semver": "catalog:",
         "tinyglobby": "^0.2.17",
         "tsdown": "catalog:",
-        "typescript": "catalog:",
       },
       "devDependencies": {
         "@types/ignore-by-default": "^0.0.0",
+        "@types/node": "catalog:",
         "@types/semver": "catalog:",
         "debounce": "^4.0.0",
+        "typescript": "catalog:",
       },
       "peerDependencies": {
         "@reciple/core": "workspace:^",
