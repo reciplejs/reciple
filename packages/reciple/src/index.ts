@@ -11,6 +11,7 @@ export * from './structures/loaders/ModuleLoader.js';
 export * from './structures/managers/EventListenerManager.js';
 export * from './structures/managers/ModuleManager.js';
 export * from './structures/modules/Module.js';
+export * from './structures/modules/PreconditionModule.js';
 export * from './structures/modules/commands/MessageContextMenuCommandModule.js';
 export * from './structures/modules/commands/SlashCommandModule.js';
 export * from './structures/modules/commands/UserContextMenuCommandModule.js';
