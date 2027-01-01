@@ -5,5 +5,6 @@ export enum InteractionListenerType {
     Button,
     ModalSubmit,
     SelectMenu,
+    MenuActionItem,
     PrimaryEntryPoint
 }

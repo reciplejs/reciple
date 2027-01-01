@@ -1,4 +1,4 @@
-import type { AnySelectMenuInteraction, AutocompleteInteraction, Awaitable, ButtonInteraction, ChatInputCommandInteraction, ContextMenuCommandInteraction, Interaction, ModalSubmitInteraction, PrimaryEntryPointCommandInteraction } from 'discord.js';
+import type { AnySelectMenuInteraction, AutocompleteInteraction, Awaitable, ButtonInteraction, ChatInputCommandInteraction, ContextMenuCommandInteraction, Interaction, MenuActionItemInteraction, ModalSubmitInteraction, PrimaryEntryPointCommandInteraction } from 'discord.js';
 import type { InteractionListenerType } from './constants.js';
 
 export interface InteractionListenerData<T extends InteractionListenerType = InteractionListenerType> {
@@ -9,7 +9,7 @@ export interface InteractionListenerData<T extends InteractionListenerType = Int
 }
 
 export type AnyCommandInteraction = AutocompleteInteraction|ChatInputCommandInteraction|ContextMenuCommandInteraction|PrimaryEntryPointCommandInteraction;
-export type AnyComponentInteraction = ButtonInteraction|ModalSubmitInteraction|AnySelectMenuInteraction;
+export type AnyComponentInteraction = ButtonInteraction|ModalSubmitInteraction|AnySelectMenuInteraction|MenuActionItemInteraction;
 
 export type InteractionFromListenerType<T extends InteractionListenerType> = T extends InteractionListenerType.Autocomplete
     ? AutocompleteInteraction
@@ -23,9 +23,11 @@ export type InteractionFromListenerType<T extends InteractionListenerType> = T e
                     ? ModalSubmitInteraction
                     : T extends InteractionListenerType.SelectMenu
                         ? AnySelectMenuInteraction
-                        : T extends InteractionListenerType.PrimaryEntryPoint
-                            ? PrimaryEntryPointCommandInteraction
-                            : Interaction;
+                        : T extends InteractionListenerType.MenuActionItem
+                            ? MenuActionItemInteraction
+                            : T extends InteractionListenerType.PrimaryEntryPoint
+                                ? PrimaryEntryPointCommandInteraction
+                                : Interaction;
 
 export type ListenerTypeFromInteraction<T extends InteractionFromListenerType<InteractionListenerType>> = T extends AutocompleteInteraction
     ? InteractionListenerType.Autocomplete
@@ -39,6 +41,8 @@ export type ListenerTypeFromInteraction<T extends InteractionFromListenerType<In
                     ? InteractionListenerType.ModalSubmit
                     : T extends AnySelectMenuInteraction
                         ? InteractionListenerType.SelectMenu
-                        : T extends PrimaryEntryPointCommandInteraction
-                            ? InteractionListenerType.PrimaryEntryPoint
-                            : InteractionListenerType;
+                        : T extends MenuActionItemInteraction
+                            ? InteractionListenerType.MenuActionItem
+                            : T extends PrimaryEntryPointCommandInteraction
+                                ? InteractionListenerType.PrimaryEntryPoint
+                                : InteractionListenerType;

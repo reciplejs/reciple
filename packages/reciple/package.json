@@ -34,11 +34,11 @@
     "directory": "packages/reciple"
   },
   "dependencies": {
-    "@clack/prompts": "^1.9.0",
+    "@clack/prompts": "^1.9.1",
     "@prtty/print": "catalog:",
     "@reciple/utils": "workspace:^",
     "@sapphire/snowflake": "catalog:",
-    "chokidar": "^6.0.0",
+    "chokidar": "^6.0.1",
     "citty": "^0.2.2",
     "dotenv": "^18.0.10",
     "github-slugger": "^2.0.0",
@@ -48,7 +48,8 @@
     "nypm": "^0.6.12",
     "semver": "catalog:",
     "tinyglobby": "^0.2.17",
-    "tsdown": "catalog:"
+    "tsdown": "catalog:",
+    "typescript": "catalog:"
   },
   "devDependencies": {
     "@types/ignore-by-default": "^0.0.0",
