@@ -1,5 +1,6 @@
 import { ApplicationCommandType, type CacheType, type ChatInputCommandInteraction, type JSONEncodable, type MessageContextMenuCommandInteraction, type PrimaryEntryPointCommandInteraction, type RESTPostAPIApplicationCommandsJSONBody, type UserContextMenuCommandInteraction } from 'discord.js';
 import type { Client } from '../Client.js';
+import type { Precondition } from '../Precondition.js';
 
 export abstract class Command<T extends ApplicationCommandType = ApplicationCommandType.ChatInput> {
     public abstract type: T;
@@ -30,6 +31,7 @@ export namespace Command {
         interaction: Interaction<T>;
         command: Command<T>;
         client: Client<true>;
+        preconditions: Record<string, Precondition.ResultData>;
     }
 
     export interface ExecuteErrorData<T extends ApplicationCommandType = ApplicationCommandType.ChatInput> extends ExecuteData<T> {

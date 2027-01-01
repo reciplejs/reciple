@@ -5,6 +5,7 @@ import type { Client } from '../Client.js';
 import { RecipleError } from '../errors/RecipleError.js';
 import type { AnyCommand } from '../../helpers/types.js';
 import { atob } from 'node:buffer';
+import type { Precondition } from '../Precondition.js';
 
 export class CommandManager extends EventEmitter<CommandManager.Events> {
     public cache: Collection<string, Command<ApplicationCommandType>> = new Collection();
@@ -68,7 +69,11 @@ export class CommandManager extends EventEmitter<CommandManager.Events> {
         return data;
     }
 
-    public async execute<T extends ApplicationCommandType>(command: Command<T>, interaction: Command.Interaction<T>): Promise<void> {
+    public async execute<T extends ApplicationCommandType>(
+        command: Command<T>,
+        interaction: Command.Interaction<T>,
+        preconditions?: Precondition[]
+    ): Promise<void> {
         if (!this.client.isReady()) {
             throw new RecipleError(RecipleError.Code.ClientNotReady());
         }
@@ -76,10 +81,12 @@ export class CommandManager extends EventEmitter<CommandManager.Events> {
         const data: Command.ExecuteData<T> = {
             interaction,
             command,
-            client: this.client
+            client: this.client,
+            preconditions: {}
         };
 
         try {
+            data.preconditions = await this.client.preconditions.execute(data, preconditions);
             await command.onExecute(data);
         } catch (error) {
             if (typeof command.onError !== 'function') {
@@ -135,8 +142,8 @@ export namespace CommandManager {
         removed: [command: Command<ApplicationCommandType>];
         registeredGlobal: [commands: Collection<string, ApplicationCommand<{ guild: GuildResolvable; }>>];
         registeredGuild: [commands: Collection<string, ApplicationCommand<{}>>, guildId: string];
-        executeError: [data: Command.ExecuteErrorData];
-        execute: [data: Command.ExecuteData];
+        executeError: [data: Command.ExecuteErrorData<ApplicationCommandType>];
+        execute: [data: Command.ExecuteData<ApplicationCommandType>];
     }
 
     export interface RegisterOptions {

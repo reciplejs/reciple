@@ -1,7 +1,7 @@
 import type { Config } from '../helpers/types.js';
-import type { Command } from './commands/Command.js';
 import { CommandManager } from './managers/CommandManager.js';
-import { Client as DiscordClient, type ApplicationCommandType, type ClientOptions, type If, type Interaction } from 'discord.js';
+import { Client as DiscordClient, type ClientOptions, type If, type Interaction } from 'discord.js';
+import { PreconditionManager } from './managers/PreconditionManager.js';
 
 export interface Client<Ready extends boolean = boolean> extends DiscordClient<Ready> {
     isReady(): this is Client<true>;
@@ -9,6 +9,7 @@ export interface Client<Ready extends boolean = boolean> extends DiscordClient<R
 
 export class Client<Ready extends boolean = boolean> extends DiscordClient<Ready> {
     private _commands: CommandManager|null = null;
+    private _preconditions: PreconditionManager|null = null;
 
     private _onBeforeLogin?: (client: this) => Promise<void>;
     private _onBeforeDestroy?: (client: this) => Promise<void>;
@@ -17,6 +18,10 @@ export class Client<Ready extends boolean = boolean> extends DiscordClient<Ready
 
     get commands() {
         return this._commands as If<Ready, CommandManager>;
+    }
+
+    get preconditions() {
+        return this._preconditions as If<Ready, PreconditionManager>;
     }
 
     public constructor(options: Client.Options) {
@@ -29,6 +34,7 @@ export class Client<Ready extends boolean = boolean> extends DiscordClient<Ready
 
     public async login(token?: string): Promise<string> {
         this._commands = new CommandManager(this as unknown as Client<boolean>);
+        this._preconditions = new PreconditionManager(this as unknown as Client<boolean>);
 
         await this._onBeforeLogin?.(this);
 
@@ -46,8 +52,10 @@ export class Client<Ready extends boolean = boolean> extends DiscordClient<Ready
         await this._onBeforeDestroy?.(this);
 
         this._commands?.destroy();
+        this._preconditions?.destroy();
 
         this._commands = null;
+        this._preconditions = null;
 
         this.removeListener('interactionCreate', this._executeCommand);
         this.setMaxListeners(this.getMaxListeners() - 1);
@@ -70,8 +78,9 @@ export class Client<Ready extends boolean = boolean> extends DiscordClient<Ready
 
                 this._commands?.emit('executeError', {
                     client: this,
-                    command: command as Command<ApplicationCommandType.ChatInput>,
-                    interaction: interaction as Command.Interaction,
+                    command,
+                    interaction,
+                    preconditions: {},
                     error
                 });
             });
