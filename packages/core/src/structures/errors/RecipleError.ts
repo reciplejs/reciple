@@ -1,5 +1,6 @@
 import { Format } from '@reciple/utils';
 import { stripVTControlCharacters, styleText } from 'node:util';
+import type { Precondition } from '../Precondition.js';
 
 export class RecipleError extends Error {
     get cleanStack() {
@@ -58,6 +59,11 @@ export namespace RecipleError {
             name: 'CommandsRegisterError',
             message: `An error occurred while registering the commands.`,
             cause
+        }),
+        CommandPreconditionError: (name: string, precondition: Precondition, error: unknown) => defineError({
+            name: 'CommandPreconditionError',
+            message: `An error occurred while executing the precondition "${precondition.id}" for the command "${name}".`,
+            cause: error
         })
     } as const;
 }

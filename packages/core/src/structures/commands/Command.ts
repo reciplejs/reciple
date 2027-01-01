@@ -9,6 +9,7 @@ export abstract class Command<T extends ApplicationCommandType = ApplicationComm
     public abstract onExecute(data: Command.ExecuteData<T>): Promise<void>;
 
     public onError?(data: Command.ExecuteErrorData<T>): Promise<void>;
+    public onCancel?(data: Command.ExecuteData<T>): Promise<void>;
 }
 
 export namespace Command {

@@ -87,6 +87,16 @@ export class CommandManager extends EventEmitter<CommandManager.Events> {
 
         try {
             data.preconditions = await this.client.preconditions.execute(data, preconditions);
+
+            if (Object.values(data.preconditions).some((result) => !result.success)) {
+                if (typeof command.onCancel == 'function') {
+                    await command.onCancel(data);
+                }
+
+                this.emit('executeCancel', data);
+                return;
+            }
+
             await command.onExecute(data);
         } catch (error) {
             if (typeof command.onError !== 'function') {
@@ -106,7 +116,7 @@ export class CommandManager extends EventEmitter<CommandManager.Events> {
             }
         }
 
-        this.emit('execute', data as Command.ExecuteData);
+        this.emit('execute', data);
     }
 
     public destroy(): void {
@@ -143,6 +153,7 @@ export namespace CommandManager {
         registeredGlobal: [commands: Collection<string, ApplicationCommand<{ guild: GuildResolvable; }>>];
         registeredGuild: [commands: Collection<string, ApplicationCommand<{}>>, guildId: string];
         executeError: [data: Command.ExecuteErrorData<ApplicationCommandType>];
+        executeCancel: [data: Command.ExecuteData<ApplicationCommandType>];
         execute: [data: Command.ExecuteData<ApplicationCommandType>];
     }
 

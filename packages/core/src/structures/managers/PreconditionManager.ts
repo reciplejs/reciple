@@ -1,7 +1,8 @@
-import { Collection, type ApplicationCommandType, type Client } from 'discord.js';
+import { Collection, isJSONEncodable, type ApplicationCommandType, type Client } from 'discord.js';
 import EventEmitter from 'node:events';
 import { Precondition } from '../Precondition.js';
 import type { Command } from '../commands/Command.js';
+import { RecipleError } from '../errors/RecipleError.js';
 
 export class PreconditionManager extends EventEmitter<PreconditionManager.Events> {
     public cache: Collection<string, Precondition> = new Collection();
@@ -47,11 +48,11 @@ export class PreconditionManager extends EventEmitter<PreconditionManager.Events
                     executeData
                 );
             } catch (error) {
-                if (!this.listenerCount('error')) {
-                    throw error;
-                }
-
-                this.emit('error', error, executeData);
+                throw new RecipleError(RecipleError.Code.CommandPreconditionError(
+                    isJSONEncodable(data.command.data) ? data.command.data.toJSON().name : data.command.data.name,
+                    precondition,
+                    error
+                ));
             }
         }
 
@@ -69,6 +70,5 @@ export namespace PreconditionManager {
         added: [precondition: Precondition];
         removed: [precondition: Precondition];
         execute: [result: Precondition.ResultData, data: Command.ExecuteData<ApplicationCommandType>];
-        error: [error: unknown, data: Command.ExecuteData<ApplicationCommandType>];
     }
 }
