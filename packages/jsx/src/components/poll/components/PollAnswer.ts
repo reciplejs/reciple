@@ -1,15 +1,22 @@
-import type { PollAnswerData } from 'discord.js';
 import { JSX } from '../../../structures/JSX.js';
 
-export function PollAnswer(props: PollAnswer.Props): PollAnswerData {
+export function PollAnswer(props: PollAnswer.Props): PollAnswer.Data {
     return {
         emoji: props.emoji,
-        text: JSX.useStringify(props.children, props.text)
+        text: JSX.useStringify(props.children)
     };
 }
 
 export namespace PollAnswer {
-    export interface Props extends Partial<PollAnswerData> {
-        children?: JSX.SingleOrArray<any>;
+    export interface Props extends Omit<Data, 'text'> {
+        children?: JSX.SingleOrArray<unknown>;
+    }
+
+    export interface Data {
+        text: string;
+        emoji?:
+            |`${'' | 'a:'}${string}:${string}`
+            |`<${'' | 'a'}:${string}:${string}>`
+            |string;
     }
 }

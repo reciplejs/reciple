@@ -1,10 +1,11 @@
-import type { PollData, PollQuestionMedia as IPollQuestionMedia } from 'discord.js';
+import type { PollQuestionMedia as IPollQuestionMedia } from 'discord.js';
 import { JSX } from '../../../structures/JSX.js';
+import type { Poll } from './Poll.js';
 
-export function PollQuestionMedia(props: PollQuestionMedia.Props): Partial<PollData> {
+export function PollQuestionMedia(props: PollQuestionMedia.Props): Partial<Poll.Data> {
     return {
         question: {
-            text: props.text === null ? props.text : JSX.useStringify(props.children, props.text) || null,
+            text: JSX.useStringify(props.children) || null,
         }
     };
 }
@@ -12,5 +13,9 @@ export function PollQuestionMedia(props: PollQuestionMedia.Props): Partial<PollD
 export namespace PollQuestionMedia {
     export interface Props extends Partial<IPollQuestionMedia> {
         children?: JSX.SingleOrArray<any>;
+    }
+
+    export interface Data {
+        text: string|null;
     }
 }
