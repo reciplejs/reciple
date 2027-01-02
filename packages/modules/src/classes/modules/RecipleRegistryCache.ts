@@ -1,9 +1,7 @@
-import type { ApplicationCommandType } from 'discord.js';
-import { createHash } from 'node:crypto';
 import { mkdir, readFile, rm, stat, writeFile } from 'node:fs/promises';
 import path from 'node:path';
-import { inspect } from 'node:util';
-import { Module, useLogger, type Command, type Config } from 'reciple';
+import { hash } from 'ohash';
+import { Module, useLogger, type Config } from 'reciple';
 
 export class RecipleRegistryCache extends Module implements RecipleRegistryCache.Options {
     public readonly id: string = 'org.reciple.js.registry-cache';
@@ -49,12 +47,12 @@ export class RecipleRegistryCache extends Module implements RecipleRegistryCache
         }
 
         this.logger.debug('Looking for a application commands cache entry...');
-        const cachedEntry = await this.readCacheEntry();
+        const cacheEntry = await this.readCacheEntry();
 
         this.logger.debug('Creating current application commands cache entry...');
         const currentEntry = await this.createCacheEntry();
 
-        if (cachedEntry && this.isCacheHit(cachedEntry, currentEntry)) {
+        if (cacheEntry && this.isCacheHit(cacheEntry, currentEntry)) {
             this.client.config!.commandsRegister = {
                 ...this.client.config!.commandsRegister,
                 global: false,
@@ -65,7 +63,11 @@ export class RecipleRegistryCache extends Module implements RecipleRegistryCache
         }
 
         this.client.modules.on('readyMany', async () => {
-            this.logger.warn(`Application commands are ${this.cached ? '' : 'not '}cached. ${this.cached ? 'Skipping' : 'Proceeding with'} registration.`);
+            this.logger.warn(
+                this.cached
+                    ? `✅ Application commands cached. Commands registration skipped.`
+                    : `📝 Application commands are not cached. Commands registration will be performed.`
+            );
         });
     }
 
@@ -98,12 +100,11 @@ export class RecipleRegistryCache extends Module implements RecipleRegistryCache
             Object.assign(command, { id: "[cache_value]" });
         }
 
-        const commandsHash = RecipleRegistryCache.createCommandsHash(commands);
-        const configHash = RecipleRegistryCache.createConfigHash(this.client.config ?? {});
+        const commandsHash = hash(commands);
+        const configHash = hash(this.client.config ?? {});
 
         this.logger.debug(`Commands hash: ${commandsHash}`);
         this.logger.debug(`Config hash: ${configHash}`);
-        this.logger.debug('Current application commands cache entry created.');
 
         return {
             createdAt: Date.now(),
@@ -114,6 +115,7 @@ export class RecipleRegistryCache extends Module implements RecipleRegistryCache
 
     public isCacheHit(cached: RecipleRegistryCache.CacheEntry, current: RecipleRegistryCache.CacheEntry): boolean {
         this.logger.debug('Comparing cache entry with current application commands and configuration...');
+
         if (this.maxCacheAgeMs && Number.isFinite(this.maxCacheAgeMs)) {
             const age = Date.now() - cached.createdAt;
             if (age > this.maxCacheAgeMs) {
@@ -126,6 +128,7 @@ export class RecipleRegistryCache extends Module implements RecipleRegistryCache
             this.logger.debug(`Cache entry commands hash doesn't match (cached: ${cached.commandsHash}, current: ${current.commandsHash}).`);
             return false;
         }
+
         if (cached.configHash !== current.configHash) {
             this.logger.debug(`Cache entry config hash doesn't match (cached: ${cached.configHash}, current: ${current.configHash}).`);
             return false;
@@ -137,7 +140,7 @@ export class RecipleRegistryCache extends Module implements RecipleRegistryCache
 
     private isEnabled(): boolean {
         if (process.env[this.cacheEnabledEnv] !== 'false' && process.env[this.cacheEnabledEnv] !== '0') {
-            return RecipleRegistryCache.checkClientIfEnabled(this.client.config ?? {});
+            return RecipleRegistryCache.isRegisterEnabled(this.client.config ?? {});
         }
 
         return false;
@@ -170,23 +173,7 @@ export namespace RecipleRegistryCache {
         createdAt: number;
     }
 
-    export function checkClientIfEnabled(config: Config): boolean {
+    export function isRegisterEnabled(config: Config): boolean {
         return config.commandsRegister?.global || !!config.commandsRegister?.guilds?.length;
-    }
-
-    export function createCommandsHash(commands: Command<ApplicationCommandType>[]): string {
-        const hash = createHash('sha256');
-
-        hash.update(inspect(commands, true, null, false));
-
-        return hash.digest('hex');
-    }
-
-    export function createConfigHash(config: Config): string {
-        const hash = createHash('sha256');
-
-        hash.update(JSON.stringify(config.commandsRegister ?? {}));
-
-        return hash.digest('hex');
     }
 }

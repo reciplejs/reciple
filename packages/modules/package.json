@@ -43,6 +43,7 @@
     "access": "public"
   },
   "dependencies": {
-    "@sapphire/snowflake": "catalog:"
+    "@sapphire/snowflake": "catalog:",
+    "ohash": "^2.0.12"
   }
 }
