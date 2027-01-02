@@ -34,6 +34,10 @@
     "./v1": {
       "import": "./dist/components/v1/index.mjs",
       "types": "./dist/components/v1/index.d.mts"
+    },
+    "./v2": {
+      "import": "./dist/components/v2/index.mjs",
+      "types": "./dist/components/v2/index.d.mts"
     }
   },
   "files": [
@@ -42,6 +46,7 @@
   ],
   "scripts": {
     "build": "tsdown --config-loader unrun",
+    "docs": "typedoc",
     "check": "tsc --noEmit",
     "prepack": "bun run build"
   },
@@ -50,9 +55,6 @@
     "url": "https://github.com/reciplejs/reciple",
     "directory": "packages/jsx"
   },
-  "peerDependencies": {
-    "discord.js": "catalog:"
-  },
   "peerDependenciesMeta": {
     "discord.js": {
       "optional": false
@@ -60,5 +62,8 @@
   },
   "publishConfig": {
     "access": "public"
+  },
+  "dependencies": {
+    "discord-api-types": "^0.38.65"
   }
 }

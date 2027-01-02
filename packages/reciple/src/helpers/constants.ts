@@ -3,5 +3,4 @@ export enum ModuleType {
     Command,
     Event,
     Precondition,
-    Postcondition
 }

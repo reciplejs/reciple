@@ -1,20 +1,25 @@
-import { ActionRowBuilder, type MessageActionRowComponentBuilder, type ModalActionRowComponentBuilder } from 'discord.js';
+import { ComponentType, type APIActionRowComponent, type APIBaseComponent, type APIComponentInActionRow } from 'discord-api-types/v10';
 import { JSX } from '../../../structures/JSX.js';
 
-export function ActionRow({ id, children }: ActionRow.Props): ActionRowBuilder {
-    const builder = new ActionRowBuilder({ id });
-
-    if (children !== undefined) builder.addComponents(JSX.useSingleToArray(children));
-
-    return builder;
+/**
+ * An Action Row is a top-level layout component used in messages. Use in modals is deprecated.
+ *
+ * @jsx
+ * @see {@link https://discord.com/developers/docs/components/reference#action-row}
+ */
+export function ActionRow<T extends APIComponentInActionRow>({ id, children }: ActionRow.Props<T>): APIActionRowComponent<T> {
+    return {
+        type: ComponentType.ActionRow,
+        components: JSX.useSingleToArray(children),
+        id
+    };
 }
 
 export namespace ActionRow {
-    export interface Props {
-        id?: number;
-        children?: JSX.SingleOrArray<AnyActionRowComponent>;
+    export interface Props<T extends APIComponentInActionRow> extends Omit<APIBaseComponent<ComponentType>, 'type'> {
+        /**
+         * The components in the ActionRow
+         */
+        children: JSX.SingleOrArray<T>;
     }
-
-    export type AnyActionRowComponent = MessageActionRowComponentBuilder|ModalActionRowComponentBuilder;
-    export type AnyActionRowComponentData = ReturnType<(MessageActionRowComponentBuilder|ModalActionRowComponentBuilder)['toJSON']>;
 }

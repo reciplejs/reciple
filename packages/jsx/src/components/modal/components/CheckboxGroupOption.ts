@@ -1,7 +1,16 @@
-import { CheckboxGroupOptionBuilder, type APICheckboxGroupOption } from 'discord.js';
+import type { APICheckboxGroupOption } from 'discord-api-types/v10';
 
-export function CheckboxGroupOption(props: CheckboxGroupOption.Props): CheckboxGroupOptionBuilder {
-    return new CheckboxGroupOptionBuilder(props);
+/**
+ * @jsx
+ * @see {@link https://discord.com/developers/docs/components/reference#checkbox-group-option-structure}
+ */
+export function CheckboxGroupOption(props: CheckboxGroupOption.Props): APICheckboxGroupOption {
+    return {
+        label: props.label,
+        value: props.value,
+        description: props.description,
+        default: props.default
+    };
 }
 
 export namespace CheckboxGroupOption {

@@ -1,7 +1,15 @@
-import type { EmbedData, EmbedField } from 'discord.js';
+import type { APIEmbed, APIEmbedField } from 'discord-api-types/v10';
 import { JSX } from '../../../structures/JSX.js';
 
-export function EmbedFields(props: EmbedFields.Props): EmbedData {
+/**
+ * Fields information
+ *
+ * Length limit: 25 field objects
+ *
+ * @jsx
+ * @see {@link https://discord.com/developers/docs/resources/message#embed-object-embed-field-structure}
+ */
+export function EmbedFields(props: EmbedFields.Props): APIEmbed {
     return {
         fields: JSX
             .useSingleToArray(props.children)
@@ -11,6 +19,6 @@ export function EmbedFields(props: EmbedFields.Props): EmbedData {
 
 export namespace EmbedFields {
     export interface Props {
-        children?: JSX.SingleOrArray<EmbedField>;
+        children?: JSX.SingleOrArray<APIEmbedField>;
     };
 }

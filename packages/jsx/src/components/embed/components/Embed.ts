@@ -1,35 +1,50 @@
-import { EmbedBuilder, type APIEmbed, type ColorResolvable } from 'discord.js';
+import type { APIEmbed } from 'discord-api-types/v10';
 import { JSX } from '../../../structures/JSX.js';
+import type { ColorResolvable } from '../../../helpers/types.js';
+import { resolveColor } from '../../../helpers/utils.js';
 
-export function Embed(props: Embed.Props): EmbedBuilder {
-    const builder = new EmbedBuilder();
+/**
+ * Length limit: 6000 characters
+ *
+ * @jsx
+ * @see {@link https://discord.com/developers/docs/resources/message#embed-object-embed-structure}
+ */
+export function Embed(props: Embed.Props): APIEmbed {
+    const data: APIEmbed = {};
 
-    if (props.color !== undefined) builder.setColor(props.color);
-    if (props.url !== undefined) builder.setURL(props.url);
-    if (props.title !== undefined) builder.setTitle(props.title);
-    if (props.timestamp !== undefined) builder.setTimestamp(
-        props.timestamp instanceof Date || props.timestamp === null
-            ? props.timestamp
-            : new Date(props.timestamp)
-    );
-
-    for (const child of JSX.useSingleToArray(props.children)) {
-        if (child?.author !== undefined) builder.setAuthor(child.author);
-        if (child?.description !== undefined) builder.setDescription(child.description);
-        if (child?.fields !== undefined) builder.addFields(...child.fields);
-        if (child?.footer !== undefined) builder.setFooter(child.footer);
-        if (child?.image !== undefined) builder.setImage(child.image.url);
-        if (child?.thumbnail !== undefined) builder.setThumbnail(child.thumbnail.url);
-        if (child?.title !== undefined) builder.setTitle(child.title);
+    if (props.url !== undefined) {
+        data.url = props.url;
     }
 
-    return builder;
+    if (props.color !== undefined) {
+        data.color = resolveColor(props.color);
+    }
+
+    if (props.timestamp !== undefined) {
+        data.timestamp = props.timestamp ? new Date(props.timestamp).toISOString() : undefined;
+    }
+
+    if (props.children !== undefined) {
+        const children = JSX.useSingleToArray(props.children);
+
+        for (const child of children) {
+            Object.assign(data, child);
+        }
+    }
+
+    return data;
 }
 
 export namespace Embed {
-    export interface Props extends Pick<APIEmbed, 'url'|'title'> {
-        children?: JSX.SingleOrArray<APIEmbed>;
+    export interface Props extends Pick<APIEmbed, 'url'> {
+        children?: JSX.SingleOrArray<Partial<APIEmbed>>;
+        /**
+         * Color code of the embed
+         */
         color?: ColorResolvable;
+        /**
+         * Timestamp of embed content
+         */
         timestamp?: Date|number|string|null;
     }
 }

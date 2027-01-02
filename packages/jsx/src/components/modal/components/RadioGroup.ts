@@ -1,20 +1,35 @@
-import { isJSONEncodable, RadioGroupBuilder, type APIRadioGroupOption, type JSONEncodable, type RadioGroupComponentData } from 'discord.js';
+import { ComponentType, type APIBaseComponent, type APIRadioGroupComponent, type APIRadioGroupOption } from 'discord-api-types/v10';
 import { JSX } from '../../../jsx-runtime.js';
 
-export function RadioGroup(props: RadioGroup.Props): RadioGroupBuilder {
-    const builder = new RadioGroupBuilder(props);
-    const children = JSX.useSingleToArray(props.children).filter(c => c !== undefined) as (JSONEncodable<APIRadioGroupOption>|APIRadioGroupOption)[];
-
-    builder.addOptions(children.map(c => isJSONEncodable(c) ? c.toJSON() : c));
-
-    if (props.id !== undefined) builder.setId(props.id);
-    if (props.customId !== undefined) builder.setCustomId(props.customId);
-
-    return builder;
+/**
+ * @jsx
+ * @see {@link https://discord.com/developers/docs/components/reference#radio-group}
+ */
+export function RadioGroup(props: RadioGroup.Props): APIRadioGroupComponent {
+    return {
+        type: ComponentType.RadioGroup,
+        custom_id: props.customId,
+        options: JSX.useSingleToArray(props.children),
+        required: props.required ?? true,
+        id: props.id
+    };
 }
 
 export namespace RadioGroup {
-    export interface Props extends Omit<RadioGroupComponentData, 'options'|'type'> {
-        children?: JSX.SingleOrArray<JSONEncodable<APIRadioGroupOption>|APIRadioGroupOption>;
+    export interface Props extends Omit<APIBaseComponent<ComponentType>, 'type'> {
+        /**
+         * Id for the radio group; max 100 characters
+         */
+        customId: string;
+        /**
+         * 2-10 radio group options within the radio group component
+         */
+        children: JSX.SingleOrArray<APIRadioGroupOption>;
+        /**
+         * Whether the radio group requires selection before submitting the modal
+         *
+         * @defaultValue `true`
+         */
+        required?: boolean;
     }
 }

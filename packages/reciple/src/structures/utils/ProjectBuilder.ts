@@ -33,7 +33,7 @@ export class ProjectBuilder {
         return moduleImports;
     }
 
-    public createEntry(): string {
+    public createEntry(options?: ProjectBuilder.EntryOptions): string {
         const content: string[] = [];
 
         content.push(`#!/usr/bin/env node`);
@@ -43,13 +43,13 @@ export class ProjectBuilder {
         content.push(`const runner = new Runner();`);
         content.push(`await runner.load({ config });`);
         content.push(`runner.client?.modules.add(await getModules());`)
-        content.push(`await runner.start();`);
+        content.push(`await runner.start({ registerCommands: ${!!options?.registerCommands} });`);
 
         return content.join('\n');
     }
 
-    public async build(): Promise<void> {
-        const content: string = this.createEntry();
+    public async build(entryOptions?: ProjectBuilder.EntryOptions): Promise<void> {
+        const content: string = this.createEntry(entryOptions);
 
         await writeFile(this.entry, content);
 
@@ -100,5 +100,9 @@ export namespace ProjectBuilder {
         modules: string[];
         config: string;
         output: Omit<InlineConfig, 'entry'>;
+    }
+
+    export interface EntryOptions {
+        registerCommands?: boolean;
     }
 }

@@ -24,6 +24,7 @@
   ],
   "scripts": {
     "build": "tsdown --config-loader unrun",
+    "docs": "typedoc",
     "check": "tsc --noEmit",
     "prepack": "bun run build"
   },
@@ -33,10 +34,11 @@
     "directory": "packages/reciple"
   },
   "dependencies": {
-    "@clack/prompts": "^1.9.0",
+    "@clack/prompts": "^1.9.1",
     "@prtty/print": "catalog:",
     "@reciple/utils": "workspace:^",
-    "chokidar": "^6.0.0",
+    "@sapphire/snowflake": "catalog:",
+    "chokidar": "^6.0.1",
     "citty": "^0.2.2",
     "dotenv": "^18.0.10",
     "github-slugger": "^2.0.0",
@@ -44,14 +46,16 @@
     "jiti": "^2.7.0",
     "knitwork": "^1.3.0",
     "nypm": "^0.6.12",
-    "semver": "^7.8.6",
+    "semver": "catalog:",
     "tinyglobby": "^0.2.17",
     "tsdown": "catalog:"
   },
   "devDependencies": {
     "@types/ignore-by-default": "^0.0.0",
-    "@types/semver": "^7.8.0",
-    "debounce": "^4.0.0"
+    "@types/node": "catalog:",
+    "@types/semver": "catalog:",
+    "debounce": "^4.0.0",
+    "typescript": "catalog:"
   },
   "peerDependencies": {
     "@reciple/core": "workspace:^",

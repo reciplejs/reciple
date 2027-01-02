@@ -1,29 +1,17 @@
-import { CommandPrecondition, type AnyCommandExecuteData, type CommandType } from '@reciple/core';
-import { BaseModule } from './BaseModule.js';
-import { hasMixin, mix } from 'ts-mixer';
+import { Precondition } from '@reciple/core';
+import { Module } from './Module.js';
+import { mix } from 'ts-mixer';
 import { ModuleType } from '../../helpers/constants.js';
 
-export interface PreconditionModule<D = any> extends Omit<BaseModule, 'moduleType'>, CommandPrecondition<D> {}
-
-@mix(CommandPrecondition, BaseModule)
-export abstract class PreconditionModule<D = any> implements PreconditionModule<D> {
-    public moduleType: ModuleType.Precondition = ModuleType.Precondition;
-
-    public abstract execute<T extends CommandType>(data: AnyCommandExecuteData<T>): Promise<CommandPrecondition.ResultDataResolvable<T, D>>;
-
-    public static from<D>(data: PreconditionModule.Resolvable<D>): PreconditionModule<D> {
-        if (hasMixin(data, PreconditionModule)) return data;
-
-        const ModuleInstance = class extends PreconditionModule { execute = data.execute; };
-        Object.assign(ModuleInstance.prototype, data);
-        return new ModuleInstance();
-    }
+export interface PreconditionModule extends Precondition, Omit<Module, 'module'|'onEnable'|'onReady'|'onDisable'> {
+    onEnable?(data: Module.EventData<boolean>): Promise<void>;
+    onReady?(data: Module.EventData<true>): Promise<void>;
+    onDisable?(data: Module.EventData<boolean>): Promise<void>;
 }
 
-export namespace PreconditionModule {
-    export type Resolvable<D = any> = PreconditionModule<D>|PreconditionModule.Data<D>;
+@mix(Precondition, Module)
+export abstract class PreconditionModule {
+    public readonly module: ModuleType.Precondition = ModuleType.Precondition;
 
-    export interface Data<D = any> extends Omit<BaseModule.Data, 'moduleType'>, Omit<CommandPrecondition.Data<D>, 'id'> {
-        moduleType: ModuleType.Precondition;
-    }
+    public abstract readonly id: string;
 }

@@ -2,25 +2,13 @@ import { createJiti, type Jiti, type JitiOptions, type JitiResolveOptions } from
 import { RuntimeEnvironment } from '../utils/RuntimeEnvironment.js';
 import path from 'node:path';
 import EventEmitter from 'node:events';
-import { CommandType, type RecipleError } from '@reciple/core';
-import type { AnyModule, AnyModuleData } from '../../helpers/types.js';
+import { type RecipleError } from '@reciple/core';
+import type { AnyModule } from '../../helpers/types.js';
 import { glob, isDynamicPattern } from 'tinyglobby';
 import { stat } from 'node:fs/promises';
 import { ModuleLoaderError } from '../errors/ModuleLoaderError.js';
 import { colors } from '@prtty/prtty';
-import { BaseModule } from '../modules/BaseModule.js';
-import { ModuleType } from '../../helpers/constants.js';
-import { MessageCommandModule } from '../modules/commands/MessageCommandModule.js';
-import { SlashCommandModule } from '../modules/commands/SlashCommandModule.js';
-import { ContextMenuCommandModule } from '../modules/commands/ContextMenuCommandModule.js';
-import { CommandModuleValidator } from '../validation/CommandModuleValidator.js';
-import { EventModuleValidator } from '../validation/EventModuleValidator.js';
-import { EventModule } from '../modules/events/EventModule.js';
-import { PreconditionModuleValidator } from '../validation/PreconditionModule.js';
-import { PreconditionModule } from '../modules/PreconditionModule.js';
-import { PostconditionModuleValidator } from '../validation/PostconditionModule.js';
-import { PostconditionModule } from '../modules/PostconditionModule.js';
-import { BaseModuleValidator } from '../validation/BaseModuleValidator.js';
+import { Module } from '../modules/Module.js';
 
 export class ModuleLoader extends EventEmitter<ModuleLoader.Events> {
     public readonly rootDir: string;
@@ -52,7 +40,7 @@ export class ModuleLoader extends EventEmitter<ModuleLoader.Events> {
                     { default: true }
                 );
 
-                Object.assign(resolved, { [BaseModule.filepathSymbol]: filepath });
+                Object.assign(resolved, { [Module.filepathSymbol]: filepath });
                 modules.push(resolved);
 
                 this.emit('resolved', resolved);
@@ -121,7 +109,7 @@ export class ModuleLoader extends EventEmitter<ModuleLoader.Events> {
             throw new ModuleLoaderError(`Module not found: ${colors.yellow(options.file)}`);
         }
 
-        const data = await ModuleLoader.import<AnyModule|AnyModuleData|undefined>({
+        const data = await ModuleLoader.import<AnyModule|undefined>({
             ...options,
             jiti: {
                 jsx: {
@@ -132,41 +120,11 @@ export class ModuleLoader extends EventEmitter<ModuleLoader.Events> {
             }
         });
 
-        if (BaseModule.isModule(data)) {
-            return data;
+        if (!Module.isModule(data)) {
+            throw new ModuleLoaderError(`Module at ${colors.yellow(options.file)} is not a valid module.`);
         }
 
-        if (data && 'moduleType' in data) {
-            switch (data?.moduleType) {
-                case ModuleType.Command:
-                    CommandModuleValidator.isValid(data);
-                    switch (data.type) {
-                        case CommandType.Message:
-                            return MessageCommandModule.from(data);
-                        case CommandType.Slash:
-                            return SlashCommandModule.from(data);
-                        case CommandType.ContextMenu:
-                            return ContextMenuCommandModule.from(data);
-                        default:
-                            throw new ModuleLoaderError(`Unknown command type from module: ${colors.yellow(options.file)}`);
-                    }
-                case ModuleType.Event:
-                    EventModuleValidator.isValid(data);
-                    return EventModule.from(data);
-                case ModuleType.Precondition:
-                    PreconditionModuleValidator.isValid(data);
-                    return PreconditionModule.from(data);
-                case ModuleType.Postcondition:
-                    PostconditionModuleValidator.isValid(data);
-                    return PostconditionModule.from(data);
-                default:
-                    BaseModuleValidator.isValid(data);
-                    return BaseModule.from(data);
-            }
-        }
-
-        BaseModuleValidator.isValid(data);
-        return BaseModule.from(data);
+        return data;
     }
 
     private _emitOrThrow<K extends keyof Pick<ModuleLoader.Events, 'scanError'|'resolveError'>>(event: K, error: Error): boolean {
@@ -187,7 +145,7 @@ export class ModuleLoader extends EventEmitter<ModuleLoader.Events> {
     }
 
     public static setModuleFilepath<T extends AnyModule>(module: T, filepath: string): T {
-        Object.assign(module, { [BaseModule.filepathSymbol]: filepath });
+        Object.assign(module, { [Module.filepathSymbol]: filepath });
         return module;
     }
 }

@@ -1,52 +1,27 @@
-import { ButtonBuilder, ComponentType, SectionBuilder, TextDisplayBuilder, ThumbnailBuilder, type APIButtonComponent, type APITextDisplayComponent, type APIThumbnailComponent, type SectionComponentData } from 'discord.js';
+import { ComponentType, type APIBaseComponent, type APISectionAccessoryComponent, type APISectionComponent, type APITextDisplayComponent } from 'discord-api-types/v10';
 import { JSX } from '../../../structures/JSX.js';
 
-export function Section(props: Section.Props): SectionBuilder {
-    const builder = new SectionBuilder();
+/**
+ * A Section is a top-level layout component that allows you to join text contextually with an accessory.
+ *
+ * Sections are only available in messages.
+ *
+ * @jsx
+ * @see {@link https://discord.com/developers/docs/components/reference#section}
+ */
+export function Section(props: Section.Props): APISectionComponent {
+    const children = JSX.useSingleToArray(props.children);
 
-    if (props.id !== undefined) builder.setId(props.id);
-
-    const children = JSX.useSingleToArray(props.children)
-        .filter(d => !!d)
-        .flat();
-
-    for (const child of children) {
-        if ('type' in child) switch (child.type) {
-            case ComponentType.TextDisplay:
-                builder.addTextDisplayComponents(new TextDisplayBuilder(child));
-                break;
-            case ComponentType.Button:
-                builder.setButtonAccessory(child);
-                break;
-            case ComponentType.Thumbnail:
-                builder.setThumbnailAccessory(child);
-                break;
-        }
-
-        if (child instanceof TextDisplayBuilder) builder.addTextDisplayComponents(child);
-        if (child instanceof ButtonBuilder) builder.setButtonAccessory(child);
-        if (child instanceof ThumbnailBuilder) builder.setThumbnailAccessory(child);
-    }
-
-    return builder;
+    return {
+        type: ComponentType.Section,
+        components: children.filter(c => c.type === ComponentType.TextDisplay),
+        accessory: children.find(c => c.type !== ComponentType.TextDisplay)!,
+        id: props.id
+    };
 }
 
 export namespace Section {
-    export interface Props extends Omit<SectionComponentData, 'type'|'components'|'accessory'> {
-        children?: JSX.SingleOrArray<JSX.SingleOrArray<ComponentBuilder|APIComponent>|AccessoryBuilder|APIAccessory>;
+    export interface Props extends Omit<APIBaseComponent<ComponentType>, 'type'>  {
+        children: JSX.SingleOrArray<APITextDisplayComponent|APISectionAccessoryComponent>;
     }
-
-    export type AccessoryBuilder =
-        | ButtonBuilder
-        | ThumbnailBuilder;
-
-    export type APIAccessory =
-        | APIButtonComponent
-        | APIThumbnailComponent;
-
-    export type ComponentBuilder =
-        | TextDisplayBuilder;
-
-    export type APIComponent =
-        | APITextDisplayComponent;
 }

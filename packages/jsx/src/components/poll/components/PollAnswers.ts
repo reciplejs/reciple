@@ -1,7 +1,8 @@
-import type { PollAnswerData, PollData } from 'discord.js';
 import { JSX } from '../../../structures/JSX.js';
+import type { Poll } from './Poll.js';
+import type { PollAnswer } from './PollAnswer.js';
 
-export function PollAnswers(props: PollAnswers.Props): Partial<PollData> {
+export function PollAnswers(props: PollAnswers.Props): Partial<Poll.Data> {
     return {
         answers: JSX
             .useSingleToArray(props.children)
@@ -11,6 +12,6 @@ export function PollAnswers(props: PollAnswers.Props): Partial<PollData> {
 
 export namespace PollAnswers {
     export interface Props {
-        children?: JSX.SingleOrArray<PollAnswerData>;
+        children?: JSX.SingleOrArray<PollAnswer.Data>;
     }
 }

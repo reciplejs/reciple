@@ -1,7 +1,15 @@
-import type { EmbedData } from 'discord.js';
+import type { APIEmbed } from 'discord-api-types/v10';
 import { JSX } from '../../../structures/JSX.js';
 
-export function EmbedDescription(props: EmbedDescription.Props): EmbedData {
+
+/**
+ * Description of embed
+ *
+ * Length limit: 4096 characters
+ *
+ * @jsx
+ */
+export function EmbedDescription(props: EmbedDescription.Props): APIEmbed {
     return {
         description: JSX.useStringify(props.children)
     };
@@ -9,6 +17,6 @@ export function EmbedDescription(props: EmbedDescription.Props): EmbedData {
 
 export namespace EmbedDescription {
     export interface Props {
-        children?: JSX.SingleOrArray<any>;
+        children?: JSX.SingleOrArray<unknown>;
     };
 }

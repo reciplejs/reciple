@@ -1,7 +1,6 @@
 export * from './components/Checkbox.js';
 export * from './components/CheckboxGroup.js';
 export * from './components/CheckboxGroupOption.js';
-export * from './components/RadioGroupOption.js';
 export * from './components/FileUpload.js';
 export * from './components/Label.js';
 export * from './components/Modal.js';

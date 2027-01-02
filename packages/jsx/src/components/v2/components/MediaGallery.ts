@@ -1,18 +1,27 @@
-import { MediaGalleryBuilder, type APIMediaGalleryItem, type MediaGalleryComponentData, type MediaGalleryItemBuilder } from 'discord.js';
+import { ComponentType, type APIBaseComponent, type APIMediaGalleryComponent, type APIMediaGalleryItem } from 'discord-api-types/v10';
 import { JSX } from '../../../structures/JSX.js';
 
-export function MediaGallery(props: MediaGallery.Props): MediaGalleryBuilder {
-    const builder = new MediaGalleryBuilder();
-
-    if (props.id !== undefined) builder.setId(props.id);
-
-    builder.addItems(JSX.useSingleToArray(props.children).filter(d => !!d));
-
-    return builder;
+/**
+ * A Media Gallery is a top-level content component that allows you to display 1-10 media attachments in an organized gallery format. Each item can have optional descriptions and can be marked as spoilers.
+ *
+ * Media Galleries are only available in messages.
+ *
+ * @jsx
+ * @see {@link https://discord.com/developers/docs/components/reference#media-gallery}
+ */
+export function MediaGallery(props: MediaGallery.Props): APIMediaGalleryComponent {
+    return {
+        type: ComponentType.MediaGallery,
+        items: JSX.useSingleToArray(props.children),
+        id: props.id,
+    };
 }
 
 export namespace MediaGallery {
-    export interface Props extends Omit<MediaGalleryComponentData, 'type'|'children'> {
-        children?: JSX.SingleOrArray<APIMediaGalleryItem|MediaGalleryItemBuilder>;
+    export interface Props extends Omit<APIBaseComponent<ComponentType>, 'type'> {
+        /**
+         * 1 to 10 media gallery items
+         */
+        children: JSX.SingleOrArray<APIMediaGalleryItem>;
     }
 }

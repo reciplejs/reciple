@@ -25,6 +25,13 @@ export default defineCommand({
             alias: 't',
             required: false,
             description: 'The Discord bot token'
+        },
+        registerCommands: {
+            type: 'boolean',
+            alias: 'r',
+            default: true,
+            description: 'Whether to register commands on startup',
+            negativeDescription: 'Do not register commands on startup'
         }
     },
     setup: async ctx => {
@@ -69,7 +76,9 @@ export default defineCommand({
 
             runner.client?.modules.add(modules);
 
-            await runner.start();
+            await runner.start({
+                registerCommands: ctx.args.registerCommands
+            });
         };
 
         const onStart = debounce(start, 1000, {

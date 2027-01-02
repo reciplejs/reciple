@@ -39,6 +39,12 @@ export default defineCommand({
             type: 'boolean',
             default: false,
             description: 'Watch for changes and rebuild automatically'
+        },
+        register: {
+            type: 'boolean',
+            default: false,
+            description: 'Register commands when starting the bot using the build output',
+            negativeDescription: 'Do not register commands when starting the bot using the build output'
         }
     },
     setup: async ctx => {
@@ -57,17 +63,18 @@ export default defineCommand({
             building = true;
 
             let config = await ConfigLoader.find().then(c => c?.load({ jiti: { moduleCache: false } }));
-            let modules = new ModuleLoader({
-                ...config?.data.config?.modules,
-                jiti: {
-                    ...config?.data.config?.modules?.jiti,
-                    moduleCache: false
-                }
-            });
 
             if (!config?.filepath) {
                 throw new ConfigLoaderError('Config not found.');
             }
+
+            let modules = new ModuleLoader({
+                ...config.data.config?.modules,
+                jiti: {
+                    ...config.data.config?.modules?.jiti,
+                    moduleCache: false
+                }
+            });
 
             const builder = new ProjectBuilder({
                 entry,
@@ -78,7 +85,7 @@ export default defineCommand({
                 }
             });
 
-            await builder.build();
+            await builder.build({ registerCommands: ctx.args.register });
         };
 
         const onBuild = debounce(
@@ -86,7 +93,7 @@ export default defineCommand({
                 console.clear();
 
                 return build()
-                    .then(() => console.log(colors.green('Build completed successfully. Watching for changes...')))
+                    .then(() => console.log(colors.green(`Build completed successfully. ${ctx.args.watch ? 'Watching for changes...' : ''}`)))
                     .catch(err => {
                         console.error(err);
                         console.error(colors.red('Error occurred while building. Watching for changes...'));
