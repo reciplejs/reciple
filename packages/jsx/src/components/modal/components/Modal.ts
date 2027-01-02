@@ -1,38 +1,33 @@
-import { ComponentType, isJSONEncodable, ModalBuilder, type APIModalInteractionResponseCallbackComponent, type JSONEncodable, type ModalComponentData } from 'discord.js';
-import { JSX } from '../../../structures/JSX.js';
+import type { APIModalInteractionResponseCallbackComponent, APIModalInteractionResponseCallbackData } from 'discord-api-types/v10';
+import { JSX } from '../../../jsx-runtime.js';
 
-export function Modal(props: Modal.Props): ModalBuilder {
-    const builder = new ModalBuilder();
-
-    if (props.customId !== undefined) builder.setCustomId(props.customId);
-    if (props.title !== undefined) builder.setTitle(props.title);
-
-    const children = JSX.useSingleToArray(props.children)
-        .map(c => isJSONEncodable(c) ? c.toJSON() : c)
-        .filter(d => !!d);
-
-    for (const component of children) {
-        switch (component.type) {
-            case ComponentType.ActionRow:
-                builder.addComponents(component);
-                break;
-            case ComponentType.TextDisplay:
-                builder.addTextDisplayComponents(component);
-                break;
-            case ComponentType.Label:
-                builder.addLabelComponents(component);
-                break;
-        }
-    }
-
-    return builder;
+/**
+ * @jsx
+ * @see {@link https://discord.com/developers/docs/interactions/receiving-and-responding#interaction-response-object-modal}
+ */
+export function Modal(props: Modal.Props): APIModalInteractionResponseCallbackData {
+    return {
+        custom_id: props.customId,
+        title: props.title,
+        components: JSX.useSingleToArray(props.children)
+    };
 }
 
 export namespace Modal {
-    export interface Props extends Omit<ModalComponentData, 'type'|'components'> {
-        children?: JSX.SingleOrArray<
-            |APIModalInteractionResponseCallbackComponent
-            |JSONEncodable<APIModalInteractionResponseCallbackComponent>
-        >;
+    export interface Props {
+        /**
+         * A developer-defined identifier for the component, max 100 characters
+         */
+        customId: string;
+        /**
+         * The title of the popup modal, max 45 characters
+         */
+        title: string;
+        /**
+         * Between 1 and 5 (inclusive) components that make up the modal
+         *
+         * @remarks Using action rows inside modals is deprecated.
+         */
+        children: JSX.SingleOrArray<APIModalInteractionResponseCallbackComponent>;
     }
 }

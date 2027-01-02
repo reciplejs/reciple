@@ -1,22 +1,49 @@
-import { CheckboxGroupBuilder, isJSONEncodable, type APICheckboxGroupOption, type CheckboxGroupComponentData, type JSONEncodable } from 'discord.js';
+import { ComponentType, type APIBaseComponent, type APICheckboxGroupComponent, type APICheckboxGroupOption } from 'discord-api-types/v10';
 import { JSX } from '../../../jsx-runtime.js';
 
-export function CheckboxGroup(props: CheckboxGroup.Props): CheckboxGroupBuilder {
-    const builder = new CheckboxGroupBuilder(props);
-    const children = JSX.useSingleToArray(props.children).filter(c => c !== undefined) as (JSONEncodable<APICheckboxGroupOption>|APICheckboxGroupOption)[];
-
-    builder.addOptions(children.map(c => isJSONEncodable(c) ? c.toJSON() : c));
-
-    if (props.id !== undefined) builder.setId(props.id);
-    if (props.customId !== undefined) builder.setCustomId(props.customId);
-    if (props.minValues !== undefined) builder.setMinValues(props.minValues);
-    if (props.maxValues !== undefined) builder.setMaxValues(props.maxValues);
-
-    return builder;
+/**
+ * @jsx
+ * @see {@link https://discord.com/developers/docs/components/reference#checkbox-group}
+ */
+export function CheckboxGroup(props: CheckboxGroup.Props): APICheckboxGroupComponent {
+    return {
+        type: ComponentType.CheckboxGroup,
+        custom_id: props.customId,
+        options: JSX.useSingleToArray(props.children),
+        min_values: props.minValues,
+        max_values: props.maxValues,
+        required: props.required ?? true,
+        id: props.id
+    };
 }
 
 export namespace CheckboxGroup {
-    export interface Props extends Omit<CheckboxGroupComponentData, 'options'|'type'> {
-        children?: JSX.SingleOrArray<JSONEncodable<APICheckboxGroupOption>|APICheckboxGroupOption>;
+    export interface Props extends Omit<APIBaseComponent<ComponentType>, 'type'> {
+        /**
+         * Checkbox group option within the component; max 10
+         */
+        children: JSX.SingleOrArray<APICheckboxGroupOption>;
+        /**
+         * Id for the checkbox group; max 100 characters
+         */
+        customId: string;
+        /**
+         * Minimum number of checkbox that can be selected; min 0, max 10
+         *
+         * @defaultValue `1`
+         */
+        minValues?: number;
+        /**
+         * Maximum number of checkbox that can be selected; min 1, max 10
+         *
+         * @defaultValue {@link APICheckboxGroupComponent.options} length
+         */
+        maxValues?: number;
+        /**
+         * Whether selecting within the group is required before submitting the modal
+         *
+         * @defaultValue `true`
+         */
+        required?: boolean;
     }
 }
