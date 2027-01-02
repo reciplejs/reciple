@@ -7,6 +7,6 @@ export function SubText({ children }: SubText.Props): string {
 
 export namespace SubText {
     export interface Props {
-        children?: JSX.SingleOrArray<any>;
+        children?: JSX.SingleOrArray<unknown>;
     }
 }

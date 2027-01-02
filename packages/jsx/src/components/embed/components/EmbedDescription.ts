@@ -17,6 +17,6 @@ export function EmbedDescription(props: EmbedDescription.Props): APIEmbed {
 
 export namespace EmbedDescription {
     export interface Props {
-        children?: JSX.SingleOrArray<any>;
+        children?: JSX.SingleOrArray<unknown>;
     };
 }

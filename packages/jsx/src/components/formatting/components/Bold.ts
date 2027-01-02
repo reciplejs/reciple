@@ -7,6 +7,6 @@ export function Bold({ children }: Bold.Props): string {
 
 export namespace Bold {
     export interface Props {
-        children?: JSX.SingleOrArray<any>;
+        children?: JSX.SingleOrArray<unknown>;
     }
 }

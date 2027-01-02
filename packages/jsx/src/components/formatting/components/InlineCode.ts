@@ -7,6 +7,6 @@ export function InlineCode({ children }: InlineCode.Props): string {
 
 export namespace InlineCode {
     export interface Props {
-        children?: JSX.SingleOrArray<any>
+        children?: JSX.SingleOrArray<unknown>
     }
 }

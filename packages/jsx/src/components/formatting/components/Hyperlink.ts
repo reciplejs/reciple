@@ -9,7 +9,7 @@ export function Hyperlink({ children, title, url }: Hyperlink.Props): string {
 
 export namespace Hyperlink {
     export interface Props {
-        children?: JSX.SingleOrArray<any>;
+        children?: JSX.SingleOrArray<unknown>;
         title?: string;
         url: string|URL;
     }

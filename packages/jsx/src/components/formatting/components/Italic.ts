@@ -7,6 +7,6 @@ export function Italic({ children }: Italic.Props): string {
 
 export namespace Italic {
     export interface Props {
-        children?: JSX.SingleOrArray<any>;
+        children?: JSX.SingleOrArray<unknown>;
     }
 }

@@ -7,6 +7,6 @@ export function BlockQuote({ children }: BlockQuote.Props): string {
 
 export namespace BlockQuote {
     export interface Props {
-        children?: JSX.SingleOrArray<any>;
+        children?: JSX.SingleOrArray<unknown>;
     }
 }

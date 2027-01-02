@@ -16,6 +16,6 @@ export function EmbedTitle(props: EmbedTitle.Props): EmbedData {
 
 export namespace EmbedTitle {
     export interface Props {
-        children?: JSX.SingleOrArray<any>;
+        children?: JSX.SingleOrArray<unknown>;
     };
 }

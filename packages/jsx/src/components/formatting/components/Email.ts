@@ -7,6 +7,6 @@ export function Email({ children }: Email.Props): string {
 
 export namespace Email {
     export interface Props {
-        children?: JSX.SingleOrArray<any>;
+        children?: JSX.SingleOrArray<unknown>;
     }
 }

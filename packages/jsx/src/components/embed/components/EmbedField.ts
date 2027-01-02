@@ -20,6 +20,6 @@ export namespace EmbedField {
          *
          * Length limit: 1024 characters
          */
-        children?: JSX.SingleOrArray<any>;
+        children?: JSX.SingleOrArray<unknown>;
     }
 }

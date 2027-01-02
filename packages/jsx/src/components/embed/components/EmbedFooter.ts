@@ -23,7 +23,7 @@ export namespace EmbedFooter {
          *
          * Length limit: 2048 characters
          */
-        children?: JSX.SingleOrArray<any>;
+        children?: JSX.SingleOrArray<unknown>;
         /**
          * URL of footer icon (only supports http(s) and attachments)
          */

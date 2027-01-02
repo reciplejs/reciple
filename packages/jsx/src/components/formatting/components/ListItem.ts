@@ -6,6 +6,6 @@ export function ListItem({ children }: ListItem.Props): string {
 
 export namespace ListItem {
     export interface Props {
-        children?: JSX.SingleOrArray<any>;
+        children?: JSX.SingleOrArray<unknown>;
     }
 }

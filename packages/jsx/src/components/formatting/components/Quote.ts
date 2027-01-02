@@ -7,6 +7,6 @@ export function Quote({ children }: Quote.Props): string {
 
 export namespace Quote {
     export interface Props {
-        children?: JSX.SingleOrArray<any>;
+        children?: JSX.SingleOrArray<unknown>;
     }
 }

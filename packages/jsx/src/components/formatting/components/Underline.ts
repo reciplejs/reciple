@@ -7,6 +7,6 @@ export function Underline({ children }: Underline.Props): string {
 
 export namespace Underline {
     export interface Props {
-        children?: JSX.SingleOrArray<any>;
+        children?: JSX.SingleOrArray<unknown>;
     }
 }

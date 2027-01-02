@@ -7,7 +7,7 @@ export function Heading({ children, level }: Heading.Props): string {
 
 export namespace Heading {
     export interface Props {
-        children?: JSX.SingleOrArray<any>;
+        children?: JSX.SingleOrArray<unknown>;
         level?: HeadingLevel;
     }
 }

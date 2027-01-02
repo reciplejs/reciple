@@ -7,6 +7,6 @@ export function Spoiler({ children }: Spoiler.Props): string {
 
 export namespace Spoiler {
     export interface Props {
-        children?: JSX.SingleOrArray<any>;
+        children?: JSX.SingleOrArray<unknown>;
     }
 }

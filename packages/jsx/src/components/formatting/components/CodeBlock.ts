@@ -9,7 +9,7 @@ export function CodeBlock({ children, lang }: CodeBlock.Props): string {
 
 export namespace CodeBlock {
     export interface Props {
-        children?: JSX.SingleOrArray<any>;
+        children?: JSX.SingleOrArray<unknown>;
         lang?: string;
     }
 }

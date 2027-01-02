@@ -12,7 +12,7 @@ export function PollQuestionMedia(props: PollQuestionMedia.Props): Partial<Poll.
 
 export namespace PollQuestionMedia {
     export interface Props extends Partial<IPollQuestionMedia> {
-        children?: JSX.SingleOrArray<any>;
+        children?: JSX.SingleOrArray<unknown>;
     }
 
     export interface Data {

@@ -7,6 +7,6 @@ export function Strike({ children }: Strike.Props): string {
 
 export namespace Strike {
     export interface Props {
-        children?: JSX.SingleOrArray<any>;
+        children?: JSX.SingleOrArray<unknown>;
     }
 }
