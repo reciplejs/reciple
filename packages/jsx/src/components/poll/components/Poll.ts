@@ -25,8 +25,8 @@ export namespace Poll {
     export interface Data {
         question: PollQuestionMedia.Data;
         answers: readonly PollAnswer.Data[];
-        duration: number;
-        allowMultiselect: boolean;
+        duration?: number;
+        allowMultiselect?: boolean;
         layoutType?: PollLayoutType;
     }
 }
