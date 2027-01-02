@@ -85,6 +85,15 @@ export class Client<Ready extends boolean = boolean> extends DiscordClient<Ready
                 });
             });
     }
+
+    public toJSON(): unknown {
+        return {
+            commands: this._commands?.cache.toJSON(),
+            preconditions: this._preconditions?.cache.toJSON(),
+            config: this.config,
+            options: this.options
+        };
+    }
 }
 
 export namespace Client {
