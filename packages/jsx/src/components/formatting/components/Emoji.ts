@@ -1,5 +1,8 @@
 import { formatEmoji } from 'discord.js';
 
+/**
+ * @jsx
+ */
 export function Emoji({ id, name, animated }: Emoji.Props): string {
     return formatEmoji({
         id,

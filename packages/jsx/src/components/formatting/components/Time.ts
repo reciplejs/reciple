@@ -1,5 +1,8 @@
 import { time, type TimestampStylesString } from 'discord.js';
 
+/**
+ * @jsx
+ */
 export function Time({ date, seconds, style }: Time.Props): string {
     if (date) return time(date, style as 'R');
     if (seconds) return time(seconds, style as 'R');

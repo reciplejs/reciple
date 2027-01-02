@@ -1,5 +1,8 @@
 import { channelMention, linkedRoleMention, roleMention, userMention } from 'discord.js';
 
+/**
+ * @jsx
+ */
 export function Mention({ id, type }: Mention.Props): string {
     switch (type) {
         case 'user':

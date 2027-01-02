@@ -1,5 +1,8 @@
 import { orderedList, unorderedList, type RecursiveArray } from 'discord.js';
 
+/**
+ * @jsx
+ */
 export function List({ children, type, start }: List.Props): string {
     children ??= [];
     type ??= 'unordered';
