@@ -108,8 +108,8 @@
     "packages/jsx": {
       "name": "@reciple/jsx",
       "version": "10.1.1",
-      "peerDependencies": {
-        "discord.js": "catalog:",
+      "dependencies": {
+        "discord-api-types": "^0.38.65",
       },
     },
     "packages/modules": {

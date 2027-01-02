@@ -1,6 +1,12 @@
-import type { EmbedAssetData, EmbedData } from 'discord.js';
+import type { APIEmbed, APIEmbedImage } from 'discord-api-types/v10';
 
-export function EmbedThumbnail(props: EmbedThumbnail.Props): EmbedData {
+/**
+ * Thumbnail information
+ *
+ * @jsx
+ * @see {@link https://docs.discord.com/developers/resources/message#embed-object-embed-image-structure}
+ */
+export function EmbedThumbnail(props: EmbedThumbnail.Props): APIEmbed {
     return {
         thumbnail: {
             url: props.url
@@ -9,5 +15,5 @@ export function EmbedThumbnail(props: EmbedThumbnail.Props): EmbedData {
 }
 
 export namespace EmbedThumbnail {
-    export interface Props extends Pick<EmbedAssetData, 'url'> {}
+    export interface Props extends Pick<APIEmbedImage, 'url'> {}
 }

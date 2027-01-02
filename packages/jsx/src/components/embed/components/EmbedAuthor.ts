@@ -1,18 +1,35 @@
-import type { EmbedAuthorOptions, EmbedData } from 'discord.js';
+import type { APIEmbed } from 'discord-api-types/v10';
 import { JSX } from '../../../structures/JSX.js';
 
-export function EmbedAuthor(props: EmbedAuthor.Props): EmbedData {
+/**
+ * @jsx
+ * @see {@link https://discord.com/developers/docs/resources/message#embed-object-embed-author-structure}
+ */
+export function EmbedAuthor(props: EmbedAuthor.Props): APIEmbed {
     return {
         author: {
-            name: JSX.useStringify(props.children, props.name),
+            name: JSX.useStringify(props.children),
             url: props.url,
-            iconURL: props.iconURL
+            icon_url: props.iconURL
         }
-    }
+    };
 }
 
 export namespace EmbedAuthor {
-    export interface Props extends EmbedAuthorOptions {
-        children?: JSX.SingleOrArray<any>;
+    export interface Props {
+        /**
+         * Name of author
+         *
+         * Length limit: 256 characters
+         */
+        children?: JSX.SingleOrArray<unknown>;
+        /**
+         * URL of author
+         */
+        url?: string;
+        /**
+         * URL of author icon (only supports http(s) and attachments)
+         */
+        iconURL?: string;
     }
 }
