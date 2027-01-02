@@ -139,11 +139,11 @@ export class RecipleRegistryCache extends Module implements RecipleRegistryCache
     }
 
     private isEnabled(): boolean {
-        if (process.env[this.cacheEnabledEnv] !== 'false' && process.env[this.cacheEnabledEnv] !== '0') {
-            return RecipleRegistryCache.isRegisterEnabled(this.client.config ?? {});
+        if (process.env[this.cacheEnabledEnv] === 'false' && process.env[this.cacheEnabledEnv] === '0') {
+            return false;
         }
 
-        return false;
+        return RecipleRegistryCache.isRegisterEnabled(this.client.config ?? {});
     }
 }
 

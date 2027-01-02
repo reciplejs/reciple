@@ -51,6 +51,7 @@ export class Runner {
 
         Reflect.set(useClient, 'client', this.client);
         Reflect.set(useLogger, 'logger', this.logger);
+        Reflect.set(this.client, 'config', data.config);
     }
 
     public async start(options?: Runner.StartOptions): Promise<void> {
