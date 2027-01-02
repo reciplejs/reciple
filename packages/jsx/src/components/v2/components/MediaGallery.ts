@@ -19,6 +19,9 @@ export function MediaGallery(props: MediaGallery.Props): APIMediaGalleryComponen
 
 export namespace MediaGallery {
     export interface Props extends Omit<APIBaseComponent<ComponentType>, 'type'> {
+        /**
+         * 1 to 10 media gallery items
+         */
         children: JSX.SingleOrArray<APIMediaGalleryItem>;
     }
 }

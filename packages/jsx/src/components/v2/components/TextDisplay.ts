@@ -19,6 +19,9 @@ export function TextDisplay(props: TextDisplay.Props): APITextDisplayComponent {
 
 export namespace TextDisplay {
     export interface Props extends Omit<APITextDisplayComponent, 'type'|'content'> {
+        /**
+         * Text that will be displayed similar to a message (up to 4000 characters)
+         */
         children?: JSX.SingleOrArray<unknown>;
     }
 }
