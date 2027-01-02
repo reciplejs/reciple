@@ -18,7 +18,7 @@ export class V2 extends SlashCommandModule {
                     <Heading>This is an example</Heading>
                 </TextDisplay>
                 <Section>
-                    <Thumbnail url='https://avatars.githubusercontent.com/u/69035887?v=4'/>
+                    <Thumbnail media='https://avatars.githubusercontent.com/u/69035887?v=4'/>
                     <TextDisplay>
                         <Heading level={3}>Heading</Heading>
                         <LineBreak/>

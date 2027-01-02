@@ -37,7 +37,7 @@ export class ModalCommand extends SlashCommandModule {
                             Checkbox: {myCheckbox ? 'Checked' : 'Unchecked'}
                         </TextDisplay>
                         <Separator/>
-                        {myFiles.map((file) => <File url={`attachment://${file.name}`}/>)}
+                        {myFiles.map((file) => <File file={`attachment://${file.name}`}/>)}
                     </>,
                     files: myFiles.map((file) => new AttachmentBuilder(file.url, { name: file.name }))
                 };

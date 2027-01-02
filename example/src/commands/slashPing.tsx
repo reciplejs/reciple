@@ -28,7 +28,9 @@ export class SlashPingCommand extends SlashCommandModule {
         return {
             embeds: [
                 <Embed color="Blue" timestamp={null}>
-                    <EmbedAuthor name="🏓 Pong"/>
+                    <EmbedAuthor>
+                        🏓 Pong
+                    </EmbedAuthor>
                     <EmbedDescription>
                         {inlineCode(`${this.client.ws.ping}ms`)}
                     </EmbedDescription>
