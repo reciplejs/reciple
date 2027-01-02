@@ -1,18 +1,22 @@
-import { MediaGalleryItemBuilder, type MediaGalleryItemData } from 'discord.js';
+import type { APIMediaGalleryItem } from 'discord-api-types/v10';
 
-export function MediaGalleryItem(props: MediaGalleryItem.Props): MediaGalleryItemBuilder {
-    const builder = new MediaGalleryItemBuilder();
-
-    if (props.spoiler !== undefined) builder.setSpoiler(props.spoiler);
-    if (props.description !== undefined) builder.setDescription(props.description);
-
-    builder.setURL(props.url);
-
-    return builder;
+/**
+ * @jsx
+ * @see {@link https://discord.com/developers/docs/components/reference#media-gallery-media-gallery-item-structure}
+ */
+export function MediaGalleryItem(props: MediaGalleryItem.Props): APIMediaGalleryItem {
+    return {
+        media: { url: props.media },
+        description: props.description,
+        spoiler: props.spoiler,
+    };
 }
 
 export namespace MediaGalleryItem {
-    export interface Props extends Omit<MediaGalleryItemData, 'media'> {
-        url: string;
+    export interface Props extends Omit<APIMediaGalleryItem, 'media'> {
+        /**
+         * A url or attachment
+         */
+        media: string;
     };
 }

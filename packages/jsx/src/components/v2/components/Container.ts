@@ -1,61 +1,31 @@
-import { type APIFileComponent, ComponentType, ContainerBuilder, FileBuilder, isJSONEncodable, type ActionRowBuilder, type APIActionRowComponent, type APIComponentInMessageActionRow, type APIMediaGalleryComponent, type APISectionComponent, type APISeparatorComponent, type APITextDisplayComponent, type ContainerComponentData, type MediaGalleryBuilder, type MessageActionRowComponentBuilder, type RGBTuple, type SectionBuilder, type SeparatorBuilder, type TextDisplayBuilder } from 'discord.js';
+import { ComponentType, type APIComponentInContainer, type APIContainerComponent } from 'discord-api-types/v10';
 import { JSX } from '../../../structures/JSX.js';
+import { resolveColor } from '../../../helpers/utils.js';
+import type { ColorResolvable } from '../../../helpers/types.js';
 
-export function Container(props: Container.Props): ContainerBuilder {
-    const builder = new ContainerBuilder();
+/**
+ * A Container is a top-level layout component. Containers are visually distinct from surrounding components and has an optional customizable color bar.
+ *
+ * Containers are only available in messages.
+ *
+ * @jsx
+ * @see {@link https://discord.com/developers/docs/components/reference#container}
+ */
+export function Container(props: Container.Props): APIContainerComponent {
+    const data: APIContainerComponent = {
+        type: ComponentType.Container,
+        accent_color: props.accentColor ? resolveColor(props.accentColor) : undefined,
+        components: JSX.useSingleToArray(props.children),
+        spoiler: props.spoiler,
+        id: props.id
+    };
 
-    if (props.id !== undefined) builder.setId(props.id);
-    if (props.spoiler !== undefined) builder.setSpoiler(props.spoiler);
-
-    builder.setAccentColor(props.accentColor);
-
-    if (props.children !== undefined) {
-        const children = JSX.useSingleToArray(props.children).map(c => isJSONEncodable(c) ? c.toJSON() : c);
-
-        for (const child of children) {
-            switch (child.type) {
-                case ComponentType.ActionRow:
-                    builder.addActionRowComponents(child);
-                    break;
-                case ComponentType.File:
-                    builder.addFileComponents(child);
-                    break;
-                case ComponentType.Section:
-                    builder.addSectionComponents(child);
-                    break;
-                case ComponentType.TextDisplay:
-                    builder.addTextDisplayComponents(child);
-                    break;
-                case ComponentType.MediaGallery:
-                    builder.addMediaGalleryComponents(child);
-                    break;
-                case ComponentType.Separator:
-                    builder.addSeparatorComponents(child);
-                    break;
-            }
-        }
-    }
-
-    return builder;
+    return data;
 }
 
 export namespace Container {
-    export interface Props extends Omit<ContainerComponentData, 'type'|'accentColor'|'components'> {
-        accentColor?: RGBTuple|number;
-        children?: JSX.SingleOrArray<ComponentBuilder|APIComponent>;
+    export interface Props extends Omit<APIContainerComponent, 'type'|'accent_color'|'components'> {
+        accentColor?: ColorResolvable;
+        children: JSX.SingleOrArray<APIComponentInContainer>;
     }
-
-    export type ComponentBuilder = ActionRowBuilder<MessageActionRowComponentBuilder>
-        | FileBuilder
-        | MediaGalleryBuilder
-        | SectionBuilder
-        | SeparatorBuilder
-        | TextDisplayBuilder;
-
-    export type APIComponent = APIActionRowComponent<APIComponentInMessageActionRow>
-        | APIFileComponent
-        | APIMediaGalleryComponent
-        | APISectionComponent
-        | APISeparatorComponent
-        | APITextDisplayComponent;
 }
