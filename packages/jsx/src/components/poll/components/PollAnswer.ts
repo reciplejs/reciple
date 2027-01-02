@@ -2,7 +2,7 @@ import { JSX } from '../../../structures/JSX.js';
 
 export function PollAnswer(props: PollAnswer.Props): PollAnswer.Data {
     return {
-        emoji: String(props.emoji),
+        emoji: props.emoji ? String(props.emoji) : undefined,
         text: JSX.useStringify(props.children)
     };
 }
