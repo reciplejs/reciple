@@ -2,7 +2,7 @@ import { JSX } from '../../../structures/JSX.js';
 
 export function PollAnswer(props: PollAnswer.Props): PollAnswer.Data {
     return {
-        emoji: props.emoji,
+        emoji: String(props.emoji),
         text: JSX.useStringify(props.children)
     };
 }
@@ -17,6 +17,7 @@ export namespace PollAnswer {
         emoji?:
             |`${'' | 'a:'}${string}:${string}`
             |`<${'' | 'a'}:${string}:${string}>`
-            |string;
+            |string
+            |{ toString(): string; };
     }
 }
